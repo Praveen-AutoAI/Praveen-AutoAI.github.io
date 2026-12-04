@@ -143,3 +143,30 @@ A component with a large thermal capacitance requires more energy to produce a g
 
 For example, a motor housing generally has relatively high thermal mass, whereas a winding hotspot may respond more rapidly to changing losses.
 
+## 2. Fundamental Building Blocks
+
+### Summary of Core Elements
+
+| Element | Physical Meaning | Key Formula | SI Unit | EV Traction Motor Example |
+| :--- | :--- | :---: | :---: | :--- |
+| **Thermal Node** | Region or component assumed to have a single uniform temperature | $T_i$ | $\mathrm{K}$ or $^\circ\mathrm{C}$ | Stator winding ($T_w$), Stator iron ($T_s$), Rotor ($T_r$), Permanent magnets ($T_{pm}$), Housing ($T_h$), Coolant ($T_c$) |
+| **Thermal Resistance** | Opposition to heat flow between two nodes | $R_{\mathrm{th}} = \dfrac{\Delta T}{\dot{Q}}$ | $\mathrm{K/W}$ | Winding-to-stator slot insulation, Housing-to-coolant interface |
+| **Thermal Capacitance** | Ability of a component to store thermal energy (thermal inertia) | $C_{\mathrm{th}} = m c_p$ | $\mathrm{J/K}$ | High thermal mass in motor housing (slow response); low thermal mass in winding hotspot (fast response) |
+
+---
+
+### Node Discretization Guidelines
+
+| Condition | Modeling Approach | EV Motor Winding Example |
+| :--- | :--- | :--- |
+| **Small internal temperature gradient** | Represent the component as a **single lumped node** | Treating the entire stator core as one node ($T_s$) |
+| **Large internal temperature gradient** | Subdivide the component into **multiple nodes** to capture local peaks | Splitting the winding into **slot winding**, **end winding**, and **winding hotspot** |
+
+---
+
+### Thermal Resistance Mechanisms
+
+| Mechanism | Formula | Governing Parameters | Key Influencing Factors (EV Motor) |
+| :--- | :---: | :--- | :--- |
+| **Conduction** | $R_{\mathrm{cond}} = \dfrac{L}{kA}$ | • $L$: Path length $[\mathrm{m}]$<br>• $k$: Thermal conductivity $[\mathrm{W/(m\cdot K)}]$<br>• $A$: Heat-transfer area $[\mathrm{m^2}]$ | • Slot insulation thickness & conductivity<br>• Resin impregnation quality<br>• Contact area & interface resistance |
+| **Convection** | $R_{\mathrm{conv}} = \dfrac{1}{hA}$ | • $h$: Convective heat-transfer coefficient $[\mathrm{W/(m^2\cdot K)}]$<br>• $A$: Wetted surface area $[\mathrm{m^2}]$ | • Coolant flow rate & fluid properties<br>• Cooling-channel geometry & flow regime<br>• Wetted area & local $h$ value |
