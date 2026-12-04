@@ -67,6 +67,40 @@ where:
 
 ---
 
-With these analogies, a heat-transfer problem can be analyzed like an
-electrical RC network, but with temperatures and heat flows replacing
-voltages and currents.
+## 2 · Governing Equations
+
+The temperature evolution of each thermal node is governed by the energy balance equation:
+
+$$
+C_i \frac{dT_i}{dt} = P_i + \sum_j G_{ij}(T_j - T_i)
+$$
+
+where:
+
+- \( C_i \): thermal capacitance of node \( i \) \([J/K]\)  
+- \( T_i, T_j \): temperatures of nodes \( i \) and \( j \) \([K \text{ or } °C]\)  
+- \( P_i \): heat generation in node \( i \) \([W]\)  
+- \( G_{ij} \): thermal conductance between nodes \( i \) and \( j \) \([W/K]\)  
+- \( \frac{dT_i}{dt} \): rate of temperature change in node \( i \) \([K/s]\)
+
+The heat flow between two nodes is given by:
+
+$$
+\dot{Q}_{ij} = \frac{T_i - T_j}{R_{ij}}
+$$
+
+where \( R_{ij} = \frac{1}{G_{ij}} \) is the thermal resistance between nodes \( i \) and \( j \).
+
+---
+
+## 3 · Advantages of LPTN Models
+
+LPTN models are particularly useful for:
+
+- **Real-time thermal estimation**: Fast enough for control applications.  
+- **System-level simulations**: Suitable for vehicle-level transient thermal analysis.  
+- **Low computational cost**: Orders of magnitude faster than CFD or FEA.  
+- **Physical interpretability**: Parameters like \( C_i \), \( G_{ij} \), and \( P_i \) have clear physical meanings.  
+- **Flexibility**: Easily adapted to different systems (e.g., motors, batteries, inverters).  
+
+By combining the simplicity of electrical circuit analogies with the physics of heat transfer, LPTN models provide a powerful tool for thermal analysis and control in complex systems.
