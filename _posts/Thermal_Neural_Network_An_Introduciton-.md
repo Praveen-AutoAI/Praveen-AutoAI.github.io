@@ -64,3 +64,24 @@ $$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
 | :--- | :---: | :--- | :--- |
 | **Conduction** | $R_{\mathrm{cond}} = \dfrac{L}{kA}$ | • $L$: Path length $[\mathrm{m}]$<br>• $k$: Thermal conductivity $[\mathrm{W/(m\cdot K)}]$<br>• $A$: Heat-transfer area $[\mathrm{m^2}]$ | • Slot insulation thickness & conductivity<br>• Resin impregnation quality<br>• Contact area & interface resistance |
 | **Convection** | $R_{\mathrm{conv}} = \dfrac{1}{hA}$ | • $h$: Convective heat-transfer coefficient $[\mathrm{W/(m^2\cdot K)}]$<br>• $A$: Wetted surface area $[\mathrm{m^2}]$ | • Coolant flow rate & fluid properties<br>• Cooling-channel geometry & flow regime<br>• Wetted area & local $h$ value |
+
+## 3. Dynamic Behavior of a Single Thermal Node
+
+### Governing Energy Balance
+For a node with temperature $T$, thermal capacitance $C_{\mathrm{th}}$, thermal resistance $R_{\mathrm{th}}$, heat generation $P$, and ambient temperature $T_{\mathrm{amb}}$, the energy balance ($\dot{Q}_{\mathrm{stored}} = \dot{Q}_{\mathrm{gen}} - \dot{Q}_{\mathrm{out}}$) is:
+
+$$\boxed{ C_{\mathrm{th}}\frac{dT}{dt} = P - \frac{T - T_{\mathrm{amb}}}{R_{\mathrm{th}}} }$$
+
+* **Heat Stored:** $\dot{Q}_{\mathrm{stored}} = C_{\mathrm{th}}\dfrac{dT}{dt}$
+* **Heat Rejected:** $\dot{Q}_{\mathrm{out}} = \dfrac{T - T_{\mathrm{amb}}}{R_{\mathrm{th}}}$
+
+---
+
+### Thermal Regimes & Key Parameters
+
+| Regime / Metric | Condition / Formula | Physical Meaning |
+| :--- | :---: | :--- |
+| **Heating** | $P > \dot{Q}_{\mathrm{out}} \implies \dfrac{dT}{dt} > 0$ | Generation exceeds rejection; node temperature rises. |
+| **Cooling** | $P < \dot{Q}_{\mathrm{out}} \implies \dfrac{dT}{dt} < 0$ | Rejection exceeds generation; node temperature drops. |
+| **Steady State** | $\dfrac{dT}{dt} = 0 \implies \boxed{T_{\mathrm{ss}} = T_{\mathrm{amb}} + P R_{\mathrm{th}}}$ | Generation equals rejection; temperature stabilizes. |
+| **Time Constant** | $\boxed{\tau = R_{\mathrm{th}} C_{\mathrm{th}}}$ | Speed of thermal response; a larger $\tau$ means slower heating and cooling. |
