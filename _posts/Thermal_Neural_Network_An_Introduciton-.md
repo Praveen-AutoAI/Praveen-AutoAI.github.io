@@ -68,12 +68,12 @@ $$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
 ## 3. Dynamic Behavior of a Single Thermal Node
 
 ### Governing Energy Balance
-For a node with temperature $T$, thermal capacitance $C_{th}$, thermal resistance $R_{th}$, heat generation $P$, and ambient temperature $T_{amb}$, the energy balance ($\dot{Q}_{stored} = \dot{Q}_{gen} - \dot{Q}_{out}$) is:
+For a node with temperature **T**, thermal capacitance **C_th**, thermal resistance **R_th**, heat generation **P**, and ambient temperature **T_amb**, the energy balance (**Q̇_stored = Q̇_gen − Q̇_out**) is:
 
-$$C_{th}\frac{dT}{dt} = P - \frac{T - T_{amb}}{R_{th}}$$
+> **C_th · (dT / dt) = P − (T − T_amb) / R_th**
 
-* **Heat Stored:** $\dot{Q}_{stored} = C_{th}\frac{dT}{dt}$
-* **Heat Rejected:** $\dot{Q}_{out} = \frac{T - T_{amb}}{R_{th}}$
+* **Heat Stored:** Q̇_stored = C_th · (dT / dt)
+* **Heat Rejected:** Q̇_out = (T − T_amb) / R_th
 
 ---
 
