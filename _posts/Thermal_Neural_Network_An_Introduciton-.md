@@ -431,14 +431,44 @@ $$C_i\frac{dT_i}{dt} = P_i + \sum_j \frac{T_j - T_i}{R_{ij}}$$
 
 The model offers an effective balance between physical interpretability, prediction accuracy, and computational efficiency. For traction-motor thermal modelling, it is particularly valuable for predicting winding, rotor, magnet, housing, and coolant temperatures over transient vehicle operating cycles.
 
----
+### Example: Two-Node Motor Thermal Model
 
-### Document Revision Notes
-* Restored missing variable definitions
-* Corrected the energy-balance wording and coolant calculation
-* Added thermal time-constant and state-space formulations
-* Organized the material into a progressive learning sequence
-* Improved equation and unit consistency
+Consider a simplified motor with:
+* **Winding temperature:** **T_w**
+* **Housing temperature:** **T_h**
+* **Coolant boundary temperature:** **T_c**
+* **Copper loss input:** **P_cu**
+
+#### Node Energy-Balance Equations
+
+$$C_w\dot{T}_w = P_{cu} - \frac{T_w - T_h}{R_{wh}}$$
+
+$$C_h\dot{T}_h = \frac{T_w - T_h}{R_{wh}} - \frac{T_h - T_c}{R_{hc}}$$
+
+#### State, Input, and Boundary Vectors
+
+$$\mathbf{T} = \begin{bmatrix} T_w \\ T_h \end{bmatrix}, \qquad \mathbf{P} = \begin{bmatrix} P_{cu} \\ 0 \end{bmatrix}, \qquad \mathbf{T}_b = \begin{bmatrix} T_c \end{bmatrix}$$
+
+#### Matrix Formulation
+
+$$\mathbf{C}\dot{\mathbf{T}} = \mathbf{P} - \mathbf{G}\mathbf{T} + \mathbf{B}\mathbf{T}_b$$
+
+where the system matrices are defined as:
+
+$$\mathbf{C} = \begin{bmatrix} C_w & 0 \\ 0 & C_h \end{bmatrix}$$
+
+$$\mathbf{G} = \begin{bmatrix} \frac{1}{R_{wh}} & -\frac{1}{R_{wh}} \\ -\frac{1}{R_{wh}} & \frac{1}{R_{wh}} + \frac{1}{R_{hc}} \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 0 \\ \frac{1}{R_{hc}} \end{bmatrix}$$
+
+#### State-Space Representation
+
+$$\dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_b$$
+
+If only the winding temperature is required as the system output:
+
+$$y = \begin{bmatrix} 1 & 0 \end{bmatrix}\mathbf{T} = T_w$$
+
+Here, copper loss heats the winding, heat conducts from the winding to the housing, and the housing rejects it to the coolant.
+
 
 
 
