@@ -85,3 +85,46 @@ For a node with temperature **T**, thermal capacitance **C_th**, thermal resista
 | **Cooling** | $P < \dot{Q}_{\mathrm{out}} \implies \dfrac{dT}{dt} < 0$ | Rejection exceeds generation; node temperature drops. |
 | **Steady State** | $\dfrac{dT}{dt} = 0 \implies \boxed{T_{\mathrm{ss}} = T_{\mathrm{amb}} + P R_{\mathrm{th}}}$ | Generation equals rejection; temperature stabilizes. |
 | **Time Constant** | $\boxed{\tau = R_{\mathrm{th}} C_{\mathrm{th}}}$ | Speed of thermal response; a larger $\tau$ means slower heating and cooling. |
+
+## 3. Dynamic Behavior of a Single Thermal Node
+
+### Governing Energy Balance
+For a node with temperature **T**, thermal capacitance **C_th**, thermal resistance **R_th**, heat generation **P**, and ambient temperature **T_amb**, the energy balance is:
+
+$$\dot{Q}_{stored} = \dot{Q}_{gen} - \dot{Q}_{out}$$
+
+The heat stored in the node is:
+
+$$\dot{Q}_{stored} = C_{th}\frac{dT}{dt}$$
+
+The heat rejected to the ambient boundary is:
+
+$$\dot{Q}_{out} = \frac{T - T_{amb}}{R_{th}}$$
+
+Combining these gives the governing differential equation:
+
+$$C_{th}\frac{dT}{dt} = P - \frac{T - T_{amb}}{R_{th}}$$
+
+---
+
+### Steady State & Time Constant
+
+At steady state, temperature stops changing over time (**dT/dt = 0**), which gives the steady-state temperature:
+
+$$T_{ss} = T_{amb} + P R_{th}$$
+
+The thermal time constant of the node is:
+
+$$\tau = R_{th} C_{th}$$
+
+---
+
+### Physical Interpretation
+
+| Thermal Regime | Condition | Physical Meaning |
+| :--- | :--- | :--- |
+| **Heating** | Heat generation > Heat rejection | Node temperature rises (**dT/dt > 0**) |
+| **Cooling** | Heat generation < Heat rejection | Node temperature drops (**dT/dt < 0**) |
+| **Steady State** | Heat generation = Heat rejection | Node temperature stabilizes (**dT/dt = 0**) |
+| **Time Constant** | Larger **R_th** or **C_th** | Slower heating and cooling response |
+
