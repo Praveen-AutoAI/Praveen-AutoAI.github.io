@@ -130,3 +130,8 @@ $$\tau = R_{th} C_{th}$$
 | **Permanent-Magnet Node** | Magnet eddy-current losses | Embedded in the rotor; critical to track because high temperatures risk demagnetization. |
 | **Housing Node** | Mechanical losses (bearings/seals) | Acts as a large thermal mass; transfers accumulated heat into the cooling jacket. |
 | **Coolant Node** | *(None — heat sink)* | Absorbs heat via convection from the housing and carries it out of the motor. |
+
+## U-Turn : PMSM LPTN Representation
+<div style="text-align: center;">
+  <img src="/assets/images/PINN/I_PINN_4.png" alt="PINN Difference" width="800">
+</div>
