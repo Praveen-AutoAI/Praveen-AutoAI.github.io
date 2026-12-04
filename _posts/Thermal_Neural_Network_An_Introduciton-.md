@@ -461,7 +461,7 @@ $$C_h\dot{T}_h = \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
 | **R_sh** | Stator-to-housing thermal resistance |
 | **R_hc** | Housing-to-coolant thermal resistance |
 
-## Three Node Model LPTN: Matrix Representation
+## Three Node Model LPTN: State-Space Representation
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_04.jpg" alt="PINN Difference" width="800">
 </div>
