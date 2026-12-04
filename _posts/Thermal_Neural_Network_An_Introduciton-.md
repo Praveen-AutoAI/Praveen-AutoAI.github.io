@@ -466,9 +466,8 @@ $$C_h\dot{T}_h = \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
   <img src="/assets/images/TNN_/TNN_04.jpg" alt="PINN Difference" width="800">
 </div>
 
-If winding and stator temperatures are the required outputs:
+Winding and stator temperatures are the required outputs Tw and Ts.
 
-Copper loss heats the winding, heat flows sequentially through the stator and housing, and the housing rejects it to the coolant. Iron loss directly heats the stator.
 
 
 
