@@ -131,7 +131,7 @@ $$\tau = R_{th} C_{th}$$
 | **Housing Node** | Mechanical losses (bearings/seals) | Acts as a large thermal mass; transfers accumulated heat into the cooling jacket. |
 | **Coolant Node** | *(None — heat sink)* | Absorbs heat via convection from the housing and carries it out of the motor. |
 
-## U-Turn : PMSM LPTN Representation
+## Lumped Parameter Thermal Network of PMSM 
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_01.png" alt="PINN Difference" width="800">
 </div>
