@@ -324,3 +324,35 @@ $$\mathbf{y} = \mathbf{C}_{out}\mathbf{T}$$
 | **Local hotspot prediction** | Limited by node definition | More detailed |
 | **Control-system integration** | Straightforward | Usually unsuitable directly |
 
+
+## 9. Key Engineering Intuition
+
+An LPTN can be understood as a simplified thermal map:
+
+* **Losses** act as heat sources.
+* **Thermal resistances** determine where and how easily heat flows.
+* **Thermal capacitances** determine how rapidly temperatures change.
+* **Boundary temperatures** define the surrounding thermal conditions.
+* **Coolant flow** transports heat away from the system.
+* **Coupled differential equations** calculate the temperature evolution of every node.
+
+---
+
+### EV Traction-Motor Cause-and-Effect Chain
+
+**Torque and speed** → **Motor losses** → **Heat transfer** → **Component temperatures**
+
+---
+
+### Key Predictions Enabled by LPTN
+
+* Winding temperature
+* Magnet temperature
+* Rotor temperature
+* Housing temperature
+* Coolant outlet temperature
+* Thermal derating requirements
+* Maximum continuous operating capability
+* Transient overload duration
+
+
