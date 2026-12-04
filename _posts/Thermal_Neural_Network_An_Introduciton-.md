@@ -205,3 +205,32 @@ $$T_{out} = T_{in} + \frac{\dot{Q}_{coolant}}{\dot{m}c_p}$$
 | **c_p** | Coolant specific heat | J/(kg·K) |
 | **T_in** | Coolant inlet temperature | K or °C |
 | **T_out** | Coolant outlet temperature | K or °C |
+
+### 5.1 Constant Coolant-Temperature Model
+
+The coolant temperature can be treated as a prescribed boundary condition:
+
+$$T_c = T_{in}$$
+
+**When to use this method:**
+* Coolant temperature rise across the jacket is small
+* A simplified model is sufficient
+* Coolant conditions are already provided by another system-level model
+* The primary goal is predicting solid-component temperatures
+
+---
+
+### 5.2 Dynamic Coolant Model
+
+The coolant can alternatively be modeled as one or more dynamic thermal nodes:
+
+$$C_c\frac{dT_c}{dt} = \frac{T_h - T_c}{R_{hc}} - \dot{m}c_p (T_c - T_{in})$$
+
+**Key effects captured by this formulation:**
+* Heat transferred from the motor housing (**T_h**) to the coolant
+* Thermal energy storage within the coolant mass (**C_c**)
+* Heat carried away by coolant mass flow (**m_dot · c_p**)
+* Transient variations in coolant inlet temperature (**T_in**) and flow rate (**m_dot**)
+
+Multiple coolant nodes can be connected in series to capture the progressive temperature rise along the cooling jacket.
+
