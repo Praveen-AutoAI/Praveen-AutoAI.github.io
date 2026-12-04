@@ -11,57 +11,62 @@ math: true
 # Lumped-Parameter Thermal Network (LPTN) Model
 
 A **Lumped-Parameter Thermal Network (LPTN)** is a reduced-order thermal model
-that replaces a full 3-D CFD/FEA simulation by a compact set of
+that replaces a full 3-D CFD/FEA simulation by a compact set of:
 
-* **Thermal nodes** (isothermal regions)  
-* **Thermal resistances** (conduction/convection paths)  
-* **Thermal capacitances** (heat storage)  
-* **Heat sources** (losses)  
-* **Boundary conditions** (ambient or coolant)
+- **Thermal nodes** (isothermal regions)  
+- **Thermal resistances** (conduction/convection paths)  
+- **Thermal capacitances** (heat storage)  
+- **Heat sources** (losses)  
+- **Boundary conditions** (ambient or coolant)
 
 Because the model has only a few states, it can predict transient
 temperatures quickly—ideal for real-time observers, control-oriented
 simulations, and rapid design studies of:
 
-* EV traction motors  
-* Battery packs  
-* Power electronics / inverters  
-* Cooling loops  
-* Vehicle-level thermal analysis  
+- EV traction motors  
+- Battery packs  
+- Power electronics / inverters  
+- Cooling loops  
+- Vehicle-level thermal analysis  
 
 ---
 
 ## 1 · Electrical ↔ Thermal Analogy
 
-The governing equations mirror Ohm’s law:
+The governing equations of an LPTN are analogous to Ohm’s law in electrical circuits:
 
 $$
-\begin{aligned}
-\text{Electrical:}\quad & I = \dfrac{V_1 - V_2}{R} \\[6pt]
-\text{Thermal:}\quad & \dot{Q} = \dfrac{T_1 - T_2}{R_{\mathrm{th}}}
-\end{aligned}
+I = \frac{V_1 - V_2}{R}
 $$
 
-where  
+In thermal systems, heat flow follows a similar relationship:
 
-* \(I\) — electrical current (A)  
-* \(V_1, V_2\) — node voltages (V)  
-* \(R\) — electrical resistance (Ω)  
-* \(\dot{Q}\) — heat-flow rate (W)  
-* \(T_1, T_2\) — node temperatures (K or °C)  
-* \(R_{\mathrm{th}}\) — thermal resistance (K / W)
+$$
+\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}
+$$
+
+where:
+
+- \( I \): electrical current (A)  
+- \( V_1, V_2 \): node voltages (V)  
+- \( R \): electrical resistance (Ω)  
+- \( \dot{Q} \): heat-flow rate (W)  
+- \( T_1, T_2 \): node temperatures (K or °C)  
+- \( R_{\mathrm{th}} \): thermal resistance (K/W)
 
 ### Analogy Table
 
-| Electrical quantity                       | Thermal equivalent                      |
-|-------------------------------------------|-----------------------------------------|
-| Voltage, \(V\)                            | Temperature, \(T\)                      |
-| Current, \(I\)                            | Heat-flow rate, \(\dot{Q}\)             |
-| Electrical resistance, \(R\)              | Thermal resistance, \(R_{\mathrm{th}}\) |
-| Electrical capacitance, \(C\)             | Thermal capacitance, \(C_{\mathrm{th}}\)|
-| Current source                            | Heat-generation source                  |
-| Ground / reference voltage                | Coolant or ambient temperature          |
+| **Electrical Quantity**                  | **Thermal Equivalent**                  |
+|------------------------------------------|------------------------------------------|
+| Voltage, \( V \)                         | Temperature, \( T \)                     |
+| Current, \( I \)                         | Heat-flow rate, \( \dot{Q} \)            |
+| Electrical resistance, \( R \)           | Thermal resistance, \( R_{\mathrm{th}} \)|
+| Electrical capacitance, \( C \)          | Thermal capacitance, \( C_{\mathrm{th}} \)|
+| Current source                           | Heat-generation source                   |
+| Ground / reference voltage               | Coolant or ambient temperature           |
 
-With these analogies, a heat-transfer problem can be analysed like an
+---
+
+With these analogies, a heat-transfer problem can be analyzed like an
 electrical RC network, but with temperatures and heat flows replacing
 voltages and currents.
