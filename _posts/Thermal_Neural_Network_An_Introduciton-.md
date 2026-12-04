@@ -68,27 +68,6 @@ $$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
 ## 3. Dynamic Behavior of a Single Thermal Node
 
 ### Governing Energy Balance
-For a node with temperature **T**, thermal capacitance **C_th**, thermal resistance **R_th**, heat generation **P**, and ambient temperature **T_amb**, the energy balance (**Q̇_stored = Q̇_gen − Q̇_out**) is:
-
-> **C_th · (dT / dt) = P − (T − T_amb) / R_th**
-
-* **Heat Stored:** Q̇_stored = C_th · (dT / dt)
-* **Heat Rejected:** Q̇_out = (T − T_amb) / R_th
-
----
-
-### Thermal Regimes & Key Parameters
-
-| Regime / Metric | Condition / Formula | Physical Meaning |
-| :--- | :---: | :--- |
-| **Heating** | $P > \dot{Q}_{\mathrm{out}} \implies \dfrac{dT}{dt} > 0$ | Generation exceeds rejection; node temperature rises. |
-| **Cooling** | $P < \dot{Q}_{\mathrm{out}} \implies \dfrac{dT}{dt} < 0$ | Rejection exceeds generation; node temperature drops. |
-| **Steady State** | $\dfrac{dT}{dt} = 0 \implies \boxed{T_{\mathrm{ss}} = T_{\mathrm{amb}} + P R_{\mathrm{th}}}$ | Generation equals rejection; temperature stabilizes. |
-| **Time Constant** | $\boxed{\tau = R_{\mathrm{th}} C_{\mathrm{th}}}$ | Speed of thermal response; a larger $\tau$ means slower heating and cooling. |
-
-## 3. Dynamic Behavior of a Single Thermal Node
-
-### Governing Energy Balance
 For a node with temperature **T**, thermal capacitance **C_th**, thermal resistance **R_th**, heat generation **P**, and ambient temperature **T_amb**, the energy balance is:
 
 $$\dot{Q}_{stored} = \dot{Q}_{gen} - \dot{Q}_{out}$$
@@ -128,3 +107,26 @@ $$\tau = R_{th} C_{th}$$
 | **Steady State** | Heat generation = Heat rejection | Node temperature stabilizes (**dT/dt = 0**) |
 | **Time Constant** | Larger **R_th** or **C_th** | Slower heating and cooling response |
 
+## 4. Multi-Node Thermal Network for an Electric Motor
+
+### Why a Single-Node Model Is Not Enough
+
+| Physical Factor | Impact on Motor Thermal Behavior |
+| :--- | :--- |
+| **Different Losses** | Heat is generated unevenly across components (e.g., copper losses in windings vs. iron losses in the core). |
+| **Different Thermal Properties** | Materials vary widely in thermal conductivity and heat capacity (e.g., copper vs. lamination steel vs. insulation). |
+| **Different Heat Paths** | Heat flows through distinct routes—across slot insulation, across the air gap, or directly into the cooling jacket. |
+| **Different Response Rates** | Low-mass components (like winding hotspots) heat up quickly, while heavy components (like the housing) respond slowly. |
+
+---
+
+### Liquid-Cooled PMSM Thermal Nodes & Loss Inputs
+
+| Thermal Node | Primary Loss Input | Key Thermal Role & Heat Transfer Path |
+| :--- | :--- | :--- |
+| **Winding Node** | Copper losses | Generates high heat; conducts through slot insulation into the stator iron. |
+| **Stator Iron Node** | Stator iron losses | Receives heat from windings and core losses; conducts outward to the motor housing. |
+| **Rotor Node** | Rotor losses & mechanical losses | Transfers heat across the air gap to the stator and axially through bearings/shaft. |
+| **Permanent-Magnet Node** | Magnet eddy-current losses | Embedded in the rotor; critical to track because high temperatures risk demagnetization. |
+| **Housing Node** | Mechanical losses (bearings/seals) | Acts as a large thermal mass; transfers accumulated heat into the cooling jacket. |
+| **Coolant Node** | *(None — heat sink)* | Absorbs heat via convection from the housing and carries it out of the motor. |
