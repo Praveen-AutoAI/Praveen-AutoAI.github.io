@@ -461,33 +461,12 @@ $$C_h\dot{T}_h = \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
 | **R_sh** | Stator-to-housing thermal resistance |
 | **R_hc** | Housing-to-coolant thermal resistance |
 
-#### State and Input Vectors
-
-$$T = \left[\begin{array}{c} T_w \\ T_s \\ T_h \end{array}\right]$$
-
-$$P = \left[\begin{array}{c} P_{cu} \\ P_{fe} \\ 0 \end{array}\right]$$
-
-$$T_b = \left[\begin{array}{c} T_c \end{array}\right]$$
-
-#### Matrix Formulation
-
-$$C\dot{T} = P - GT + BT_b$$
-
-where the system matrices are defined as:
-
-$$C = \left[\begin{array}{ccc} C_w & 0 & 0 \\ 0 & C_s & 0 \\ 0 & 0 & C_h \end{array}\right]$$
-
-$$G = \left[\begin{array}{ccc} \frac{1}{R_{ws}} & -\frac{1}{R_{ws}} & 0 \\ -\frac{1}{R_{ws}} & \frac{1}{R_{ws}} + \frac{1}{R_{sh}} & -\frac{1}{R_{sh}} \\ 0 & -\frac{1}{R_{sh}} & \frac{1}{R_{sh}} + \frac{1}{R_{hc}} \end{array}\right]$$
-
-$$B = \left[\begin{array}{c} 0 \\ 0 \\ \frac{1}{R_{hc}} \end{array}\right]$$
-
-#### State-Space Form
-
-$$\dot{T} = -C^{-1}GT + C^{-1}P + C^{-1}BT_b$$
+## Three Node Model LPTN: Matrix Representation
+<div style="text-align: center;">
+  <img src="/assets/images/TNN_/TNN_04.jpg" alt="PINN Difference" width="800">
+</div>
 
 If winding and stator temperatures are the required outputs:
-
-$$y = \left[\begin{array}{ccc} 1 & 0 & 0 \\ 0 & 1 & 0 \end{array}\right] T = \left[\begin{array}{c} T_w \\ T_s \end{array}\right]$$
 
 Copper loss heats the winding, heat flows sequentially through the stator and housing, and the housing rejects it to the coolant. Iron loss directly heats the stator.
 
