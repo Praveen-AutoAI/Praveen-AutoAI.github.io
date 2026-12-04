@@ -309,3 +309,18 @@ $$\mathbf{y} = \mathbf{C}_{out}\mathbf{T}$$
 * Real-time temperature estimation
 * Thermal control development
 
+## 8. LPTN Compared with CFD and FEA
+
+| Feature | LPTN | CFD / FEA |
+| :--- | :--- | :--- |
+| **Computational cost** | Very low | Moderate to very high |
+| **Model complexity** | Low to moderate | High |
+| **Temperature resolution** | Component-level or reduced hotspot representation | Detailed spatial distribution |
+| **Transient simulation** | Fast and efficient | Possible but computationally expensive |
+| **Real-time implementation** | Well suited | Generally difficult |
+| **Parameter calibration** | Relatively straightforward | More complex |
+| **Drive-cycle simulation** | Highly suitable | Often impractical for long cycles |
+| **Early concept studies** | Highly suitable | Requires more geometry and setup detail |
+| **Local hotspot prediction** | Limited by node definition | More detailed |
+| **Control-system integration** | Straightforward | Usually unsuitable directly |
+
