@@ -234,3 +234,56 @@ $$C_c\frac{dT_c}{dt} = \frac{T_h - T_c}{R_{hc}} - \dot{m}c_p (T_c - T_{in})$$
 
 Multiple coolant nodes can be connected in series to capture the progressive temperature rise along the cooling jacket.
 
+## 6. General Mathematical Formulation
+
+For an arbitrary thermal node **i**, the energy-balance equation is:
+
+$$C_i\frac{dT_i}{dt} = P_i + \sum_{j} \frac{T_j - T_i}{R_{ij}}$$
+
+| Symbol | Description |
+| :--- | :--- |
+| **C_i** | Thermal capacitance of node **i** |
+| **T_i** | Temperature of node **i** |
+| **P_i** | Heat generated at node **i** |
+| **T_j** | Temperature of a connected node **j** |
+| **R_ij** | Thermal resistance between nodes **i** and **j** |
+
+*(Note: The summation includes all heat-transfer paths connected to node **i**.)*
+
+---
+
+### Matrix Form
+
+For the complete thermal network, the system of equations is written in matrix form as:
+
+$$\mathbf{C}\dot{\mathbf{T}} = \mathbf{P} - \mathbf{G}\mathbf{T} + \mathbf{B}\mathbf{T}_{b}$$
+
+| Matrix / Vector | Description |
+| :--- | :--- |
+| **C** | Thermal-capacitance matrix |
+| **G** | Thermal-conductance matrix |
+| **T** | State-temperature vector |
+| **P** | Heat-generation vector |
+| **T_b** | Boundary-temperature vector |
+| **B** | Boundary-input matrix |
+
+---
+
+### State-Space Representation
+
+Solving for the temperature time-derivative gives the standard state-space equation:
+
+$$\dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_{b}$$
+
+If the outputs are selected component temperatures, the output equation is:
+
+$$\mathbf{y} = \mathbf{C}_{out}\mathbf{T}$$
+
+**Key Applications:**
+* MATLAB and Simulink implementation
+* Parameter estimation
+* Model-order reduction
+* Observer design
+* Real-time temperature estimation
+* Thermal control development
+
