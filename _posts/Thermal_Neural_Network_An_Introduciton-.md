@@ -412,6 +412,11 @@ An LPTN can be understood as a simplified thermal map:
   * Computational Fluid Dynamics (CFD)
   * Conjugate Heat Transfer (CHT) simulations
 
+#### 13. Topology Is User-Defined
+* Different engineers may construct different thermal networks for the exact same motor.
+* No unique thermal-network structure exists; model quality depends heavily on engineering experience.
+
+
 ## Summary
 
 A **Lumped-Parameter Thermal Network (LPTN)** reduces a complex thermal system to a network of heat sources, resistances, capacitances, and temperature nodes. Its core governing equation is:
@@ -430,7 +435,5 @@ The model offers an effective balance between physical interpretability, predict
 * Improved equation and unit consistency
 
 
-### 13. Topology Is User-Defined
-* Different engineers may construct different thermal networks for the exact same motor.
-* No unique thermal-network structure exists; model quality depends heavily on engineering experience.
+
 
