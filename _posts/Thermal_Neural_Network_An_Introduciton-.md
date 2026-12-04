@@ -133,5 +133,5 @@ $$\tau = R_{th} C_{th}$$
 
 ## U-Turn : PMSM LPTN Representation
 <div style="text-align: center;">
-  <img src="/assets/images/PINN/I_PINN_4.png" alt="PINN Difference" width="800">
+  <img src="/assets/images/TNN_/TNN_01.png" alt="PINN Difference" width="800">
 </div>
