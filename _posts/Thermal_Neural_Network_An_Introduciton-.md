@@ -135,3 +135,73 @@ $$\tau = R_{th} C_{th}$$
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_01.png" alt="PINN Difference" width="800">
 </div>
+
+
+### 4.1 Winding-Node Energy Balance
+
+Suppose the winding generates copper losses and exchanges heat with the stator iron and housing:
+
+$$C_w\frac{dT_w}{dt} = P_{cu} - \frac{T_w - T_s}{R_{ws}} - \frac{T_w - T_h}{R_{wh}}$$
+
+| Symbol | Description |
+| :--- | :--- |
+| **T_w** | Winding temperature |
+| **T_s** | Stator iron temperature |
+| **T_h** | Housing temperature |
+| **C_w** | Winding thermal capacitance |
+| **R_ws** | Winding-to-stator thermal resistance |
+| **R_wh** | Winding-to-housing thermal resistance |
+| **P_cu** | Copper losses |
+
+The winding temperature rises due to copper losses and decreases as heat flows toward the stator and housing.
+
+---
+
+### 4.2 Stator-Iron Energy Balance
+
+The stator iron receives heat from its own iron losses and from the winding, while transferring heat to the housing and rotor:
+
+$$C_s\frac{dT_s}{dt} = P_{fe} + \frac{T_w - T_s}{R_{ws}} - \frac{T_s - T_h}{R_{sh}} - \frac{T_s - T_r}{R_{sr}}$$
+
+| Symbol | Description |
+| :--- | :--- |
+| **C_s** | Stator iron thermal capacitance |
+| **T_r** | Rotor temperature |
+| **P_fe** | Stator iron losses |
+| **R_sh** | Stator-to-housing thermal resistance |
+| **R_sr** | Stator-to-rotor thermal resistance |
+
+---
+
+### 4.3 Housing-Node Energy Balance
+
+The housing receives heat from the winding and stator and rejects it to the coolant:
+
+$$C_h\frac{dT_h}{dt} = \frac{T_w - T_h}{R_{wh}} + \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
+
+| Symbol | Description |
+| :--- | :--- |
+| **C_h** | Housing thermal capacitance |
+| **T_c** | Coolant temperature |
+| **R_hc** | Housing-to-coolant thermal resistance |
+
+The complete motor model is formed by writing one energy-balance equation for every thermal node.
+
+---
+
+## 5. Coolant-Flow Modelling
+
+Coolant-flow modelling is particularly important for liquid-cooled traction motors. As coolant travels through the cooling jacket, it absorbs heat and its temperature increases:
+
+$$\dot{Q}_{coolant} = \dot{m}c_p (T_{out} - T_{in})$$
+
+Rearranging gives the coolant outlet temperature:
+
+$$T_{out} = T_{in} + \frac{\dot{Q}_{coolant}}{\dot{m}c_p}$$
+
+| Symbol | Description | SI Unit |
+| :--- | :--- | :---: |
+| **m_dot** | Coolant mass-flow rate | kg/s |
+| **c_p** | Coolant specific heat | J/(kg·K) |
+| **T_in** | Coolant inlet temperature | K or °C |
+| **T_out** | Coolant outlet temperature | K or °C |
