@@ -412,6 +412,24 @@ An LPTN can be understood as a simplified thermal map:
   * Computational Fluid Dynamics (CFD)
   * Conjugate Heat Transfer (CHT) simulations
 
+## Summary
+
+A **Lumped-Parameter Thermal Network (LPTN)** reduces a complex thermal system to a network of heat sources, resistances, capacitances, and temperature nodes. Its core governing equation is:
+
+$$C_i\frac{dT_i}{dt} = P_i + \sum_j \frac{T_j - T_i}{R_{ij}}$$
+
+The model offers an effective balance between physical interpretability, prediction accuracy, and computational efficiency. For traction-motor thermal modelling, it is particularly valuable for predicting winding, rotor, magnet, housing, and coolant temperatures over transient vehicle operating cycles.
+
+---
+
+### Document Revision Notes
+* Restored missing variable definitions
+* Corrected the energy-balance wording and coolant calculation
+* Added thermal time-constant and state-space formulations
+* Organized the material into a progressive learning sequence
+* Improved equation and unit consistency
+
+
 ### 13. Topology Is User-Defined
 * Different engineers may construct different thermal networks for the exact same motor.
 * No unique thermal-network structure exists; model quality depends heavily on engineering experience.
