@@ -446,6 +446,7 @@ The winding generates copper loss **P_cu**, while the stator generates iron loss
   <img src="/assets/images/TNN_/TNN_03.png" alt="PINN Difference" width="800">
 </div>
 
+
 #### Node Energy-Balance Equations
 
 $$C_w\dot{T}_w = P_{cu} - \frac{T_w - T_s}{R_{ws}}$$
@@ -462,25 +463,31 @@ $$C_h\dot{T}_h = \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
 
 #### State and Input Vectors
 
-$$\mathbf{T} = \begin{bmatrix} T_w \\ T_s \\ T_h \end{bmatrix}, \qquad \mathbf{P} = \begin{bmatrix} P_{cu} \\ P_{fe} \\ 0 \end{bmatrix}, \qquad \mathbf{T}_b = \begin{bmatrix} T_c \end{bmatrix}$$
+$$T = \left[\begin{array}{c} T_w \\ T_s \\ T_h \end{array}\right]$$
+
+$$P = \left[\begin{array}{c} P_{cu} \\ P_{fe} \\ 0 \end{array}\right]$$
+
+$$T_b = \left[\begin{array}{c} T_c \end{array}\right]$$
 
 #### Matrix Formulation
 
-$$\mathbf{C}\dot{\mathbf{T}} = \mathbf{P} - \mathbf{G}\mathbf{T} + \mathbf{B}\mathbf{T}_b$$
+$$C\dot{T} = P - GT + BT_b$$
 
 where the system matrices are defined as:
 
-$$\mathbf{C} = \begin{bmatrix} C_w & 0 & 0 \\ 0 & C_s & 0 \\ 0 & 0 & C_h \end{bmatrix}$$
+$$C = \left[\begin{array}{ccc} C_w & 0 & 0 \\ 0 & C_s & 0 \\ 0 & 0 & C_h \end{array}\right]$$
 
-$$\mathbf{G} = \begin{bmatrix} \frac{1}{R_{ws}} & -\frac{1}{R_{ws}} & 0 \\ -\frac{1}{R_{ws}} & \frac{1}{R_{ws}} + \frac{1}{R_{sh}} & -\frac{1}{R_{sh}} \\ 0 & -\frac{1}{R_{sh}} & \frac{1}{R_{sh}} + \frac{1}{R_{hc}} \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 0 \\ 0 \\ \frac{1}{R_{hc}} \end{bmatrix}$$
+$$G = \left[\begin{array}{ccc} \frac{1}{R_{ws}} & -\frac{1}{R_{ws}} & 0 \\ -\frac{1}{R_{ws}} & \frac{1}{R_{ws}} + \frac{1}{R_{sh}} & -\frac{1}{R_{sh}} \\ 0 & -\frac{1}{R_{sh}} & \frac{1}{R_{sh}} + \frac{1}{R_{hc}} \end{array}\right]$$
+
+$$B = \left[\begin{array}{c} 0 \\ 0 \\ \frac{1}{R_{hc}} \end{array}\right]$$
 
 #### State-Space Form
 
-$$\dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_b$$
+$$\dot{T} = -C^{-1}GT + C^{-1}P + C^{-1}BT_b$$
 
 If winding and stator temperatures are the required outputs:
 
-$$\mathbf{y} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}\mathbf{T} = \begin{bmatrix} T_w \\ T_s \end{bmatrix}$$
+$$y = \left[\begin{array}{ccc} 1 & 0 & 0 \\ 0 & 1 & 0 \end{array}\right] T = \left[\begin{array}{c} T_w \\ T_s \end{array}\right]$$
 
 Copper loss heats the winding, heat flows sequentially through the stator and housing, and the housing rejects it to the coolant. Iron loss directly heats the stator.
 
