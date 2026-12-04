@@ -256,7 +256,7 @@ $$C_c\frac{dT_c}{dt} = \frac{T_h - T_c}{R_{hc}} - \dot{m}c_p (T_c - T_{in})$$
 
 Multiple coolant nodes can be connected in series to capture the progressive temperature rise along the cooling jacket.
 
-## Lumped Parameter Thermal Network of PMSM 
+## Coolant Flow Modelling In LPTN
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_02.png" alt="PINN Difference" width="800">
 </div>
