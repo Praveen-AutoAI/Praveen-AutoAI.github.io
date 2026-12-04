@@ -355,4 +355,64 @@ An LPTN can be understood as a simplified thermal map:
 * Maximum continuous operating capability
 * Transient overload duration
 
+## 10. General Limitations of Lumped-Parameter Thermal Network (LPTN) Models
+
+### 1. Assumption of Uniform Temperature Within Each Node
+* Every node is assumed to have a single uniform temperature.
+* Cannot directly capture internal temperature gradients within a component.
+* Hotspots inside windings, magnets, stator teeth, or end-windings may be missed.
+
+### 2. Accuracy Depends on Node Selection
+* Results are highly sensitive to how the system is discretized.
+* Too few nodes lead to oversimplification and loss of accuracy.
+* Too many nodes increase model complexity and calibration effort.
+
+### 3. Difficulty Capturing Local Hotspots
+* Peak temperatures often occur in small, localized regions.
+* A single lumped winding node may underestimate the true winding hotspot temperature.
+* End-winding and slot temperatures can differ significantly.
+
+### 4. Dependence on Thermal-Path Definition
+* Thermal resistances must accurately represent conduction, convection, and radiation paths.
+* Missing or poorly defined heat-transfer paths can produce significant prediction errors.
+
+### 5. Strong Dependence on Model Parameters
+* Thermal resistances and capacitances often carry high uncertainty.
+* Material interfaces, contact resistances, resin impregnation quality, and manufacturing tolerances heavily affect parameter values.
+* Extensive experimental or simulation-based calibration is usually required.
+
+### 6. Limited Representation of Three-Dimensional Heat Flow
+* Real motors and components exhibit complex 3D heat transfer.
+* LPTNs approximate these phenomena using simplified 1D thermal resistances, often neglecting spatial effects.
+
+### 7. Sensitivity to Boundary Conditions
+* Accuracy strongly depends on prescribed coolant temperature, flow rate, ambient temperature, and housing conditions.
+* Incorrect boundary conditions directly skew temperature predictions.
+
+### 8. Simplified Cooling-System Representation
+* Coolant flow distribution and local convection variations are often simplified.
+* Detailed cooling-jacket fluid phenomena (such as recirculation zones or uneven flow) cannot be captured accurately.
+
+### 9. Difficulty Modelling Transient Local Effects
+* Rapid, localized thermal events may not be represented accurately.
+* Thermal lag between neighboring sub-regions can be oversimplified.
+
+### 10. Parameter Variation with Operating Conditions
+* Thermal conductivity, convection coefficients, and electromagnetic losses vary with temperature and rotational speed.
+* Many LPTNs assume constant parameters, reducing accuracy across a wide operating envelope.
+
+### 11. Limited Predictive Capability Without Calibration
+* First-principles LPTNs often require experimental tuning against test data.
+* Model accuracy can degrade when operating outside the calibrated dataset.
+
+### 12. Reduced Accuracy Compared to CFD / FEA
+* LPTNs trade spatial physical detail for computational speed.
+* They cannot match the spatial resolution of:
+  * Finite Element Analysis (FEA)
+  * Computational Fluid Dynamics (CFD)
+  * Conjugate Heat Transfer (CHT) simulations
+
+### 13. Topology Is User-Defined
+* Different engineers may construct different thermal networks for the exact same motor.
+* No unique thermal-network structure exists; model quality depends heavily on engineering experience.
 
