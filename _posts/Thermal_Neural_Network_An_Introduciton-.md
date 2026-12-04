@@ -431,23 +431,38 @@ $$C_i\frac{dT_i}{dt} = P_i + \sum_j \frac{T_j - T_i}{R_{ij}}$$
 
 The model offers an effective balance between physical interpretability, prediction accuracy, and computational efficiency. For traction-motor thermal modelling, it is particularly valuable for predicting winding, rotor, magnet, housing, and coolant temperatures over transient vehicle operating cycles.
 
-### Example: Two-Node Motor Thermal Model
+### Example: Three-Node Motor Thermal Model
 
-Consider a simplified motor with:
+Consider a simplified motor with three thermal nodes:
 * **Winding temperature:** **T_w**
+* **Stator temperature:** **T_s**
 * **Housing temperature:** **T_h**
 * **Coolant boundary temperature:** **T_c**
-* **Copper loss input:** **P_cu**
+
+The winding generates copper loss **P_cu**, while the stator generates iron loss **P_fe**.
+
+## Three Node Model LPTN: Example
+<div style="text-align: center;">
+  <img src="/assets/images/TNN_/TNN_03.png" alt="PINN Difference" width="800">
+</div>
 
 #### Node Energy-Balance Equations
 
-$$C_w\dot{T}_w = P_{cu} - \frac{T_w - T_h}{R_{wh}}$$
+$$C_w\dot{T}_w = P_{cu} - \frac{T_w - T_s}{R_{ws}}$$
 
-$$C_h\dot{T}_h = \frac{T_w - T_h}{R_{wh}} - \frac{T_h - T_c}{R_{hc}}$$
+$$C_s\dot{T}_s = P_{fe} + \frac{T_w - T_s}{R_{ws}} - \frac{T_s - T_h}{R_{sh}}$$
 
-#### State, Input, and Boundary Vectors
+$$C_h\dot{T}_h = \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
 
-$$\mathbf{T} = \begin{bmatrix} T_w \\ T_h \end{bmatrix}, \qquad \mathbf{P} = \begin{bmatrix} P_{cu} \\ 0 \end{bmatrix}, \qquad \mathbf{T}_b = \begin{bmatrix} T_c \end{bmatrix}$$
+| Symbol | Description |
+| :--- | :--- |
+| **R_ws** | Winding-to-stator thermal resistance |
+| **R_sh** | Stator-to-housing thermal resistance |
+| **R_hc** | Housing-to-coolant thermal resistance |
+
+#### State and Input Vectors
+
+$$\mathbf{T} = \begin{bmatrix} T_w \\ T_s \\ T_h \end{bmatrix}, \qquad \mathbf{P} = \begin{bmatrix} P_{cu} \\ P_{fe} \\ 0 \end{bmatrix}, \qquad \mathbf{T}_b = \begin{bmatrix} T_c \end{bmatrix}$$
 
 #### Matrix Formulation
 
@@ -455,21 +470,19 @@ $$\mathbf{C}\dot{\mathbf{T}} = \mathbf{P} - \mathbf{G}\mathbf{T} + \mathbf{B}\ma
 
 where the system matrices are defined as:
 
-$$\mathbf{C} = \begin{bmatrix} C_w & 0 \\ 0 & C_h \end{bmatrix}$$
+$$\mathbf{C} = \begin{bmatrix} C_w & 0 & 0 \\ 0 & C_s & 0 \\ 0 & 0 & C_h \end{bmatrix}$$
 
-$$\mathbf{G} = \begin{bmatrix} \frac{1}{R_{wh}} & -\frac{1}{R_{wh}} \\ -\frac{1}{R_{wh}} & \frac{1}{R_{wh}} + \frac{1}{R_{hc}} \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 0 \\ \frac{1}{R_{hc}} \end{bmatrix}$$
+$$\mathbf{G} = \begin{bmatrix} \frac{1}{R_{ws}} & -\frac{1}{R_{ws}} & 0 \\ -\frac{1}{R_{ws}} & \frac{1}{R_{ws}} + \frac{1}{R_{sh}} & -\frac{1}{R_{sh}} \\ 0 & -\frac{1}{R_{sh}} & \frac{1}{R_{sh}} + \frac{1}{R_{hc}} \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 0 \\ 0 \\ \frac{1}{R_{hc}} \end{bmatrix}$$
 
-#### State-Space Representation
+#### State-Space Form
 
 $$\dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_b$$
 
-If only the winding temperature is required as the system output:
+If winding and stator temperatures are the required outputs:
 
-$$y = \begin{bmatrix} 1 & 0 \end{bmatrix}\mathbf{T} = T_w$$
+$$\mathbf{y} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}\mathbf{T} = \begin{bmatrix} T_w \\ T_s \end{bmatrix}$$
 
-Here, copper loss heats the winding, heat conducts from the winding to the housing, and the housing rejects it to the coolant.
-
-
+Copper loss heats the winding, heat flows sequentially through the stator and housing, and the housing rejects it to the coolant. Iron loss directly heats the stator.
 
 
 
