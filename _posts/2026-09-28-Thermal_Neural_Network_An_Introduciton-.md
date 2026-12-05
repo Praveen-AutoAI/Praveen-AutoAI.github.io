@@ -20,7 +20,7 @@ Because of its low computational cost, LPTN modeling is ideal for real-time ther
 
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
-  <div style="font-style: italic; font-size: 14px; margin-top: 5px;"> (a) discretized element and (b) its thermal network.
+  <div style="font-style: italic; font-size: 16px; margin-top: 5px;"> (a) discretized element and (b) its thermal network.
   </div>
 </div>
 
