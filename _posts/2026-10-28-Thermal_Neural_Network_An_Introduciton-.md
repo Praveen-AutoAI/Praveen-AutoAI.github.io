@@ -60,29 +60,6 @@ $$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
 | Ground or reference voltage | Coolant or ambient temperature |
 
 
-### 1.1 Automotive Use Cases of LPTN Models
-
-#### 1. Component-Level Thermal Estimation & Protection (Virtual Sensing)
-* **EV Traction Motors:** Estimates rotating rotor magnet temperatures (preventing demagnetization) and stator winding hotspots (protecting insulation) without physical sensors.
-* **Traction Inverters & Power Electronics:** Tracks IGBT and SiC MOSFET junction temperatures during rapid torque transients to prevent thermal runaway or solder fatigue.
-* **High-Voltage Battery Packs:** Predicts internal cell core temperatures from surface sensors and current load to prevent lithium plating during fast charging.
-* **On-Board Chargers (OBC) & DC-DC Converters:** Monitors transformer windings and switching devices to manage thermal limits during stationary charging.
-
-#### 2. Real-Time Control & Thermal Management
-* **Predictive Power Derating:** Safely maximizes peak motor torque or DC fast-charging power right up to component thermal limits instead of relying on conservative safety margins.
-* **Active Cooling System Control:** Dynamically adjusts electric water pumps, cooling fans, radiator shutters, and chiller valves based on predicted heat loads.
-* **Battery Preconditioning:** Calculates the exact heating or cooling power needed to bring the battery pack into its optimal temperature window before fast charging.
-
-#### 3. Vehicle-Level System Simulation (1D CAE)
-* **Drive-Cycle Energy & Range Analysis:** Simulates multi-hour drive cycles (e.g., WLTP, EPA, hill climbs) to evaluate how powertrain and HVAC thermal loads affect total EV range.
-* **Integrated Thermal Management:** Models coupled coolant loops, refrigerant circuits, cabin climate control, and heat-pump/waste-heat recovery strategies together.
-* **Hardware-in-the-Loop (HiL) Testing:** Runs real-time thermal plant models on HiL benches to validate BMS and MCU fault-handling software before physical prototypes are built.
-
-#### 4. Early Design Optimization & Sizing
-* **Rapid Parameter Sweeps:** Quickly tests how changes in cooling jacket geometry, winding fill factor, or thermal interface materials (TIMs) impact peak temperatures.
-* **Electro-Thermal Co-Simulation:** Couples thermal networks with electromagnetic or electrical models to capture temperature-dependent losses (such as rising copper resistance with heat).
-
-
 ## 2. Fundamental Building Blocks
 
 ### Summary of Core Elements
@@ -433,6 +410,29 @@ $$C_i\frac{dT_i}{dt} = P_i + \sum_j \frac{T_j - T_i}{R_{ij}}$$
 The model offers an effective balance between physical interpretability, prediction accuracy, and computational efficiency. For traction-motor thermal modelling, it is particularly valuable for predicting winding, rotor, magnet, housing, and coolant temperatures over transient vehicle operating cycles.
 
 While LPTNs are computationally efficient and useful for real-time and system-level thermal analysis, their accuracy is limited by simplifications, parameter uncertainties, and the need for careful calibration. For applications requiring high spatial resolution or detailed transient analysis, high-fidelity methods like FEA or CFD are more appropriate.
+
+### Automotive Use Cases of LPTN Models
+
+#### 1. Component-Level Thermal Estimation & Protection (Virtual Sensing)
+* **EV Traction Motors:** Estimates rotating rotor magnet temperatures (preventing demagnetization) and stator winding hotspots (protecting insulation) without physical sensors.
+* **Traction Inverters & Power Electronics:** Tracks IGBT and SiC MOSFET junction temperatures during rapid torque transients to prevent thermal runaway or solder fatigue.
+* **High-Voltage Battery Packs:** Predicts internal cell core temperatures from surface sensors and current load to prevent lithium plating during fast charging.
+* **On-Board Chargers (OBC) & DC-DC Converters:** Monitors transformer windings and switching devices to manage thermal limits during stationary charging.
+
+#### 2. Real-Time Control & Thermal Management
+* **Predictive Power Derating:** Safely maximizes peak motor torque or DC fast-charging power right up to component thermal limits instead of relying on conservative safety margins.
+* **Active Cooling System Control:** Dynamically adjusts electric water pumps, cooling fans, radiator shutters, and chiller valves based on predicted heat loads.
+* **Battery Preconditioning:** Calculates the exact heating or cooling power needed to bring the battery pack into its optimal temperature window before fast charging.
+
+#### 3. Vehicle-Level System Simulation (1D CAE)
+* **Drive-Cycle Energy & Range Analysis:** Simulates multi-hour drive cycles (e.g., WLTP, EPA, hill climbs) to evaluate how powertrain and HVAC thermal loads affect total EV range.
+* **Integrated Thermal Management:** Models coupled coolant loops, refrigerant circuits, cabin climate control, and heat-pump/waste-heat recovery strategies together.
+* **Hardware-in-the-Loop (HiL) Testing:** Runs real-time thermal plant models on HiL benches to validate BMS and MCU fault-handling software before physical prototypes are built.
+
+#### 4. Early Design Optimization & Sizing
+* **Rapid Parameter Sweeps:** Quickly tests how changes in cooling jacket geometry, winding fill factor, or thermal interface materials (TIMs) impact peak temperatures.
+* **Electro-Thermal Co-Simulation:** Couples thermal networks with electromagnetic or electrical models to capture temperature-dependent losses (such as rising copper resistance with heat).
+
 
 ### Example: Three-Node Motor Thermal Model
 
