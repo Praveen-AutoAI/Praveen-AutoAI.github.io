@@ -48,3 +48,22 @@ $$
 $$
 
 This model is computationally efficient and physically meaningful. However, accurately determining thermal resistances, capacitances, and losses is difficult because they depend on temperature, speed, coolant flow, material interfaces, and operating conditions.
+
+---
+
+## Challenges in LPTN Modeling
+
+While the LPTN model is computationally efficient and physically meaningful, it has limitations:
+
+1. **Parameter Dependency**: Thermal resistances, capacitances, and heat generation rates depend on various factors, including:
+   - Temperature
+   - Speed
+   - Coolant flow
+   - Material interfaces
+   - Operating conditions
+
+2. **Parameter Estimation**: Accurately determining these parameters is challenging and often requires extensive experimental calibration or high-fidelity simulations.
+
+---
+
+By combining the physical foundation of LPTNs with the adaptability of neural networks, **Thermal Neural Networks (TNNs)** address these challenges, enabling more accurate and robust thermal predictions under varying operating conditions.
