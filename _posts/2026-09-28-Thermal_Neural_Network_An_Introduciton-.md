@@ -15,16 +15,14 @@ A **Lumped-Parameter Thermal Network (LPTN)** is a fast, reduced-order thermal m
 
 Because of its low computational cost, LPTN modeling is ideal for real-time thermal estimation and vehicle-level transient simulations in EV traction motors, battery packs, power electronics, inverters, and cooling systems.
 
-## Lumped Parameter Thermal Network of PMSM 
-<div style="text-align: center;">
-  <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
-</div> 
 
-## Lumped Parameter Thermal Network of PMSM
+### Idea of Discretization to Thermal Networking
 
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
-  <p style="font-style: italic; font-size: 14px;"> A discretized element and its thermal network.</p>
+  <div style="font-style: italic; font-size: 14px; margin-top: 5px;">
+    A discretized element and its thermal network.
+  </div>
 </div>
 
 
