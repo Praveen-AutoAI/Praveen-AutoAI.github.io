@@ -10,6 +10,19 @@ math: true
 
 # Lumped-Parameter Thermal Network (LPTN) Model
 
+## Key Questions Driving the Need for Fast/Efficient/Accurate enough Thermal Modeling
+
+1. How can we estimate critical internal temperatures (e.g., winding, magnet, rotor) that cannot be directly measured during operation?
+
+2. How can we achieve accurate thermal predictions without the computational cost of high-fidelity simulations like CFD or FEA?
+
+3. How can we design real-time thermal management systems for complex systems like EV motors, battery packs, and power electronics?
+
+4. How can we predict transient thermal behavior during overloads or rapid changes in operating conditions?
+
+5. How can we optimize the thermal design of a system without extensive physical prototyping?
+
+
 ## Introduction
 A **Lumped-Parameter Thermal Network (LPTN)** is a fast, reduced-order thermal model that simplifies complex physical systems into a small network of discrete regions. Rather than solving full 3D temperature distributions via CFD or FEA, each region is treated as a single node with an average temperature, connected by thermal resistances, capacitances, heat sources, and boundary conditions. 
 
