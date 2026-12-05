@@ -20,6 +20,14 @@ Because of its low computational cost, LPTN modeling is ideal for real-time ther
   <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
 </div> 
 
+## Lumped Parameter Thermal Network of PMSM
+
+<div style="text-align: center;">
+  <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
+  <p style="font-style: italic; font-size: 14px;">Figure 1: Lumped Parameter Thermal Network of a Permanent Magnet Synchronous Machine (PMSM).</p>
+</div>
+
+
 ## 1. Electrical and Thermal Circuit Analogy
 
 The fundamental principle of an LPTN is that heat flow can be modeled analogously to electrical current flow.
