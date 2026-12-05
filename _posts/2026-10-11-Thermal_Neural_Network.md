@@ -66,3 +66,126 @@ While the LPTN model is computationally efficient and physically meaningful, it 
 ---
 
 By combining the physical foundation of LPTNs with the adaptability of neural networks, **Thermal Neural Networks (TNNs)** address these challenges, enabling more accurate and robust thermal predictions under varying operating conditions.
+
+# Transition to a Thermal Neural Network for Winding-Temperature Estimation
+
+Consider the dominant heat-transfer path in an electric motor:
+
+$$
+\boxed{ \text{Winding} \rightarrow \text{Stator} \rightarrow \text{Housing} \rightarrow \text{Coolant} }
+$$
+
+The winding generates heat primarily through copper losses. This heat passes through the stator and housing before being removed by the coolant. Although housing and coolant temperatures are relatively easy to measure, direct winding-temperature measurement is often difficult. A **Thermal Neural Network (TNN)** can estimate the inaccessible winding temperature while preserving the physical energy balance of a Lumped-Parameter Thermal Network.
+
+---
+
+## Thermal State-Space Model
+
+Define the thermal state vector as:
+
+$$
+\mathbf{T}_k = 
+\begin{bmatrix} 
+T_{w,k} \\ 
+T_{s,k} \\ 
+T_{h,k} 
+\end{bmatrix},
+$$
+
+where \( T_w \), \( T_s \), and \( T_h \) represent the **winding**, **stator**, and **housing** temperatures, respectively. The coolant temperature \( T_c \) is treated as a measured boundary condition.
+
+---
+
+### Continuous Thermal Model
+
+The continuous thermal model is given by:
+
+$$
+\boxed{ \mathbf{C}_{\theta}\dot{\mathbf{T}} = \mathbf{P} - \mathbf{G}_{\theta}\mathbf{T} + \mathbf{B}_{\theta}T_c }
+$$
+
+where:
+
+- The **thermal-capacitance matrix** is:
+
+  $$
+  \mathbf{C}_{\theta} = 
+  \begin{bmatrix} 
+  C_w & 0 & 0 \\ 
+  0 & C_s & 0 \\ 
+  0 & 0 & C_h 
+  \end{bmatrix},
+  $$
+
+  with \( C_w \), \( C_s \), and \( C_h \) representing the thermal capacitances of the winding, stator, and housing, respectively.
+
+- The **thermal-conductance matrix** is:
+
+  $$
+  \mathbf{G}_{\theta} = 
+  \begin{bmatrix} 
+  g_{ws} & -g_{ws} & 0 \\ 
+  -g_{ws} & g_{ws} + g_{sh} & -g_{sh} \\ 
+  0 & -g_{sh} & g_{sh} + g_{hc} 
+  \end{bmatrix},
+  $$
+
+  where:
+  - \( g_{ws} \): Conductance between winding and stator.
+  - \( g_{sh} \): Conductance between stator and housing.
+  - \( g_{hc} \): Conductance between housing and coolant.
+
+- The **coolant boundary-input matrix** is:
+
+  $$
+  \mathbf{B}_{\theta} = 
+  \begin{bmatrix} 
+  0 \\ 
+  0 \\ 
+  g_{hc} 
+  \end{bmatrix},
+  $$
+
+  where \( g_{hc} \) represents the conductance between the housing and the coolant.
+
+- The **heat-generation vector** is:
+
+  $$
+  \mathbf{P}_k = 
+  \begin{bmatrix} 
+  P_{w,k} \\ 
+  P_{s,k} \\ 
+  P_{h,k} 
+  \end{bmatrix},
+  $$
+
+  where:
+  - \( P_{w,k} \): Winding copper loss.
+  - \( P_{s,k} \): Stator iron loss.
+  - \( P_{h,k} \): Housing heat generation (if any).
+
+---
+
+### Discretized Thermal Model
+
+Using forward-Euler discretization, the temperature update equation becomes:
+
+$$
+\boxed{ 
+\mathbf{T}_{k+1} = \mathbf{T}_k + \Delta t\,\mathbf{C}_{\theta,k}^{-1} 
+\left[ \mathbf{P}_k - \mathbf{G}_{\theta,k}\mathbf{T}_k + \mathbf{B}_{\theta,k}T_{c,k} \right] 
+}
+$$
+
+Here:
+- \( \Delta t \): Time step for discretization.
+- \( \mathbf{C}_{\theta,k}^{-1} \): Inverse of the thermal-capacitance matrix at time step \( k \).
+- \( \mathbf{P}_k \): Heat-generation vector at time step \( k \).
+- \( \mathbf{G}_{\theta,k} \): Thermal-conductance matrix at time step \( k \).
+- \( \mathbf{B}_{\theta,k} \): Coolant boundary-input matrix at time step \( k \).
+- \( T_{c,k} \): Coolant temperature at time step \( k \).
+
+---
+
+This discretized model forms the foundation for integrating a **Thermal Neural Network (TNN)**, which can estimate inaccessible temperatures (e.g., winding temperature) while preserving the physical energy balance of the Lumped-Parameter Thermal Network.
+
