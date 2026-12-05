@@ -8,7 +8,8 @@ tags: [Data Science, Deep Learning, AI,PINN]
 math: true
 ---
 
-## Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-1
+## <span style="color:blue;">Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-1</span>
+
 
 ### Conception of Lumped-Parameter Thermal Network (LPTN) Model 
 
