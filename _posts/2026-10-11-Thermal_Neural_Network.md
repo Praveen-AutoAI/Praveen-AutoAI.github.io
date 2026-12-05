@@ -10,13 +10,13 @@ math: true
 
 ### <span style="color:blue;">Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-2</span>
 
-### Transformation of Hard-Coded Lumped-Parameter Thermal Network (LPTN) to Self-Learning Thermal Neural Network (TNN)
+## 1. Transformation of Hard-Coded Lumped-Parameter Thermal Network (LPTN) to Self-Learning Thermal Neural Network (TNN)
 
 A **Thermal Neural Network (TNN)** combines the physical interpretability of a Lumped-Parameter Thermal Network (LPTN) with the adaptability of machine learning. It is useful for electric motors, batteries, and power electronics, where temperatures must be predicted rapidly under varying operating conditions.
 
 ---
 
-### Starting from an LPTN
+### 1.1 Starting from an LPTN
 
 An **LPTN** divides a thermal system into nodes representing components such as motor windings, stator iron, rotor, housing, and coolant. Each node has a temperature, thermal capacitance, and heat source. Thermal resistances connect the nodes and govern heat transfer.
 
@@ -50,7 +50,7 @@ $$
 
 ---
 
-### Challenges in LPTN Modeling
+### 1.2 Challenges in LPTN Modeling
 
 While the LPTN model is computationally efficient and physically meaningful, it has limitations:
 
