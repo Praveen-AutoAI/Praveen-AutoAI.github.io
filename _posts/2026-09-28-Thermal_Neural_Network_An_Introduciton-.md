@@ -65,14 +65,14 @@ $$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
 
 <div style="flex: 1;">
 
-| **Electrical Quantity**       | **Thermal Equivalent**            |
-|-------------------------------|------------------------------------|
-| Voltage, \( V \)              | Temperature, \( T \)              |
-| Current, \( I \)              | Heat-flow rate, \( \dot{Q} \)     |
-| Electrical resistance, \( R \)| Thermal resistance, \( R_{\mathrm{th}} \) |
-| Electrical capacitance, \( C \)| Thermal capacitance, \( C_{\mathrm{th}} \) |
-| Current source                | Heat-generation source            |
-| Ground or reference voltage   | Coolant or ambient temperature    |
+| Electrical Quantity | Thermal Equivalent |
+| :--- | :--- |
+| Voltage, $V$ | Temperature, $T$ |
+| Current, $I$ | Heat-flow rate, $\dot{Q}$ |
+| Electrical resistance, $R$ | Thermal resistance, $R_{\mathrm{th}}$ |
+| Electrical capacitance, $C$ | Thermal capacitance, $C_{\mathrm{th}}$ |
+| Current source | Heat-generation source |
+| Ground or reference voltage | Coolant or ambient temperature |
 
 </div>
 
