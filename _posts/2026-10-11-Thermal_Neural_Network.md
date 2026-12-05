@@ -67,7 +67,7 @@ While the LPTN model is computationally efficient and physically meaningful, it 
 
 By combining the physical foundation of LPTNs with the adaptability of neural networks, **Thermal Neural Networks (TNNs)** address these challenges, enabling more accurate and robust thermal predictions under varying operating conditions.
 
-### Transition to a Thermal Neural Network for Winding-Temperature Estimation
+## 2. Transition to a Thermal Neural Network for Winding-Temperature Estimation
 
 Consider the dominant heat-transfer path in an electric motor:
 
@@ -79,7 +79,7 @@ The winding generates heat primarily through copper losses. This heat passes thr
 
 ---
 
-## Thermal State-Space Model
+### 2.1 Thermal State-Space Model
 
 Define the thermal state vector as:
 
@@ -96,7 +96,7 @@ where \( T_w \), \( T_s \), and \( T_h \) represent the **winding**, **stator**,
 
 ---
 
-### Continuous Thermal Model
+### 2.2 Continuous Thermal Model
 
 The continuous thermal model is given by:
 
@@ -166,7 +166,7 @@ where:
 
 ---
 
-### Discretized Thermal Model
+### 2.3 Discretized Thermal Model
 
 Using forward-Euler discretization, the temperature update equation becomes:
 
