@@ -24,7 +24,7 @@ Because of its low computational cost, LPTN modeling is ideal for real-time ther
 
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
-  <p style="font-style: italic; font-size: 14px;">Figure 1: Lumped Parameter Thermal Network of a Permanent Magnet Synchronous Machine (PMSM).</p>
+  <p style="font-style: italic; font-size: 14px;"> A discretized element and its thermal network.</p>
 </div>
 
 
