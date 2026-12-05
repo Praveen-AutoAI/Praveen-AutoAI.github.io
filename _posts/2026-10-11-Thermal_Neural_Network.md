@@ -67,7 +67,7 @@ While the LPTN model is computationally efficient and physically meaningful, it 
 
 By combining the physical foundation of LPTNs with the adaptability of neural networks, **Thermal Neural Networks (TNNs)** address these challenges, enabling more accurate and robust thermal predictions under varying operating conditions.
 
-# Transition to a Thermal Neural Network for Winding-Temperature Estimation
+### Transition to a Thermal Neural Network for Winding-Temperature Estimation
 
 Consider the dominant heat-transfer path in an electric motor:
 
