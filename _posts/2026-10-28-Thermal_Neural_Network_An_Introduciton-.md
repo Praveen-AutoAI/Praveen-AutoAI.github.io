@@ -444,7 +444,7 @@ Consider a simplified motor with three thermal nodes:
 
 The winding generates copper loss **P_cu**, while the stator generates iron loss **P_fe**.
 
-## Three Node Model LPTN: Example
+## Three Node LPTN Model: Motor as an Example
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_03.png" alt="PINN Difference" width="800">
 </div>
