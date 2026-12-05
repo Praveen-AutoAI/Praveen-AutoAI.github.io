@@ -48,8 +48,6 @@ $$
 \dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_b
 $$
 
-This model is computationally efficient and physically meaningful. However, accurately determining thermal resistances, capacitances, and losses is difficult because they depend on temperature, speed, coolant flow, material interfaces, and operating conditions.
-
 ---
 
 ### Challenges in LPTN Modeling
