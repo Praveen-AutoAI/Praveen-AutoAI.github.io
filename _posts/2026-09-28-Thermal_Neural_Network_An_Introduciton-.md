@@ -47,6 +47,39 @@ $$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
 | Ground or reference voltage | Coolant or ambient temperature |
 
 
+<div style="display: flex; justify-content: space-between; align-items: flex-start;">
+
+<div style="flex: 1; margin-right: 20px;">
+
+The fundamental principle of an LPTN is that heat flow can be modeled analogously to electrical current flow.
+
+In an electrical circuit, a voltage difference drives current through an electrical resistance:
+
+$$I = \frac{V_1 - V_2}{R}$$
+
+Similarly, in a thermal network, a temperature difference drives heat flow through a thermal resistance:
+
+$$\dot{Q} = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
+
+</div>
+
+<div style="flex: 1;">
+
+| **Electrical Quantity**       | **Thermal Equivalent**            |
+|-------------------------------|------------------------------------|
+| Voltage, \( V \)              | Temperature, \( T \)              |
+| Current, \( I \)              | Heat-flow rate, \( \dot{Q} \)     |
+| Electrical resistance, \( R \)| Thermal resistance, \( R_{\mathrm{th}} \) |
+| Electrical capacitance, \( C \)| Thermal capacitance, \( C_{\mathrm{th}} \) |
+| Current source                | Heat-generation source            |
+| Ground or reference voltage   | Coolant or ambient temperature    |
+
+</div>
+
+</div>
+
+
+
 ### 1.1 Automotive Use Cases of LPTN Models
 
 #### 1. Component-Level Thermal Estimation & Protection (Virtual Sensing)
