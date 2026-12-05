@@ -8,9 +8,11 @@ tags: [Data Science, Deep Learning, AI,PINN]
 math: true
 ---
 
-# Lumped-Parameter Thermal Network (LPTN) Model
+## Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-1
 
-## Key Questions Driving the Need for Fast/Efficient/Accurate enough Thermal Modeling
+### Lumped-Parameter Thermal Network (LPTN) Model
+
+#### Key Questions Driving the Need for Fast/Efficient/Accurate enough Thermal Modeling
 
 1. How can we estimate critical internal temperatures (e.g., winding, magnet, rotor) that cannot be directly measured during operation?
 
