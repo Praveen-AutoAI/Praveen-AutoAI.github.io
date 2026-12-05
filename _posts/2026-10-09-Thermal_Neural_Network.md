@@ -7,3 +7,66 @@ categories: [Machine Learning, Engineering, Scientific Machine Learning, PINN]
 tags: [Data Science, Deep Learning, AI,PINN]
 math: true
 ---
+
+## Thermal Neural Networks: From LPTN State Space to Neural Networks
+
+A **Thermal Neural Network (TNN)** combines the physical interpretability of a **Lumped-Parameter Thermal Network (LPTN)** with the adaptability of machine learning. It is particularly useful for applications in **electric motors, batteries, and power electronics**, where temperatures must be predicted rapidly under varying operating conditions.
+
+---
+
+## Starting from an LPTN
+
+An **LPTN** divides a thermal system into nodes representing components such as motor windings, stator iron, rotor, housing, and coolant. Each node is characterized by:
+
+- **Temperature**: The average temperature of the node.
+- **Thermal capacitance**: Governs how quickly the node temperature changes.
+- **Heat source**: Represents heat generation within the node.
+
+Thermal resistances connect the nodes and govern heat transfer between them.
+
+For node \( i \), the energy balance is:
+
+$$
+C_i \frac{dT_i}{dt} = P_i + \sum_j \frac{T_j - T_i}{R_{ij}}
+$$
+
+Here:
+- \( C_i \): Thermal capacitance of node \( i \), determining how quickly the node temperature changes.
+- \( P_i \): Heat generation in node \( i \).
+- \( R_{ij} \): Thermal resistance between nodes \( i \) and \( j \), controlling heat transfer.
+
+For the complete thermal network, the energy balance can be expressed in matrix form as:
+
+$$
+\mathbf{C}\dot{\mathbf{T}} = \mathbf{P} - \mathbf{G}\mathbf{T} + \mathbf{B}\mathbf{T}_b
+$$
+
+where:
+- \( \mathbf{C} \): Thermal-capacitance matrix.
+- \( \mathbf{G} \): Thermal-conductance matrix.
+- \( \mathbf{T}_b \): Boundary temperatures (e.g., coolant temperature).
+
+Rearranging this equation gives the **state-space representation**:
+
+$$
+\dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_b
+$$
+
+---
+
+## Challenges in LPTN Modeling
+
+While the LPTN model is computationally efficient and physically meaningful, it has limitations:
+
+1. **Parameter Dependency**: Thermal resistances, capacitances, and heat generation rates depend on various factors, including:
+   - Temperature
+   - Speed
+   - Coolant flow
+   - Material interfaces
+   - Operating conditions
+
+2. **Parameter Estimation**: Accurately determining these parameters is challenging and often requires extensive experimental calibration or high-fidelity simulations.
+
+---
+
+By combining the physical foundation of LPTNs with the adaptability of neural networks, **Thermal Neural Networks (TNNs)** address these challenges, enabling more accurate and robust thermal predictions under varying operating conditions.
