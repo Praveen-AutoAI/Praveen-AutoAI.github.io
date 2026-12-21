@@ -1,8 +1,3 @@
-<!-- html -->
-<style>
-  h1.post-title, h1.page__title, h1.entry-title { color: #0d6efd; }
-</style>
-
 ---
 layout: post
 title: "Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-2"
