@@ -400,7 +400,7 @@ Because the forward-Euler thermal update equations are fully differentiable, gra
 
 > **Practical Takeaway:** The TNN must be trained on continuous, time-series heating and cooling cycles rather than isolated steady-state operating points. Without transient trajectories, the network may fit steady-state temperatures well while failing to capture dynamic thermal inertia.
 
-### 8. Why Is This Better Than a Conventional Black-Box Neural Network?
+### 5. Why Is This Better Than a Conventional Black-Box Neural Network?
 
 | Characteristic | Conventional LPTN | Black-Box Neural Network | Thermal Neural Network (TNN) |
 | :--- | :--- | :--- | :--- |
@@ -414,3 +414,10 @@ Because the forward-Euler thermal update equations are fully differentiable, gra
 | **Training data** | Useful for calibration | Essential | Essential |
 
 > **Key Insight:** The main advantage of a TNN is not simply that it uses a neural network—it is that it uses machine learning *only where needed*, while preserving the governing physics of heat transfer.
+
+
+
+
+### References
+
+- W. Kirchgässner, O. Wallscheid, and J. Böcker, *"Thermal Neural Networks: Lumped-Parameter Thermal Modeling With State-Space Machine Learning,"* 2021.
