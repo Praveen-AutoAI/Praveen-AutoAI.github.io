@@ -207,39 +207,43 @@ This discretized model forms the foundation for integrating a **Thermal Neural N
 
 ### 3. Introducing the Neural Network
 
-Now comes the interesting part.
-
-Instead of manually determining the thermal parameters, what if a neural network could learn them from measured motor operating data?
+Now comes the interesting part. Instead of manually determining the thermal parameters, what if a neural network could learn them from measured motor operating data?
 
 We introduce three quantities:
 
-$$
-\kappa_w = \frac{1}{C_w}
-$$
+**Thermal capacitance:**
 
 $$
-\gamma_{ws} = \frac{1}{R_{ws}}
+C_w
 $$
 
-$$
-\pi_w = P_{cu}
-$$
-
-Here:
-- $\kappa_w$: Represents inverse thermal capacitance.
-- $\gamma_{ws}$: Represents thermal conductance.
-- $\pi_w$: Represents heat generation.
-
-The temperature update becomes:
+**Thermal conductance:**
 
 $$
-T_w[k+1] =
-T_w[k] +
-\Delta t \, \kappa_w
+g_{ws}
+$$
+
+**Heat generation:**
+
+$$
+P_w
+$$
+
+The temperature update remains:
+
+$$
+\boxed{
+T_{w,k+1}
+=
+T_{w,k}
++
+\Delta t\,C_w^{-1}
 \left[
-\pi_w +
-(T_s[k] - T_w[k]) \gamma_{ws}
+P_{w,k}
++
+g_{ws,k}(T_{s,k}-T_{w,k})
 \right]
+}
 $$
 
 Instead of using fixed or manually calibrated parameters, we allow a neural network to estimate the unknown quantities.
@@ -247,31 +251,47 @@ Instead of using fixed or manually calibrated parameters, we allow a neural netw
 For example:
 
 $$
-\gamma_{ws}[k] = f_{\theta}(I[k], n[k], T_w[k], T_s[k])
+g_{ws,k}
+=
+f_{\boldsymbol{\theta}_g}
+(I_k,n_k,T_{w,k},T_{s,k})
 $$
 
 Where:
-- $I$: Motor current
-- $n$: Motor speed
-- $T_w, T_s$: Thermal states
-- $\theta$: Trainable neural network weights
+- $I_k$: Motor current
+- $n_k$: Motor speed
+- $T_{w,k}, T_{s,k}$: Thermal states
+- $\boldsymbol{\theta}_g$: Trainable neural network weights
 
 The neural network learns how thermal conductance changes with operating conditions.
 
 Similarly, another neural network can estimate heat generation:
 
 $$
-\pi_w[k] = g_{\phi}(I[k], n[k], T_w[k])
+P_{w,k}
+=
+f_{\boldsymbol{\theta}_P}
+(I_k,n_k,T_{w,k})
 $$
 
 The resulting model is:
 
 $$
-T_w[k+1] =
-T_w[k] + \Delta t \, \kappa_w \Big[
-g_{\phi}(\cdot) +
-(T_s[k] - T_w[k]) f_{\theta}(\cdot)
+\boxed{
+\begin{aligned}
+T_{w,k+1}
+=
+T_{w,k}
++
+\Delta t\,C_w^{-1}
+\Big[
+&f_{\boldsymbol{\theta}_P}(\cdot)\\
+&+
+(T_{s,k}-T_{w,k})
+f_{\boldsymbol{\theta}_g}(\cdot)
 \Big]
+\end{aligned}
+}
 $$
 
 We have now transformed an LPTN into a neural-network-based thermal state estimator.
@@ -284,4 +304,6 @@ This distinction is the key idea of a TNN.
 
 ### Technical Note:
 This is a simplified, physically dimensioned illustration. The referenced publication uses normalized temperatures and learned quantities, including inverse capacitance, conductance, and loss terms. Its architecture does not require each learned quantity to equal a separately measured physical parameter.
+
+
 
