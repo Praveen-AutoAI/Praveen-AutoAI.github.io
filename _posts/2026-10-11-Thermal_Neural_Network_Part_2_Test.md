@@ -8,7 +8,7 @@ tags: [Data Science, Deep Learning, AI, PINN]
 math: true
 ---
 
-## 0. Introduction: Can a Neural Network Learn How Heat Flows?
+### 0. Introduction: Can a Neural Network Learn How Heat Flows?
 
 Consider an electric motor operating under dynamic, varying load conditions. As the motor produces torque, electrical losses generate heat inside its stator windings. From there, heat propagates outward—flowing toward the stator core, into the motor housing, and eventually out to the cooling system.
 
@@ -29,11 +29,11 @@ This hybrid, physics-guided architecture is the core idea behind a **Thermal Neu
 
 ---
 
-## 1. Transformation of Hard-Coded LPTN to Self-Learning TNN
+### 1. Transformation of Hard-Coded LPTN to Self-Learning TNN
 
 A **Thermal Neural Network (TNN)** combines the physical interpretability of a Lumped-Parameter Thermal Network (LPTN) with the adaptability of machine learning. It is particularly useful for electric motors, batteries, and power electronics, where temperatures must be predicted rapidly under varying operating conditions.
 
-### 1.1 Starting from an LPTN
+#### 1.1 Starting from an LPTN
 
 An **LPTN** divides a thermal system into nodes representing components such as motor windings, stator iron, rotor, housing, and coolant. Each node has a temperature, thermal capacitance, and heat source, while thermal resistances connect the nodes and govern heat transfer.
 
@@ -65,7 +65,7 @@ $$
 \dot{\mathbf{T}} = -\mathbf{C}^{-1}\mathbf{G}\mathbf{T} + \mathbf{C}^{-1}\mathbf{P} + \mathbf{C}^{-1}\mathbf{B}\mathbf{T}_b
 $$
 
-### 1.2 Challenges in Conventional LPTN Modeling
+#### 1.2 Challenges in Conventional LPTN Modeling
 
 While the LPTN model is computationally efficient and physically meaningful, it faces two major challenges:
 
@@ -81,7 +81,7 @@ By combining the physical foundation of LPTNs with the adaptability of neural ne
 
 ---
 
-## 2. Transition to a Thermal Neural Network for Winding-Temperature Estimation
+### 2. Transition to a Thermal Neural Network for Winding-Temperature Estimation
 
 Consider the dominant heat-transfer path in an electric motor:
 
@@ -89,7 +89,7 @@ $$
 \text{Winding} \longrightarrow \text{Stator} \longrightarrow \text{Housing} \longrightarrow \text{Coolant}
 $$
 
-### Three-Node LPTN Model: Simplified Motor
+#### Three-Node LPTN Model: Simplified Motor
 
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_03.png" alt="Three-Node LPTN Model of a Simplified Motor" width="800">
@@ -97,7 +97,7 @@ $$
 
 The winding generates heat primarily through copper losses. This heat passes through the stator and housing before being removed by the coolant. Although housing and coolant temperatures are relatively easy to measure, direct winding-temperature measurement is often difficult. A **Thermal Neural Network (TNN)** estimates the inaccessible winding temperature while preserving the physical energy balance of an LPTN.
 
-### 2.1 Thermal State-Space Model
+#### 2.1 Thermal State-Space Model
 
 Define the thermal state vector at discrete time step ($k$) as:
 
@@ -112,7 +112,7 @@ $$
 
 where ($T_w$), ($T_s$), and ($T_h$) represent the **winding**, **stator**, and **housing** temperatures, respectively, and the coolant temperature ($T_c$) is treated as a measured boundary condition.
 
-### 2.2 Continuous Thermal Model
+#### 2.2 Continuous Thermal Model
 
 The continuous thermal model is given by:
 
@@ -180,7 +180,7 @@ $$
   * ($P_{s,k}$): Stator iron loss.
   * ($P_{h,k}$): Housing heat generation (if any).
 
-### 2.3 Discretized Thermal Model
+#### 2.3 Discretized Thermal Model
 
 Using forward-Euler discretization, the temperature update equation becomes:
 
@@ -207,11 +207,11 @@ Notice that this forms a natural **recurrent model**: the temperature predicted 
 
 ---
 
-## 3. Introducing the Neural Network
+### 3. Introducing the Neural Network
 
 Instead of manually determining the thermal parameters, what if a neural network could learn them directly from measured motor operating data?
 
-### 3.1 Learning Unknown Thermal Parameters
+#### 3.1 Learning Unknown Thermal Parameters
 
 Consider the three core quantities governing the winding node:
 * **Thermal capacitance:** ($C_w$)
@@ -255,7 +255,7 @@ We have now transformed an LPTN into a neural-network-based thermal state estima
 
 > **Technical Note:** This is a simplified, physically dimensioned illustration. The referenced publication uses normalized temperatures and learned quantities—including inverse capacitance, conductance, and loss terms—so its architecture does not require each learned output to match a separately measured physical parameter.
 
-### 3.2 What Does the Neural Network Actually Learn?
+#### 3.2 What Does the Neural Network Actually Learn?
 
 To see why this distinction matters, compare two modeling paradigms:
 
@@ -296,7 +296,7 @@ In this formulation, **thermal memory** is explicitly preserved by the temperatu
 * The **nonlinear learning capability** of neural networks.
 * The **recurrent behavior** of a dynamic state-space model.
 
-### 3.3 Returning to the Full Discretized Thermal Model
+#### 3.3 Returning to the Full Discretized Thermal Model
 
 Extending this concept back to the multi-node state-space equation:
 
@@ -328,7 +328,7 @@ While the mathematical structure is identical to that of the discretized LPTN, t
 
 ---
 
-## 4. Thermal Neural Network Training
+### 4. Thermal Neural Network Training
 
 Suppose we have experimental motor test data containing:
 
@@ -340,7 +340,7 @@ Suppose we have experimental motor test data containing:
 * **Target:**
   * Measured stator winding temperature ($T_{w,k}^{\mathrm{measured}}$)
 
-### End-to-End Training Workflow
+#### End-to-End Training Workflow
 
 * **Initialize** the thermal states ($k = 0$).
 * **Feed** the operating signals and current thermal states into the neural networks.
@@ -349,7 +349,7 @@ Suppose we have experimental motor test data containing:
 * **Compare** the predicted winding temperature ($T_{w,k}^{\mathrm{pred}}$) against the measured temperature ($T_{w,k}^{\mathrm{measured}}$).
 * **Update** the neural network weights via backpropagation through time (BPTT).
 
-### Loss Function
+#### Loss Function
 
 The training objective is formulated as the Mean Squared Error (MSE) over a sequence of ($N$) time steps:
 
@@ -359,7 +359,7 @@ $$
 
 Because the forward-Euler thermal update equations are fully differentiable, gradients flow backward through the physics calculations across multiple time steps, allowing the optimizer to train the entire hybrid dynamic model end to end.
 
-### Training Architecture of a TNN
+#### Training Architecture of a TNN
 
 <div style="text-align: center;">
   <img src="/assets/images/TNN_/TNN_06.png" alt="End-to-End Training Workflow of a Thermal Neural Network" width="800">
@@ -369,7 +369,7 @@ Because the forward-Euler thermal update equations are fully differentiable, gra
 
 ---
 
-## 5. Why Is This Better Than a Conventional Black-Box Neural Network?
+### 5. Why Is This Better Than a Conventional Black-Box Neural Network?
 
 | Characteristic | Conventional LPTN | Black-Box Neural Network | Thermal Neural Network (TNN) |
 | :--- | :--- | :--- | :--- |
@@ -386,7 +386,7 @@ Because the forward-Euler thermal update equations are fully differentiable, gra
 
 ---
 
-## 6. Conclusion: From Physics-Based Modeling to Physics-Guided Learning
+### 6. Conclusion: From Physics-Based Modeling to Physics-Guided Learning
 
 The transition from a conventional Lumped-Parameter Thermal Network (LPTN) to a Thermal Neural Network (TNN) follows three clear steps:
 
@@ -396,7 +396,7 @@ The transition from a conventional Lumped-Parameter Thermal Network (LPTN) to a 
 
 The result is a hybrid architecture that combines the **physical interpretability** of thermal state-space equations with the **flexibility** of data-driven nonlinear learning. For stator winding temperature estimation, this approach is particularly effective because it captures varying operating conditions and thermal history without requiring a detailed geometric thermal model.
 
-### Practical Considerations
+#### Practical Considerations
 
 While effective, reliable deployment still depends on a few key engineering factors:
 
@@ -409,7 +409,7 @@ While effective, reliable deployment still depends on a few key engineering fact
 
 ---
 
-## References
+### References
 
 * W. Kirchgässner, O. Wallscheid, and J. Böcker, *"Thermal Neural Networks: Lumped-Parameter Thermal Modeling With State-Space Machine Learning,"* *Engineering Applications of Artificial Intelligence*, vol. 117, p. 105537, 2023.
 * T. Moroder, [Thermal Neural Network for Temperature Modeling in E-Motors](https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/company/events/conferences/matlab-expo-online/2025/ww-expo-2025-schaeffler-temperature-modeling.pdf), Schaeffler / MATLAB EXPO Online, 2025.
