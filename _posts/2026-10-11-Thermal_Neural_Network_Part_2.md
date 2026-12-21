@@ -180,7 +180,7 @@ $$
 \left( \mathbf{P}_k - \mathbf{G}_{\theta,k}\mathbf{T}_k + \mathbf{B}_{\theta,k} T_{c,k} \right)
 $$
 
-- Here:
+ - Here:
    - $ \Delta t $: Time step for discretization.
    - $ \mathbf{C}_{\theta,k}^{-1} $: Inverse of the thermal-capacitance matrix at time step $k$.
    - $ \mathbf{P}_k $: Heat-generation vector at time step $k$.
