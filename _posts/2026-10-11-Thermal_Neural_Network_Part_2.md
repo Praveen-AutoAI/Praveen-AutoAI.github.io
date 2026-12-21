@@ -73,6 +73,11 @@ $$
 \boxed{ \text{Winding} \rightarrow \text{Stator} \rightarrow \text{Housing} \rightarrow \text{Coolant} }
 $$
 
+### Three Node LPTN Model: Simplified Motor 
+<div style="text-align: center;">
+  <img src="/assets/images/TNN_/TNN_03.png" alt="PINN Difference" width="800">
+</div>
+
 The winding generates heat primarily through copper losses. This heat passes through the stator and housing before being removed by the coolant. Although housing and coolant temperatures are relatively easy to measure, direct winding-temperature measurement is often difficult. A **Thermal Neural Network (TNN)** can estimate the inaccessible winding temperature while preserving the physical energy balance of a Lumped-Parameter Thermal Network.
 
 ---
