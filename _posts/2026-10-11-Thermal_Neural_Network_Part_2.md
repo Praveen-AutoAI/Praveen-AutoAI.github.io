@@ -423,6 +423,26 @@ Because the forward-Euler thermal update equations are fully differentiable, gra
 > **Key Insight:** The main advantage of a TNN is not simply that it uses a neural network—it is that it uses machine learning *only where needed*, while preserving the governing physics of heat transfer.
 
 
+### 6. Conclusion: From Physics-Based Modeling to Physics-Guided Learning
+
+The transition from a conventional Lumped-Parameter Thermal Network (LPTN) to a Thermal Neural Network (TNN) follows three clear steps:
+
+* **Start with physical conservation laws:** Begin with a conventional thermal network governed by energy balance equations.
+* **Discretize for recursive updates:** Express the governing differential equations in discrete time so temperatures can be updated step by step.
+* **Replace manual calibration with learning:** Introduce trainable neural network components instead of manually identifying every thermal conductance, capacitance, and heat-generation relationship.
+
+The result is a hybrid architecture that combines the **physical interpretability** of thermal state-space equations with the **flexibility** of data-driven nonlinear learning. For stator winding temperature estimation, this approach is particularly effective because it captures varying operating conditions and thermal history without requiring a detailed geometric thermal model.
+
+#### Practical Considerations
+
+While effective, reliable deployment still depends on a few key engineering factors:
+
+* **Representative training data:** Datasets must span both heating and cooling transients.
+* **Appropriate state selection:** Choosing thermal nodes that adequately represent the dominant heat-transfer paths.
+* **Numerical stability:** Selecting suitable discretization time steps and bounded parameterizations.
+* **Physical consistency:** Ensuring learned conductances and heat losses remain physically sensible across operating regimes.
+
+> **Core Takeaway:** A conventional neural network learns to *predict temperature*. A Thermal Neural Network learns *how temperature evolves* by embedding neural networks directly inside the equations of heat transfer. That is the fundamental transition from LPTN to TNN.
 
 
 ### References
