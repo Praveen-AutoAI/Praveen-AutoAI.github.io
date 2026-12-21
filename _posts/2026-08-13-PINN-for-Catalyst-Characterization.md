@@ -7,6 +7,14 @@ categories: [Machine Learning, Engineering, Scientific Machine Learning, PINN]
 tags: [PINN, SciML, Physics, Deep Learning, AI]
 math: true
 ---
+<style>
+  .post-title,
+  header h1,
+  article h1:first-of-type {
+    font-size: 1.75rem !important;
+    color: #1a56db !important;
+  }
+</style>
 
 ## Background
 
