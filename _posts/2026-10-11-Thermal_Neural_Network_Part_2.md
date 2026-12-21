@@ -189,6 +189,19 @@ Here:
 - $ \mathbf{B}_{\theta,k} $: Coolant boundary-input matrix at time step $ k $.
 - $ T_{c,k} $: Coolant temperature at time step $ k $.
 
+This equation is important because it tells us how to calculate the winding temperature at the next time step.
+
+We need only:
+
+Current winding temperature
+Current stator core temperature
+Heat generation
+Thermal resistance
+Thermal capacitance
+
+Notice that we already have a recurrent model: the temperature predicted at one time step becomes the initial temperature for the next.
+
+This observation provides the foundation for a Thermal Neural Network.
 
 This discretized model forms the foundation for integrating a **Thermal Neural Network (TNN)**, which can estimate inaccessible temperatures (e.g., winding temperature) while preserving the physical energy balance of the Lumped-Parameter Thermal Network.
 
