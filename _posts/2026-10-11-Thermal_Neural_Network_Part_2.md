@@ -120,8 +120,8 @@ where:
   \end{bmatrix},
   $$
 
-- with $ C_w $, $ C_s $, and $ C_h $ representing the thermal capacitances of the winding, stator, and housing, respectively.
- 
+  - with $C_w$, $C_s$, and $C_h$ representing the thermal capacitances of the winding, stator, and housing, respectively.
+
 - The **thermal-conductance matrix** is:
 
   $$
@@ -133,11 +133,10 @@ where:
   \end{bmatrix},
   $$
 
-- where:
-  - $ g_{ws} $: Conductance between winding and stator.
-  - $ g_{sh} $: Conductance between stator and housing.
-  - $ g_{hc} $: Conductance between housing and coolant.
-
+  - where:
+    - $g_{ws}$: Conductance between winding and stator.
+    - $g_{sh}$: Conductance between stator and housing.
+    - $g_{hc}$: Conductance between housing and coolant.
 
 - The **coolant boundary-input matrix** is:
 
@@ -150,7 +149,7 @@ where:
   \end{bmatrix},
   $$
 
- - where $ g_{hc} $ represents the conductance between the housing and the coolant.
+  - where $g_{hc}$ represents the conductance between the housing and the coolant.
 
 - The **heat-generation vector** is:
 
@@ -163,11 +162,11 @@ where:
   \end{bmatrix},
   $$
 
-- where:
-  - $ P_{w,k} $: Winding copper loss.
-  - $ P_{s,k} $: Stator iron loss.
-  - $ P_{h,k} $: Housing heat generation (if any).
-
+  - where:
+    - $P_{w,k}$: Winding copper loss.
+    - $P_{s,k}$: Stator iron loss.
+    - $P_{h,k}$: Housing heat generation (if any).
+ 
 ---
 
 #### 2.3 Discretized Thermal Model
