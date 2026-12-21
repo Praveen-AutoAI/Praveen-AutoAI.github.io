@@ -472,5 +472,14 @@ $$C_h\dot{T}_h = \frac{T_s - T_h}{R_{sh}} - \frac{T_h - T_c}{R_{hc}}$$
 Winding and stator temperatures are the required outputs Tw and Ts.
 
 
+### References
+
+* W. Kirchgässner, O. Wallscheid, and J. Böcker, *"Thermal Neural Networks: Lumped-Parameter Thermal Modeling With State-Space Machine Learning,"* 2021.
+* C. Adăscăliței, C. S. Marțiș, and S. I. Cosman, *"Validation of LPTN-Based Thermal Modelling for PMSM Using Experimental Data,"* 2025 International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA), Antalya, Turkiye, 2025, pp. 1–6. DOI: [10.1109/ACDSA65407.2025.11166005](https://doi.org)
+* MathWorks Documentation, [PMSM with Thermal Model (Simscape Electrical)](https://in.mathworks.com/help/simscape-electrical/ug/pmsm-with-thermal-model.html)
+* M. Zhao, [Understanding the Lumped-Parameter Thermal Network (LPTN) Method (1/2)](https://shondynamics.de/blog/lumped-parameter-thermal-network-1/), shonDynamics Blog, 2025.
+
+
+
 
 
