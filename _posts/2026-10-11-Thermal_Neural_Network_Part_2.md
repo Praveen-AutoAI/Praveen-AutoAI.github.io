@@ -211,40 +211,14 @@ This discretized model forms the foundation for integrating a **Thermal Neural N
 Now comes the interesting part. Instead of manually determining the thermal parameters, what if a neural network could learn them from measured motor operating data?
 
 We introduce three quantities:
-
-**Thermal capacitance:**
-
-$$
-C_w
-$$
-
-**Thermal conductance:**
-
-$$
-g_{ws}
-$$
-
-**Heat generation:**
-
-$$
-P_w
-$$
+- **Thermal capacitance:** $C_w$
+- **Thermal conductance:** $g_{ws}$
+- **Heat generation:** $P_w$
 
 The temperature update remains:
 
 $$
-\boxed{
-T_{w,k+1}
-=
-T_{w,k}
-+
-\Delta t\,C_w^{-1}
-\left[
-P_{w,k}
-+
-g_{ws,k}(T_{s,k}-T_{w,k})
-\right]
-}
+T_{w,k+1} = T_{w,k} + \Delta t\,C_w^{-1} \left[ P_{w,k} + g_{ws,k}(T_{s,k} - T_{w,k}) \right]
 $$
 
 Instead of using fixed or manually calibrated parameters, we allow a neural network to estimate the unknown quantities.
@@ -252,13 +226,10 @@ Instead of using fixed or manually calibrated parameters, we allow a neural netw
 For example:
 
 $$
-g_{ws,k}
-=
-f_{\boldsymbol{\theta}_g}
-(I_k,n_k,T_{w,k},T_{s,k})
+g_{ws,k} = f_{\boldsymbol{\theta}_g}(I_k, n_k, T_{w,k}, T_{s,k})
 $$
 
-Where:
+where:
 - $I_k$: Motor current
 - $n_k$: Motor speed
 - $T_{w,k}, T_{s,k}$: Thermal states
@@ -269,31 +240,18 @@ The neural network learns how thermal conductance changes with operating conditi
 Similarly, another neural network can estimate heat generation:
 
 $$
-P_{w,k}
-=
-f_{\boldsymbol{\theta}_P}
-(I_k,n_k,T_{w,k})
+P_{w,k} = f_{\boldsymbol{\theta}_P}(I_k, n_k, T_{w,k})
 $$
 
 The resulting model is:
 
 $$
-\boxed{
 \begin{aligned}
-T_{w,k+1}
-=
-T_{w,k}
-+
-\Delta t\,C_w^{-1}
-\Big[
-&f_{\boldsymbol{\theta}_P}(\cdot)\\
-&+
-(T_{s,k}-T_{w,k})
-f_{\boldsymbol{\theta}_g}(\cdot)
-\Big]
+T_{w,k+1} = T_{w,k} + \Delta t\,C_w^{-1} \Big[ &f_{\boldsymbol{\theta}_P}(\cdot) \\
+&+ (T_{s,k} - T_{w,k}) f_{\boldsymbol{\theta}_g}(\cdot) \Big]
 \end{aligned}
-}
 $$
+
 
 We have now transformed an LPTN into a neural-network-based thermal state estimator.
 
