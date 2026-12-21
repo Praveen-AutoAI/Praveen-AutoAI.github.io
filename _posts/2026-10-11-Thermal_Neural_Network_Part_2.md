@@ -385,7 +385,7 @@ Suppose we have experimental motor test data containing:
 * **Feed** the operating signals and current thermal states into the neural networks.
 * **Estimate** the instantaneous thermal conductances ($\mathbf{g}_k$) and heat generation ($\mathbf{P}_k$).
 * **Update** the next temperature states using the discretized LPTN equations.
-* **Compare** the predicted winding temperature ($\hat{T}_{w,k}$) against the measured temperature ($T_{w,k}^{\mathrm{measured}}$).
+* **Compare** the predicted winding temperature ($T_{w,k}^{\mathrm{pred}}$) against the measured temperature ($T_{w,k}^{\mathrm{measured}}$).
 * **Update** the neural network weights via backpropagation through time (BPTT).
 
 
