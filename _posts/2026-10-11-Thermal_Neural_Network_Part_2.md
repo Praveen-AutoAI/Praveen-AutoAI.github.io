@@ -398,6 +398,11 @@ $$
 
 Because the forward-Euler thermal update equations are fully differentiable, gradients flow backward through the physics calculations across multiple time steps. This allows the optimizer to train the entire hybrid dynamic model end to end.
 
+### Training of TNN
+<div style="text-align: center;">
+  <img src="/assets/images/TNN_/TNN_06.png" alt="PINN Difference" width="800">
+</div>
+
 > **Practical Takeaway:** The TNN must be trained on continuous, time-series heating and cooling cycles rather than isolated steady-state operating points. Without transient trajectories, the network may fit steady-state temperatures well while failing to capture dynamic thermal inertia.
 
 ### 5. Why Is This Better Than a Conventional Black-Box Neural Network?
