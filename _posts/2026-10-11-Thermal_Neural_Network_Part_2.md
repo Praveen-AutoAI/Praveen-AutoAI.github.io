@@ -417,27 +417,16 @@ $$
 
 and $\mathbf{u}_k$ represents the available motor operating signals.
 
-The learned conductances are assembled into $\mathbf{G}_{\theta,k}$ and $\mathbf{B}_{\theta,k}$ using the same thermal-network structure.
+The learned conductances are assembled into matrices:
 
-The capacitance matrix may be represented using trainable positive parameters or learned operating-point-dependent quantities.
+$$
+\mathbf{G}_{\theta,k}
+\quad \text{and} \quad
+\mathbf{B}_{\theta,k}
+$$
 
-In a TNN, the unknown relationships are represented by neural networks.
+using the same thermal-network structure.
 
-For example, the heat-generation vector can be learned as:
-
-$$ \boxed{\mathbf{P}_k = f_{\boldsymbol{\theta}_P}(\mathbf{u}_k,\mathbf{T}_k)} $$
-
-Similarly, the thermal conductances can be learned as:
-
-$$ \boxed{\mathbf{g}_k = f_{\boldsymbol{\theta}_g}(\mathbf{u}_k,\mathbf{T}_k)} $$
-
-where:
-
-$$ \mathbf{g}_k = \begin{bmatrix} g_{ws,k} \\ g_{sh,k} \\ g_{hc,k} \end{bmatrix} $$
-
-and $\mathbf{u}_k$ represents the available motor operating signals.
-
-The learned conductances are assembled into $\mathbf{G}_{\theta,k}$ and $\mathbf{B}_{\theta,k}$ using the same thermal-network structure.
 
 The capacitance matrix may be represented using trainable positive parameters or learned operating-point-dependent quantities.
 
