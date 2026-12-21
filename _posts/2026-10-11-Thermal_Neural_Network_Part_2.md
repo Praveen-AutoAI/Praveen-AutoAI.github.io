@@ -180,13 +180,14 @@ $$
 \left( \mathbf{P}_k - \mathbf{G}_{\theta,k}\mathbf{T}_k + \mathbf{B}_{\theta,k} T_{c,k} \right)
 $$
 
- - Here:
-   - $ \Delta t $: Time step for discretization.
-   - $ \mathbf{C}_{\theta,k}^{-1} $: Inverse of the thermal-capacitance matrix at time step $k$.
-   - $ \mathbf{P}_k $: Heat-generation vector at time step $k$.
-   - $ \mathbf{G}_{\theta,k} $: Thermal-conductance matrix at time step $k$.
-   - $ \mathbf{B}_{\theta,k} $: Coolant boundary-input matrix at time step $k$.
-   - $ T_{c,k} $: Coolant temperature at time step $k$.
+Here:
+- $ \Delta t $: Time step for discretization.
+- $ \mathbf{C}_{\theta,k}^{-1} $: Inverse of the thermal-capacitance matrix at time step $k$.
+- $ \mathbf{P}_k $: Heat-generation vector at time step $k$.
+- $ \mathbf{G}_{\theta,k} $: Thermal-conductance matrix at time step $k$.
+- $ \mathbf{B}_{\theta,k} $: Coolant boundary-input matrix at time step $k$.
+- $ T_{c,k} $: Coolant temperature at time step $k$.
+
 
 
 This equation is important because it tells us how to calculate the winding temperature at the next time step.
