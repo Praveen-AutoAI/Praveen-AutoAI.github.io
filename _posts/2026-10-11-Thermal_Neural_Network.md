@@ -10,8 +10,6 @@ tags: [Data Science, Deep Learning, AI,PINN]
 math: true
 ---
 
-### <span style="color:blue;">Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-2</span>
-
 ### 1. Transformation of Hard-Coded Lumped-Parameter Thermal Network (LPTN) to Self-Learning Thermal Neural Network (TNN)
 
 A **Thermal Neural Network (TNN)** combines the physical interpretability of a Lumped-Parameter Thermal Network (LPTN) with the adaptability of machine learning. It is useful for electric motors, batteries, and power electronics, where temperatures must be predicted rapidly under varying operating conditions.
