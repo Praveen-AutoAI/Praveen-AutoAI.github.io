@@ -427,6 +427,5 @@ $$
 
 using the same thermal-network structure.
 
-
 The capacitance matrix may be represented using trainable positive parameters or learned operating-point-dependent quantities.
 
