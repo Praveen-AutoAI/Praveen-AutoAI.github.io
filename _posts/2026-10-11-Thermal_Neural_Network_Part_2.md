@@ -176,13 +176,12 @@ $$
 $$
 
 Here:
-- \( \Delta t \): Time step for discretization.
-- \( \mathbf{C}_{\theta,k}^{-1} \): Inverse of the thermal-capacitance matrix at time step \( k \).
-- \( \mathbf{P}_k \): Heat-generation vector at time step \( k \).
-- \( \mathbf{G}_{\theta,k} \): Thermal-conductance matrix at time step \( k \).
-- \( \mathbf{B}_{\theta,k} \): Coolant boundary-input matrix at time step \( k \).
-- \( T_{c,k} \): Coolant temperature at time step \( k \).
-
+- $ \Delta t $: Time step for discretization.
+- $ \mathbf{C}_{\theta,k}^{-1} $: Inverse of the thermal-capacitance matrix at time step $ k $.
+- $ \mathbf{P}_k $: Heat-generation vector at time step $ k $.
+- $ \mathbf{G}_{\theta,k} $: Thermal-conductance matrix at time step $ k $.
+- $ \mathbf{B}_{\theta,k} $: Coolant boundary-input matrix at time step $ k $.
+- $ T_{c,k} $: Coolant temperature at time step $ k $.
 
 
 This discretized model forms the foundation for integrating a **Thermal Neural Network (TNN)**, which can estimate inaccessible temperatures (e.g., winding temperature) while preserving the physical energy balance of the Lumped-Parameter Thermal Network.
