@@ -1,5 +1,7 @@
 ---
 layout: post
+# yaml
+title_color: "#0d6efd"
 title: "Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-2"
 description: "Matching Made in Heaven: Pratical Loss Function Design for Engineering Problems "
 date: 2026-10-11
