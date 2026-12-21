@@ -360,6 +360,11 @@ $$
 
 using the same thermal-network structure.
 
+While the underlying mathematical structure is identical to that of the discretized LPTN, the fundamental difference lies in how the thermal parameters are obtained:
+
+- **Conventional LPTN:** Parameters are derived through analytical modeling or manual experimental calibration.
+- **Thermal Neural Network (TNN):** Neural networks learn how these parameters vary with operating conditions directly from measured data.
+
 
 The capacitance matrix may be represented using trainable positive parameters or learned operating-point-dependent quantities.
 
