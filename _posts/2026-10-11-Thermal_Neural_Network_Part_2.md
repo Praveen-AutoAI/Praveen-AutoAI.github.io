@@ -363,4 +363,59 @@ A TNN combines:
 3. The **recurrent behavior** of a dynamic state-space model.
 
 
+#### 5. What Does the Neural Network Actually Learn?
+
+Consider two approaches:
+
+---
+
+### **Approach A: Conventional Neural Network**
+
+A conventional neural network directly predicts the winding temperature:
+
+$$
+\hat{T}_{w,k} = f_{\boldsymbol{\theta}}(I_k, n_k, T_{c,k})
+$$
+
+Here:
+- $\hat{T}_{w,k}$: Predicted winding temperature at time step $k$.
+- $I_k$: Motor current at time step $k$.
+- $n_k$: Motor speed at time step $k$.
+- $T_{c,k}$: Coolant temperature at time step $k$.
+- $\boldsymbol{\theta}$: Trainable neural network weights.
+
+In this approach, the network must learn the relationship between operating conditions and temperature directly from data.
+
+However, temperature depends on the motor's **thermal history**. Two identical operating points may produce different winding temperatures depending on whether the motor was previously cold or hot. A simple feedforward network does not explicitly represent this thermal memory.
+
+---
+
+### **Approach B: Thermal Neural Network**
+
+A **Thermal Neural Network (TNN)** takes a different approach. Instead of directly predicting the temperature, the neural network estimates the quantities controlling heat transfer. The thermal equation then updates the temperature:
+
+$$
+\hat{T}_{w,k+1} = \hat{T}_{w,k} + \Delta T_{w,k}
+$$
+
+Here:
+- $\hat{T}_{w,k+1}$: Predicted winding temperature at the next time step.
+- $\hat{T}_{w,k}$: Predicted winding temperature at the current time step.
+- $\Delta T_{w,k}$: Temperature increment at time step $k$.
+
+The temperature increment $\Delta T_{w,k}$ is calculated using the learned heat generation and thermal conductance.
+
+This approach has an important advantage: **Thermal memory** is explicitly represented by the temperature state itself.
+
+---
+
+### **Key Features of a TNN**
+
+A TNN combines:
+1. The **physical structure** of a thermal model.
+2. The **nonlinear learning capability** of neural networks.
+3. The **recurrent behavior** of a dynamic state-space model.
+
+
+
 
