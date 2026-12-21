@@ -360,5 +360,65 @@ A TNN combines:
 3. The **recurrent behavior** of a dynamic state-space model.
 
 
+#### 3.3 Going back to the Discretized Thermal Model
+
+Using forward-Euler discretization, the temperature update equation becomes:
+
+$$
+\mathbf{T}_{k+1}
+= \mathbf{T}_k
++ \Delta t\, \mathbf{C}_{\theta,k}^{-1}
+\left( \mathbf{P}_k - \mathbf{G}_{\theta,k}\mathbf{T}_k + \mathbf{B}_{\theta,k} T_{c,k} \right)
+$$
+
+Here:
+- $ \Delta t $: Time step for discretization.
+- $ \mathbf{C}_{\theta,k}^{-1} $: Inverse of the thermal-capacitance matrix at time step $k$.
+- $ \mathbf{P}_k $: Heat-generation vector at time step $k$.
+- $ \mathbf{G}_{\theta,k} $: Thermal-conductance matrix at time step $k$.
+- $ \mathbf{B}_{\theta,k} $: Coolant boundary-input matrix at time step $k$.
+- $ T_{c,k} $: Coolant temperature at time step $k$.
+
+In a TNN, the unknown relationships are represented by neural networks.
+
+For example, the heat-generation vector can be learned as:
+
+$$
+\boxed{
+\mathbf{P}_k
+=
+f_{\boldsymbol{\theta}_P}
+(\mathbf{u}_k,\mathbf{T}_k)
+}
+$$
+
+Similarly, the thermal conductances can be learned as:
+
+$$
+\boxed{
+\mathbf{g}_k
+=
+f_{\boldsymbol{\theta}_g}
+(\mathbf{u}_k,\mathbf{T}_k)
+}
+$$
+
+where:
+
+$$
+\mathbf{g}_k
+=
+\begin{bmatrix}
+g_{ws,k}\\
+g_{sh,k}\\
+g_{hc,k}
+\end{bmatrix}
+$$
+
+and $\mathbf{u}_k$ represents the available motor operating signals.
+
+The learned conductances are assembled into $\mathbf{G}_{\theta,k}$ and $\mathbf{B}_{\theta,k}$ using the same thermal-network structure.
+
+The capacitance matrix may be represented using trainable positive parameters or learned operating-point-dependent quantities.
 
 
