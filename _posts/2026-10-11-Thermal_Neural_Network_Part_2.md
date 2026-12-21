@@ -203,7 +203,6 @@ Notice that we already have a recurrent model: the temperature predicted at one 
 
 This observation provides the foundation for a Thermal Neural Network.
 
->
 This discretized model forms the foundation for integrating a **Thermal Neural Network (TNN)**, which can estimate inaccessible temperatures (e.g., winding temperature) while preserving the physical energy balance of the Lumped-Parameter Thermal Network.
 
 
