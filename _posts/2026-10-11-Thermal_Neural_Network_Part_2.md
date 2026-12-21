@@ -469,3 +469,6 @@ While effective, reliable deployment still depends on a few key engineering fact
 ### References
 
 - W. Kirchgässner, O. Wallscheid, and J. Böcker, *"Thermal Neural Networks: Lumped-Parameter Thermal Modeling With State-Space Machine Learning,"* 2021.
+- * T. Moroder, [Thermal Neural Network for Temperature Modeling in E-Motors](https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/company/events/conferences/matlab-expo-online/2025/ww-expo-2025-schaeffler-temperature-modeling.pdf), Schaeffler / MATLAB EXPO Online, 2025.
+- * N. Wiese, K. Etzold, R. Reinhardt, and M. Henke, *"Thermal Neural Networks for High-Resolution Temperature Modeling of Electric Traction Machines With Oil Spray Cooling,"* *IEEE Transactions on Transportation Electrification*, vol. 11, no. 1, pp. 870–879, Feb. 2025. DOI: [10.1109/TTE.2024.3397720](https://ieeexplore.ieee.org/document/10521628/)
+
