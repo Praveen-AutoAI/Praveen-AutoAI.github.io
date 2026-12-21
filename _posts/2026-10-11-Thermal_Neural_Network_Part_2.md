@@ -176,8 +176,8 @@ Using forward-Euler discretization, the temperature update equation becomes:
 $$
 \mathbf{T}_{k+1}
 = \mathbf{T}_k
-+ \Delta t \, \mathbf{C}_{\theta,k}^{-1}
-\left( \mathbf{P}_k - \mathbf{G}_{\theta,k} \mathbf{T}_k + \mathbf{B}_{\theta,k} T_{c,k} \right)
++ \Delta t\, \mathbf{C}_{\theta,k}^{-1}
+\left( \mathbf{P}_k - \mathbf{G}_{\theta,k}\mathbf{T}_k + \mathbf{B}_{\theta,k} T_{c,k} \right)
 $$
 
 Here:
@@ -187,6 +187,7 @@ Here:
 - $ \mathbf{G}_{\theta,k} $: Thermal-conductance matrix at time step $k$.
 - $ \mathbf{B}_{\theta,k} $: Coolant boundary-input matrix at time step $k$.
 - $ T_{c,k} $: Coolant temperature at time step $k$.
+
 
 This equation is important because it tells us how to calculate the winding temperature at the next time step.
 
