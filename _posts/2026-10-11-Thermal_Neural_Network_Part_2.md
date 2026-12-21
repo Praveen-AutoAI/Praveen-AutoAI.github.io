@@ -381,12 +381,13 @@ Suppose we have experimental motor test data containing:
 
 #### End-to-End Training Workflow
 
-1. **Initialize** the thermal states at $k = 0$.
+1. **Initialize** the thermal states at $$k = 0$$.
 2. **Feed** the operating signals and current thermal states into the neural networks.
-3. **Estimate** the instantaneous thermal conductances $\mathbf{g}_{k}$ and heat generation $\mathbf{P}_{k}$.
+3. **Estimate** the instantaneous thermal conductances $$\mathbf{g}_{k}$$ and heat generation $$\mathbf{P}_{k}$$.
 4. **Update** the next temperature states using the discretized LPTN equations.
-5. **Compare** the predicted winding temperature $\hat{T}_{w,k}$ against the measured temperature $T_{w,k}^{\mathrm{measured}}$.
+5. **Compare** the predicted winding temperature $$\hat{T}_{w,k}$$ against the measured temperature $$T_{w,k}^{\mathrm{measured}}$$.
 6. **Update** the neural network weights via backpropagation through time (BPTT).
+
 
 #### Loss Function
 
