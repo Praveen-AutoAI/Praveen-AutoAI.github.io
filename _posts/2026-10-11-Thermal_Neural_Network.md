@@ -8,46 +8,6 @@ tags: [Data Science, Deep Learning, AI,PINN]
 math: true
 ---
 
-
-## <span style="color:blue;">Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-1</span>
-
-
-### Conception of Lumped-Parameter Thermal Network (LPTN) Model 
-
-#### Key Questions Driving the Need for Fast/Efficient/Accurate enough Thermal Modeling
-
-1. How can we estimate critical internal temperatures (e.g., winding, magnet, rotor) that cannot be directly measured during operation?
-
-2. How can we achieve accurate thermal predictions without the computational cost of high-fidelity simulations like CFD or FEA?
-
-3. How can we design real-time thermal management systems for complex systems like EV motors, battery packs, and power electronics?
-
-4. How can we predict transient thermal behavior during overloads or rapid changes in operating conditions?
-
-5. How can we optimize the thermal design of a system without extensive physical prototyping?
-
-
-## Introduction
-A **Lumped-Parameter Thermal Network (LPTN)** is a fast, reduced-order thermal model that simplifies complex physical systems into a small network of discrete regions. Rather than solving full 3D temperature distributions via CFD or FEA, each region is treated as a single node with an average temperature, connected by thermal resistances, capacitances, heat sources, and boundary conditions. 
-
-Because of its low computational cost, LPTN modeling is ideal for real-time thermal estimation and vehicle-level transient simulations in EV traction motors, battery packs, power electronics, inverters, and cooling systems.
-
-
-### Idea of Discretization to Thermal Networking
-
-<div style="text-align: center;">
-  <img src="/assets/images/TNN_/TNN_05.png" alt="PINN Difference" width="800">
-  <div style="font-style: italic; font-size: 16px; margin-top: 5px;"> (a) Discretized element and (b) its Thermal network.
-  </div>
-</div>
-
-
-## 1. Electrical and Thermal Circuit Analogy
-
-The fundamental principle of an LPTN is that heat flow can be modeled analogously to electrical current flow.
-
-In an electrical circuit, a voltage difference drives current through an electrical resistance:
-
 ### <span style="color:blue;">Thermal Neural Network - A Handshake between State-Space Thermal Model and Neural Networks: Part-2</span>
 
 ## 1. Transformation of Hard-Coded Lumped-Parameter Thermal Network (LPTN) to Self-Learning Thermal Neural Network (TNN)
