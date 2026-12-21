@@ -306,7 +306,7 @@ This approach has an important advantage: **Thermal memory** is explicitly repre
 
 ---
 
-### **Key Features of a TNN**
+#### **Key Features of a TNN**
 
 A TNN combines:
 1. The **physical structure** of a thermal model.
@@ -365,6 +365,37 @@ While the underlying mathematical structure is identical to that of the discreti
 - **Conventional LPTN:** Parameters are derived through analytical modeling or manual experimental calibration.
 - **Thermal Neural Network (TNN):** Neural networks learn how these parameters vary with operating conditions directly from measured data.
 
-
 The capacitance matrix may be represented using trainable positive parameters or learned operating-point-dependent quantities.
 
+### 4. Thermal Neural Network Training
+
+Suppose we have experimental motor test data containing:
+
+* **Inputs:**
+  * Motor current ($I_k$)
+  * Motor speed ($n_k$)
+  * Coolant temperature ($T_{c,k}$)
+  * Other available operating signals ($\mathbf{u}_k$)
+* **Target:**
+  * Measured stator winding temperature ($T_{w,k}^{\mathrm{measured}}$)
+
+#### End-to-End Training Workflow
+
+1. **Initialize** the thermal states at $k = 0$.
+2. **Feed** the operating signals and current thermal states into the neural networks.
+3. **Estimate** the instantaneous thermal conductances ($\mathbf{g}_k$) and heat generation ($\mathbf{P}_k$).
+4. **Update** the next temperature states using the discretized LPTN equations.
+5. **Compare** the predicted winding temperature ($\hat{T}_{w,k}$) against the measured temperature ($T_{w,k}^{\mathrm{measured}}$).
+6. **Update** the neural network weights via backpropagation through time (BPTT).
+
+#### Loss Function
+
+The training objective is typically formulated as the Mean Squared Error (MSE) over a sequence of $N$ time steps:
+
+$$
+\mathcal{L}_{\mathrm{MSE}} = \frac{1}{N} \sum_{k=1}^{N} \left( T_{w,k}^{\mathrm{measured}} - \hat{T}_{w,k} \right)^2
+$$
+
+Because the forward-Euler thermal update equations are fully differentiable, gradients flow backward through the physics calculations across multiple time steps. This allows the optimizer to train the entire hybrid dynamic model end to end.
+
+> **Practical Takeaway:** The TNN must be trained on continuous, time-series heating and cooling cycles rather than isolated steady-state operating points. Without transient trajectories, the network may fit steady-state temperatures well while failing to capture dynamic thermal inertia.
