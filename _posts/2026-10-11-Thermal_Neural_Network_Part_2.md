@@ -8,6 +8,27 @@ tags: [Data Science, Deep Learning, AI,PINN]
 math: true
 ---
 
+
+### 0. Introduction: Can a Neural Network Learn How Heat Flows?
+
+Consider an electric motor operating under dynamic, varying load conditions. As the motor produces torque, electrical losses generate heat inside its stator windings. From there, heat propagates outward—flowing toward the stator core, into the motor housing, and eventually out to the cooling system.
+
+Monitoring this internal thermal behavior is critical for protecting motor insulation and maximizing performance, yet direct physical sensors inside the windings are often expensive or impractical in production hardware.
+
+> **Our Objective:** Estimate the stator winding temperature accurately using only readily available motor operating signals (such as current, speed, and coolant temperature).
+
+Historically, engineers have approached this problem in one of two ways:
+
+* **Physics-Based Modeling (LPTN):** A conventional Lumped-Parameter Thermal Network captures heat transfer using an equivalent thermal circuit. While physically interpretable, building an accurate LPTN requires detailed geometric knowledge and extensive manual calibration of thermal resistances, capacitances, and heat-generation losses.
+* **Data-Driven Modeling (Black-Box ML):** A standard neural network can be trained to map operating signals directly to winding temperatures. While flexible, purely data-driven models ignore conservation of energy, require large datasets, and can struggle to generalize outside their training regimes.
+
+**But what if we could combine the strengths of both approaches?**
+
+Instead of asking a neural network to predict temperature blindly, we can embed neural networks directly inside the governing equations of heat transfer—teaching them to learn the unknown thermal parameters from data while preserving the underlying physical structure.
+
+This hybrid, physics-guided architecture is the core idea behind a **Thermal Neural Network (TNN)**.
+
+
 ### 1. Transformation of Hard-Coded Lumped-Parameter Thermal Network (LPTN) to Self-Learning Thermal Neural Network (TNN)
 
 A **Thermal Neural Network (TNN)** combines the physical interpretability of a Lumped-Parameter Thermal Network (LPTN) with the adaptability of machine learning. It is useful for electric motors, batteries, and power electronics, where temperatures must be predicted rapidly under varying operating conditions.
