@@ -54,23 +54,9 @@ The signals available and relevant for downstream pollutant prediction are group
 | **Additional Modelling Inputs** | Internal & Outlet Thermal States | • Mid-catalyst temperature<br>• Downstream gas temperature |
 
 
+### Governing Physics & Mathematical Constraints In Catalyst System
 
-### System Physics and Contraints
-
-  <strong>Why This Works Better Than Pure ML:</strong> Even if a test cycle lacks data in a specific cold-start or high-load region, the thermal ODE residual ($\mathcal{L}_{\mathrm{ODE},T}$) and conversion bounds ($0 \le \eta_i \le 1$) prevent the network from predicting negative tailpipe emissions or instantaneous light-off before the brick warms up.
-</div>
-
-### Governing Physics & Constraints for the TWC PINN Model
-
-To guide the neural network with domain physics and prevent unphysical predictions across cold starts and aggressive transients, the following governing equations and physical constraints are embedded into the PINN formulation:
-
-### Governing Physics & Constraints for the TWC PINN Model
-
-To guide the neural network with domain physics and prevent unphysical predictions across cold starts and aggressive transients, the following governing equations and physical constraints are embedded into the PINN formulation:
-
-### Governing Physics & Mathematical Constraints for the TWC PINN Model
-
-To ensure the neural network respects physical laws across cold starts and aggressive drive-cycle transients, each physical mechanism is formulated as an explicit mathematical constraint inside the PINN architecture and loss function.
+To ensure the neural network respects physical laws across cold starts and aggressive drive-cycle transients, governing mechanism and physical mechanism is formulated as an explicit mathematical constraint in the PINN architecture and loss function. 
 
 ---
 
@@ -195,6 +181,17 @@ T_{s}(0) = T_{\mathrm{soak}}
 $$
 
 
+### Practical Implementation: What I Actually Used in My PINN Model
 
+While the full list of physical constraints above is comprehensive, implementing every equation at once can be complex and difficult to tune in practice. I always recommend starting with the **core governing physics** and adding constraints incrementally.
+
+For my implementation, I focused on four foundational elements:
+
+* **Learnable Arrhenius Reaction Kinetics:** Embedded the Arrhenius rate law for each catalytic reaction while making the pre-exponential factor and activation energy trainable network parameters.
+* **Species Mass Balance:** Enforced conservation of mass across the catalyst so that inlet and outlet species remain physically balanced.
+* **Catalyst Light-Off Behavior:** Incorporated the light-off temperature threshold to capture the sharp cold-start transition from inactive to active catalysis.
+* **Thermal Dynamics via Mid-Catalyst Temperature:** Leveraged measured mid-catalyst brick temperature data so the network directly learned the thermal response of the substrate.
+
+> **Results & Engineering Value:** With just these four core components, the PINN achieved **87% prediction accuracy**—a strong benchmark for transient automotive emission modeling. Beyond accuracy, the predictions remained physically consistent and directly **interpretable**, allowing me to validate the learned pre-exponential factors and activation energies against reference kinetic data.
 
 
