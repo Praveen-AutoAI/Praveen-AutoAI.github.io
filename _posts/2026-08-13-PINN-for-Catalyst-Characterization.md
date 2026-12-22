@@ -67,7 +67,7 @@ To model the reaction, the key parameters that typically need to be identified a
 </p>
 
 <div style="text-align: center;">
-  <img src="/assets/images/Emissions/Reactions.png" alt="Catalytic Converter_Reactions" width="500">
+  <img src="/assets/images/Emissions/Reactions.png" alt="Catalytic Converter_Reactions" width="800">
 </div>
 
 
