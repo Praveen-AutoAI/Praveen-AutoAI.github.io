@@ -3,7 +3,8 @@ layout: post
 title: "Paths to PINNs: Forward and Inverse Physics-Informed Neural Networks for Small-Data Engineering Problems "
 description: "Physics-Informed Neural Networks (PINNs): A Beginner-Friendly Introduction with Engineering Applications"
 date: 2026-09-07
-categories: [Machine Learning, Engineering, Scientific Machine Learning,]
+categories: ["Scientific Machine Learning / PINN"]
+tags: [Machine Learning, Engineering, Scientific Machine Learning,]
 tags: [Data Science, Deep Learning, AI]
 math: true
 ---
