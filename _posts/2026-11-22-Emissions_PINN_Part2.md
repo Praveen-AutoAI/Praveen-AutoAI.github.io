@@ -151,6 +151,19 @@ $$
 
 * **Mathematical Constraint:** Enforcing ($0 \le \theta_{\mathrm{OSC}} \le 1$) and coupling its rate of change to net lean/rich stoichiometry gives the PINN physical memory to predict delayed ($\mathrm{CO}$)/($\mathrm{NO}_{x}$) breakthroughs after buffer saturation.
 
+#### 6. Oxygen Storage Capacity (OSC) Dynamics
+
+Ceria (**CeO₂**) inside the catalyst washcoat acts like an internal oxygen sponge—soaking up excess oxygen during lean driving and releasing it to oxidize **CO** and **HC** during rich acceleration spikes. We track this hidden buffer using a fractional oxygen storage level bounded between empty (**0**) and completely full (**1**):
+
+$$
+0 \le \theta_{\mathrm{OSC}}(t) \le 1, \qquad \Psi_{\mathrm{OSC}} \frac{d\theta_{\mathrm{OSC}}}{dt} = R_{\mathrm{ox}}(1 - \theta_{\mathrm{OSC}}) - R_{\mathrm{red}}\theta_{\mathrm{OSC}}
+$$
+
+* **Lean phases (oxygen adsorption):** When excess oxygen is present, the buffer fills up toward 1, dampening downstream NOx spikes.
+* **Rich phases (oxygen release):** When oxygen drops, stored oxygen is released to continue oxidizing CO and HC until the buffer empties toward 0.
+* **Mathematical Constraint:** Keeping the storage state strictly between 0 and 1 and tying its rate of change to lean/rich stoichiometry gives the PINN physical memory—allowing it to predict delayed CO or NOx breakthroughs once the oxygen buffer saturates or depletes.
+
+
 ---
 
 #### 7. Space Velocity & Residence-Time Effect
