@@ -143,16 +143,6 @@ $$
 
 #### 6. Oxygen Storage Capacity (OSC) Dynamics
 
-Ceria ($\mathrm{CeO}_{2}$) in the catalyst washcoat acts as a dynamic oxygen buffer—adsorbing excess oxygen during lean excursions and releasing it to oxidize ($\mathrm{CO}$) and ($\mathrm{HC}$) during rich spikes. This internal buffer is represented by a fractional storage state ($\theta_{\mathrm{OSC}}$) bounded between empty ($0$) and fully saturated ($1$):
-
-$$
-0 \le \theta_{\mathrm{OSC}}(t) \le 1, \qquad \Psi_{\mathrm{OSC}} \frac{d\theta_{\mathrm{OSC}}}{dt} = R_{\mathrm{ox}}(1 - \theta_{\mathrm{OSC}}) - R_{\mathrm{red}}\theta_{\mathrm{OSC}}
-$$
-
-* **Mathematical Constraint:** Enforcing ($0 \le \theta_{\mathrm{OSC}} \le 1$) and coupling its rate of change to net lean/rich stoichiometry gives the PINN physical memory to predict delayed ($\mathrm{CO}$)/($\mathrm{NO}_{x}$) breakthroughs after buffer saturation.
-
-#### 6. Oxygen Storage Capacity (OSC) Dynamics
-
 Ceria (**CeO₂**) inside the catalyst washcoat acts like an internal oxygen sponge—soaking up excess oxygen during lean driving and releasing it to oxidize **CO** and **HC** during rich acceleration spikes. We track this hidden buffer using a fractional oxygen storage level bounded between empty (**0**) and completely full (**1**):
 
 $$
@@ -175,6 +165,18 @@ $$
 $$
 
 * **Mathematical Constraint:** Imposing a negative sensitivity constraint ($\frac{\partial \eta_{i}}{\partial \dot{m}_{\mathrm{exh}}} \le 0$) via automatic differentiation ensures that high-flow acceleration events produce realistic conversion drop-offs rather than unphysical efficiency gains.
+
+#### 7. Space Velocity & Residence-Time Effect
+
+When the engine runs at higher loads or speeds, the total exhaust flow rate increases and gas rushes through the catalyst channels much faster. Because the exhaust spends less time inside the monolith (shorter residence time), pollutants have less opportunity to diffuse onto the washcoat surface and react:
+
+$$
+\frac{\partial \eta_{i}}{\partial \dot{m}_{\mathrm{exh}}} \le 0
+$$
+
+* **Low exhaust flow (idle / light cruise):** Longer residence time gives catalytic reactions more time to complete, yielding higher conversion efficiency.
+* **High exhaust flow (hard acceleration / highway load):** Shorter residence time limits mass transfer to active sites, causing conversion efficiency to dip.
+* **Mathematical Constraint:** Penalizing positive gradients with respect to exhaust flow rate via automatic differentiation ensures that high-flow transients produce realistic conversion drop-offs rather than unphysical efficiency gains.
 
 ---
 
