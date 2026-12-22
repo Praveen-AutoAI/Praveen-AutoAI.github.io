@@ -183,4 +183,4 @@ Typical features required to develop the data-driven catalyst model are shown in
 * **Real challenge is the cold-start behaviour characterization:** The working of TWC is very interesting because the performance of the catalyst evolves with temperature of the brick. Check the image to understand how the catalyst convertion efficiency increases with brick temperature.
 * **Lack of Physics credibility and interpretability:** Pure data-driven lack intrinsic awareness of domain physics. neural networks can output physically impossible predictions when the input data distribution is out-of-bounds. And there is no way to infer and explain the predictions.
 
-### Check out the Continuation in here Part-2
+> **Note:** Check out [Part-2: Engineering Application of PINN – Three-Way Catalyst (TWC) Modelling for Accelerated Product Development](https://praveen-autoai.github.io/pinn%20for%20catalyst%20characterization/2026/08/04/Emissions_PINN_Part2.html)  to understand the Governing equations and physics constrains used to device the PINN loss function.
