@@ -3,6 +3,7 @@ layout: post
 title: "The New Norm is to Normalize - Episode_#1 : Feature Normalization"
 description: "Why we normalize data? How it affects the training process"
 date: 2026-09-07
+image: /assets/images/Normalization/Normalization_4.png
 categories: ["Deep Learning"]
 tags: [Machine Learning, Engineering, Scientific Machine Learning,]
 tags: [Data Science, Deep Learning, AI]
