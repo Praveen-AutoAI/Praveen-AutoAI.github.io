@@ -1,3 +1,20 @@
+
+/* Load Inter font so all thickness values (300–800) render distinctly */
+@import url('https://googleapis.com');
+
+/* Site Header Title ("Praveen's Automotive AI Blog") */
+header.site-header a.site-title,
+header.site-header a.site-title:visited {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #dc2626 !important;     /* Red color */
+  font-weight: 500 !important;   /* Adjust thickness: 300, 400, 500, 600, 700, 800 */
+}
+
+header.site-header a.site-title:hover {
+  color: #991b1b !important;     /* Darker red on hover */
+  text-decoration: none;
+}
+
 .center-image {
   display: block;
   margin-left: auto;
