@@ -76,25 +76,33 @@ To ensure the neural network respects physical laws across cold starts and aggre
 
 #### 1. Reaction Kinetics (Arrhenius Law)
 
-Catalytic oxidation and reduction rates depend exponentially on the catalyst substrate temperature ($T_{s}$). Rather than letting the neural network fit arbitrary temperature curves, reaction rate constants ($k$) are governed by the Arrhenius equation, capturing the sharp nonlinear transition from an inactive cold catalyst to a fully active state:
+How fast pollutants react inside a catalytic converter depends exponentially on the catalyst substrate temperature. Rather than letting the neural network fit arbitrary temperature curves, reaction rate constants are governed by the Arrhenius equation—capturing the sharp nonlinear shift from a cold, inactive catalyst to a hot, fully active one:
 
 $$
 k = A \exp\left(-\frac{E_{a}}{R T_{s}}\right)
 $$
 
-* **Mathematical Constraint:** Both the pre-exponential factor ($A > 0$) and activation energy ($E_{a} > 0$) are constrained to be strictly positive so that reaction rates remain non-negative and increase smoothly with temperature.
+* **Cold substrate (low temperature):** The exponential term stays near zero, keeping reaction rates negligible.
+* **Hot substrate (high temperature):** Reaction rates accelerate rapidly as thermal energy overcomes the activation energy barrier.
+* **Mathematical Constraint:** Both the pre-exponential factor and activation energy are constrained to be strictly positive so that reaction rates never become negative and always increase smoothly with temperature:
+
+$$
+A > 0, \qquad E_{a} > 0
+$$
 
 ---
 
 #### 2. Light-Off Temperature Threshold
 
-A three-way catalyst exhibits negligible catalytic activity below its light-off temperature (typically around $550\ \mathrm{K}$). Once the brick warms past this threshold, pollutant conversion efficiency ($\eta_{i}$) rises rapidly and monotonically until reaching mass-transfer limits:
+A three-way catalyst shows virtually no chemical activity below its light-off temperature (typically around **550 K**). Once the catalyst brick warms past this threshold, pollutant conversion efficiency rises sharply and steadily until reaching mass-transfer limits:
 
 $$
 \eta_{i}(T_{s}) \approx 0 \quad \text{for } T_{s} < 550\ \mathrm{K}, \qquad \frac{\partial \eta_{i}}{\partial T_{s}} \ge 0
 $$
 
-* **Mathematical Constraint:** Penalizing conversion below $550\ \mathrm{K}$ and enforcing a non-negative temperature gradient ($\frac{\partial \eta_{i}}{\partial T_{s}} \ge 0$) prevents the PINN from predicting premature pollutant conversion during cold starts.
+* **Below light-off (< 550 K):** Exhaust pollutants pass through the catalyst largely unconverted during engine cold start.
+* **Above light-off (> 550 K):** Conversion efficiency climbs monotonically as substrate temperature rises.
+* **Mathematical Constraint:** Penalizing conversion below 550 K and enforcing a non-negative temperature slope via automatic differentiation prevents the PINN from predicting premature pollutant conversion during cold starts.
 
 ---
 
@@ -153,18 +161,7 @@ $$
 * **Rich phases (oxygen release):** When oxygen drops, stored oxygen is released to continue oxidizing CO and HC until the buffer empties toward 0.
 * **Mathematical Constraint:** Keeping the storage state strictly between 0 and 1 and tying its rate of change to lean/rich stoichiometry gives the PINN physical memory—allowing it to predict delayed CO or NOx breakthroughs once the oxygen buffer saturates or depletes.
 
-
 ---
-
-#### 7. Space Velocity & Residence-Time Effect
-
-As total exhaust mass flow rate ($\dot{m}_{\mathrm{exh}}$) increases, gas residence time inside the catalyst channels decreases, leaving less time for reactants to diffuse to active washcoat sites and react:
-
-$$
-\frac{\partial \eta_{i}}{\partial \dot{m}_{\mathrm{exh}}} \le 0
-$$
-
-* **Mathematical Constraint:** Imposing a negative sensitivity constraint ($\frac{\partial \eta_{i}}{\partial \dot{m}_{\mathrm{exh}}} \le 0$) via automatic differentiation ensures that high-flow acceleration events produce realistic conversion drop-offs rather than unphysical efficiency gains.
 
 #### 7. Space Velocity & Residence-Time Effect
 
