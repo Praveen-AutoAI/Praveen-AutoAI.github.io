@@ -240,6 +240,24 @@ $$
 
 * **Trainable Physics Parameters:** The pre-exponential factor and activation energy are declared as learnable parameters inside the PINN, allowing the model to discover true reaction kinetics directly from test data.
 * **Cold-Start Behavior:** When brick temperature is well below 550 K, the light-off gate stays near zero, suppressing premature HC conversion.
+---
+##### A. Arrhenius Reaction Rate & Light-Off Gate
+How fast HC oxidizes depends exponentially on the mid-catalyst brick temperature and the available reactant concentrations. In catalyst engineering, the **light-off temperature** is defined as the temperature at which conversion efficiency reaches **50%** (typically around **550 K**). To capture this transition smoothly, we combine the Arrhenius rate constant with a sigmoid light-off gate centered at 550 K:
+
+$$
+k_{\mathrm{HC}}(T_{s}) = A_{\mathrm{HC}} \exp\left(-\frac{E_{a,\mathrm{HC}}}{R \, T_{s}}\right)
+$$
+
+$$
+f_{\mathrm{lightoff}}(T_{s}) = \frac{1}{1 + \exp\left(-\alpha (T_{s} - 550)\right)}
+$$
+
+$$
+R_{\mathrm{HC}} = k_{\mathrm{HC}}(T_{s}) \, [\mathrm{HC}] \, [\mathrm{O_2}] \, f_{\mathrm{lightoff}}(T_{s})
+$$
+
+* **Trainable Physics Parameters:** The pre-exponential factor and activation energy are declared as learnable parameters inside the PINN, allowing the model to discover true reaction kinetics directly from test data.
+* **Cold-Start & Light-Off Behavior:** When brick temperature is well below the 550 K light-off point during cold start, the gate stays near zero—suppressing premature HC conversion. At 550 K, the gate reaches **0.5 (50% conversion)**, and above 550 K it approaches **1.0** for full catalytic activity.
 
 ##### B. Species Molar & Mass Balance
 Tracking molar flow rates entering and leaving the catalyst control volume gives the downstream species balance:
