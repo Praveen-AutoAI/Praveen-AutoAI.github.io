@@ -1,4 +1,4 @@
-
+/*
 /* Load Inter font so all thickness values (300–800) render distinctly */
 @import url('https://googleapis.com');
 
@@ -27,4 +27,67 @@ h1.post-title,
 h1.page__title,
 h1.entry-title {
   color: #0d6efd; /* Bootstrap blue; adjust as you like */
+}
+
+/* 1. Import Inter (clean UI/body font) & JetBrains Mono (code/math labels) */
+@import url('https://googleapis.com');
+*/
+
+/* 2. Global Body & Post Content Typography */
+body,
+.post-content {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 16.5px;          /* Optimal reading size (Minima default is often cramped) */
+  line-height: 1.75;          /* Generous line spacing for dense technical text */
+  color: #1f2937;             /* Soft charcoal instead of harsh pure black */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3. Paragraph & Bullet Spacing */
+.post-content p,
+.post-content li {
+  margin-bottom: 0.9rem;
+}
+
+.post-content li {
+  line-height: 1.7;
+}
+
+/* 4. Clear Visual Hierarchy for Section Headings */
+.post-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 2.2rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.post-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-content h4 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 5. Slightly Wider Reading Column (Optional — gives equations & diagrams room to breathe) */
+.wrapper {
+  max-width: 860px !important;
+}
+
+.center-image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
