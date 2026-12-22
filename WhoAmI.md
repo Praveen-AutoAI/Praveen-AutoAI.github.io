@@ -17,7 +17,7 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
 * Scientific Machine Learning | PINNs & Inverse PINNs | Deep Reinforcement Learning | AI for Engineering | Data Science
 * Automotive System Engineering | Autonomous Systems | Modelling & Simulation
 
-### Certifications & Awards
+<h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
 * **AI Technical Leader Certification**
 
 <div oncontextmenu="return false;" style="margin-top: 12px; margin-bottom: 24px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden;">
