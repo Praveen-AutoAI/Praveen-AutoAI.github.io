@@ -201,13 +201,13 @@ For my implementation, I focused on four foundational elements:
 
 The catalytic converter reactions are complex, for simplicity i consider just one reaction to explain the core idea of the Chemical Kinetics PINN.
 
-### Worked Example: Implementing Physics & Constraints for Hydrocarbon Oxidation
+#### Worked Example: Implementing Physics & Constraints for Hydrocarbon Oxidation
 
 To see how these physical equations and constraints work in practice, let us walk through a single key reaction inside a three-way catalyst—**hydrocarbon (HC) oxidation**—and formulate its complete PINN loss function.
 
 ---
 
-#### 1. Chemical Reaction & Stoichiometry
+### 1. Chemical Reaction & Stoichiometry
 
 Using propylene (**C₃H₆**) as the standard representative hydrocarbon species in gasoline exhaust, the complete oxidation reaction is:
 
@@ -221,27 +221,9 @@ This balanced reaction sets fixed molar ratios across the catalyst:
 
 ---
 
-#### 2. Governing Equations for HC Oxidation
+### 2. Governing Equations for HC Oxidation
 
-##### A. Arrhenius Reaction Rate & Light-Off Gate
-How fast HC oxidizes depends exponentially on the mid-catalyst brick temperature and the available reactant concentrations. To enforce near-zero activity below the **550 K** light-off threshold, we combine the Arrhenius rate constant with a smooth sigmoid light-off gate:
-
-$$
-k_{\mathrm{HC}}(T_{s}) = A_{\mathrm{HC}} \exp\left(-\frac{E_{a,\mathrm{HC}}}{R \, T_{s}}\right)
-$$
-
-$$
-f_{\mathrm{lightoff}}(T_{s}) = \frac{1}{1 + \exp\left(-\alpha (T_{s} - 550)\right)}
-$$
-
-$$
-R_{\mathrm{HC}} = k_{\mathrm{HC}}(T_{s}) \, [\mathrm{HC}] \, [\mathrm{O_2}] \, f_{\mathrm{lightoff}}(T_{s})
-$$
-
-* **Trainable Physics Parameters:** The pre-exponential factor and activation energy are declared as learnable parameters inside the PINN, allowing the model to discover true reaction kinetics directly from test data.
-* **Cold-Start Behavior:** When brick temperature is well below 550 K, the light-off gate stays near zero, suppressing premature HC conversion.
----
-##### A. Arrhenius Reaction Rate & Light-Off Gate
+#### A. Arrhenius Reaction Rate & Light-Off Gate
 How fast HC oxidizes depends exponentially on the mid-catalyst brick temperature and the available reactant concentrations. In catalyst engineering, the **light-off temperature** is defined as the temperature at which conversion efficiency reaches **50%** (typically around **550 K**). To capture this transition smoothly, we combine the Arrhenius rate constant with a sigmoid light-off gate centered at 550 K:
 
 $$
@@ -259,7 +241,7 @@ $$
 * **Trainable Physics Parameters:** The pre-exponential factor and activation energy are declared as learnable parameters inside the PINN, allowing the model to discover true reaction kinetics directly from test data.
 * **Cold-Start & Light-Off Behavior:** When brick temperature is well below the 550 K light-off point during cold start, the gate stays near zero—suppressing premature HC conversion. At 550 K, the gate reaches **0.5 (50% conversion)**, and above 550 K it approaches **1.0** for full catalytic activity.
 
-##### B. Species Molar & Mass Balance
+#### B. Species Molar & Mass Balance
 Tracking molar flow rates entering and leaving the catalyst control volume gives the downstream species balance:
 
 $$
@@ -276,7 +258,7 @@ $$
 
 Each molar flow rate is converted back to mass flow rate by multiplying by the species molecular weight.
 
-##### C. Exothermic Brick Energy Balance
+#### C. Exothermic Brick Energy Balance
 Because HC oxidation releases substantial heat, the catalyst brick temperature evolves according to incoming exhaust gas heating, exothermic reaction heat release, and external cooling scaled by vehicle speed:
 
 $$
