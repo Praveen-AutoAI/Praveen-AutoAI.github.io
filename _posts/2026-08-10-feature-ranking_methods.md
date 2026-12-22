@@ -3,7 +3,8 @@ layout: post
 title: "Finding Signals from Noise : Feature Ranking to Identify the Cause and Effect"
 description: "Feature importance/selection/Ranking in engineering applications."
 date: 2026-08-10
-categories: [Machine Learning, Engineering]
+image: /assets/images/feature_Engineering_methods.jpg
+categories: ["Analytics/Data Engineering"]
 tags: [PINN, Physics, Deep Learning, AI]
 math: true
 ---
