@@ -68,15 +68,104 @@ To guide the neural network with domain physics and prevent unphysical predictio
 
 To guide the neural network with domain physics and prevent unphysical predictions across cold starts and aggressive transients, the following governing equations and physical constraints are embedded into the PINN formulation:
 
-| Physics / Constraint | Governing Principle & Mathematical Formulation |
-| :--- | :--- |
-| **1. Reaction Kinetics (Arrhenius Law)** | Models temperature-dependent catalytic reaction rates via $k = A \exp(-E_{a} / R T_{s})$, capturing the sharp nonlinear transition from inactive to active catalysis. |
-| **2. Light-Off Temperature Threshold** | Enforces negligible pollutant conversion below the catalyst light-off threshold ($T_{s} < 550\ \mathrm{K}$), with conversion efficiency rising monotonically as the brick warms up ($\partial \eta_{i} / \partial T_{s} \ge 0$). |
-| **3. Species Mass Balance & Bounds** | Tracks conservation across upstream and downstream flow rates while enforcing non-negativity and conversion bounds ($0 \le \dot{m}_{i,\mathrm{out}} \le \dot{m}_{i,\mathrm{in}}$) for $\mathrm{CO}$, $\mathrm{HC}$, and $\mathrm{NO}_{x}$. |
-| **4. Carbon Balance ($\mathrm{CO}_{2}$ Conservation)** | Links upstream $\mathrm{HC}$, $\mathrm{CO}$, and $\mathrm{CO}_{2}$ flow rates ($\dot{n}_{\mathrm{CO,in}} + \alpha \dot{n}_{\mathrm{HC,in}} + \dot{n}_{\mathrm{CO_2,in}} = \dot{n}_{\mathrm{CO,out}} + \alpha \dot{n}_{\mathrm{HC,out}} + \dot{n}_{\mathrm{CO_2,out}}$) so oxidized $\mathrm{HC}$ and $\mathrm{CO}$ account for downstream $\mathrm{CO}_{2}$ generation. |
-| **5. Oxygen Stoichiometry & Redox Selectivity** | Balances oxidants ($\mathrm{O}_{2}$, $\mathrm{NO}_{x}$) against reductants ($\mathrm{CO}$, $\mathrm{HC}$) to govern rich/lean selectivity—suppressing $\mathrm{NO}_{x}$ reduction under lean excess $\mathrm{O}_{2}$ and driving $\mathrm{CO}$/$\mathrm{HC}$ breakthrough under rich conditions. |
-| **6. Oxygen Storage Capacity (OSC) Dynamics** | Tracks the bounded fractional oxygen buffer ($0 \le \theta_{\mathrm{OSC}} \le 1$) in the ceria washcoat, capturing oxygen adsorption during lean phases and release during rich excursions. |
-| **7. Space Velocity & Residence-Time Effect** | Accounts for exhaust flow rate ($\dot{m}_{\mathrm{exh}}$) reducing gas residence time inside the monolith, enforcing lower conversion efficiency at higher space velocities ($\partial \eta_{i} / \partial \dot{m}_{\mathrm{exh}} \le 0$). |
-| **8. Catalyst Brick Energy Balance** | Estimates latent brick temperature ($T_{s}$) from upstream gas temperature, exothermic oxidation heat release, and vehicle-speed-dependent external convective cooling ($h_{\mathrm{amb}}(v_{\mathrm{veh}})$), anchored at cold-start initial soak conditions ($t = 0$). |
+### Governing Physics & Mathematical Constraints for the TWC PINN Model
+
+To ensure the neural network respects physical laws across cold starts and aggressive drive-cycle transients, each physical mechanism is formulated as an explicit mathematical constraint inside the PINN architecture and loss function.
+
+---
+
+#### 1. Reaction Kinetics (Arrhenius Law)
+
+Catalytic oxidation and reduction rates depend exponentially on the catalyst substrate temperature ($T_{s}$). Rather than letting the neural network fit arbitrary temperature curves, reaction rate constants ($k$) are governed by the Arrhenius equation, capturing the sharp nonlinear transition from an inactive cold catalyst to a fully active state:
+
+$$
+k = A \exp\left(-\frac{E_{a}}{R T_{s}}\right)
+$$
+
+* **Mathematical Constraint:** Both the pre-exponential factor ($A > 0$) and activation energy ($E_{a} > 0$) are constrained to be strictly positive so that reaction rates remain non-negative and increase smoothly with temperature.
+
+---
+
+#### 2. Light-Off Temperature Threshold
+
+A three-way catalyst exhibits negligible catalytic activity below its light-off temperature (typically around $550\ \mathrm{K}$). Once the brick warms past this threshold, pollutant conversion efficiency ($\eta_{i}$) rises rapidly and monotonically until reaching mass-transfer limits:
+
+$$
+\eta_{i}(T_{s}) \approx 0 \quad \text{for } T_{s} < 550\ \mathrm{K}, \qquad \frac{\partial \eta_{i}}{\partial T_{s}} \ge 0
+$$
+
+* **Mathematical Constraint:** Penalizing conversion below $550\ \mathrm{K}$ and enforcing a non-negative temperature gradient ($\frac{\partial \eta_{i}}{\partial T_{s}} \ge 0$) prevents the PINN from predicting premature pollutant conversion during cold starts.
+
+---
+
+#### 3. Species Mass Balance & Conversion Bounds
+
+Mass conservation dictates that downstream tailpipe pollutant flow rates ($\dot{m}_{i,\mathrm{out}}$) for ($\mathrm{CO}$), ($\mathrm{HC}$), and ($\mathrm{NO}_{x}$) cannot be negative and cannot exceed the incoming engine-out feedgas flow rates ($\dot{m}_{i,\mathrm{in}}$) under normal catalytic operation:
+
+$$
+0 \le \dot{m}_{i,\mathrm{out}}(t) \le \dot{m}_{i,\mathrm{in}}(t) \quad \Longleftrightarrow \quad 0 \le \eta_{i}(t) \le 1
+$$
+
+* **Mathematical Constraint:** Bounding the predicted conversion efficiency ($\eta_{i} \in [0, 1]$) via a sigmoid output layer—and computing $\dot{m}_{i,\mathrm{out}} = \dot{m}_{i,\mathrm{in}}(1 - \eta_{i})$—guarantees physically valid, non-negative tailpipe emissions at every time step.
+
+---
+
+#### 4. Carbon Balance ($\mathrm{CO}_{2}$ Conservation)
+
+Because upstream hydrocarbons ($\mathrm{HC}$) and carbon monoxide ($\mathrm{CO}$) are oxidized directly into carbon dioxide ($\mathrm{CO}_{2}$), total molar carbon flow across the catalyst monolith must remain conserved between inlet and outlet:
+
+$$
+\dot{n}_{\mathrm{CO,in}} + \alpha \dot{n}_{\mathrm{HC,in}} + \dot{n}_{\mathrm{CO_2,in}} = \dot{n}_{\mathrm{CO,out}} + \alpha \dot{n}_{\mathrm{HC,out}} + \dot{n}_{\mathrm{CO_2,out}}
+$$
+
+* **Mathematical Constraint:** Linking molar flow rates ($\dot{n}_{i}$) through the effective fuel carbon number ($\alpha$) ties ($\mathrm{CO}$) and ($\mathrm{HC}$) oxidation directly to stoichiometric ($\mathrm{O}_{2}$) consumption and downstream ($\mathrm{CO}_{2}$) generation.
+
+---
+
+#### 5. Oxygen Stoichiometry & Redox Selectivity
+
+Catalytic selectivity depends on the instantaneous balance between oxidizing species ($\mathrm{O}_{2}$ and $\mathrm{NO}_{x}$) and reducing species ($\mathrm{CO}$ and $\mathrm{HC}$). Under lean conditions (excess $\mathrm{O}_{2}$), oxidation dominates while ($\mathrm{NO}_{x}$) reduction is suppressed; under rich conditions ($\mathrm{O}_{2}$ deficit), ($\mathrm{NO}_{x}$) is reduced while unoxidized ($\mathrm{CO}$) and ($\mathrm{HC}$) break through downstream:
+
+$$
+\Delta \dot{n}_{\mathrm{O_2,net}} = \dot{n}_{\mathrm{O_2,in}} + \frac{1}{2}\dot{n}_{\mathrm{NO_x,in}} - \left(\frac{1}{2}\dot{n}_{\mathrm{CO,in}} + \beta \dot{n}_{\mathrm{HC,in}}\right)
+$$
+
+* **Mathematical Constraint:** Conditioning species conversion efficiencies on the net oxidant-to-reductant balance ($\Delta \dot{n}_{\mathrm{O_2,net}}$) enforces physically consistent rich/lean breakthrough behavior across air-fuel ratio transitions.
+
+---
+
+#### 6. Oxygen Storage Capacity (OSC) Dynamics
+
+Ceria ($\mathrm{CeO}_{2}$) in the catalyst washcoat acts as a dynamic oxygen buffer—adsorbing excess oxygen during lean excursions and releasing it to oxidize ($\mathrm{CO}$) and ($\mathrm{HC}$) during rich spikes. This internal buffer is represented by a fractional storage state ($\theta_{\mathrm{OSC}}$) bounded between empty ($0$) and fully saturated ($1$):
+
+$$
+0 \le \theta_{\mathrm{OSC}}(t) \le 1, \qquad \Psi_{\mathrm{OSC}} \frac{d\theta_{\mathrm{OSC}}}{dt} = R_{\mathrm{ox}}(1 - \theta_{\mathrm{OSC}}) - R_{\mathrm{red}}\theta_{\mathrm{OSC}}
+$$
+
+* **Mathematical Constraint:** Enforcing ($0 \le \theta_{\mathrm{OSC}} \le 1$) and coupling its rate of change to net lean/rich stoichiometry gives the PINN physical memory to predict delayed ($\mathrm{CO}$)/($\mathrm{NO}_{x}$) breakthroughs after buffer saturation.
+
+---
+
+#### 7. Space Velocity & Residence-Time Effect
+
+As total exhaust mass flow rate ($\dot{m}_{\mathrm{exh}}$) increases, gas residence time inside the catalyst channels decreases, leaving less time for reactants to diffuse to active washcoat sites and react:
+
+$$
+\frac{\partial \eta_{i}}{\partial \dot{m}_{\mathrm{exh}}} \le 0
+$$
+
+* **Mathematical Constraint:** Imposing a negative sensitivity constraint ($\frac{\partial \eta_{i}}{\partial \dot{m}_{\mathrm{exh}}} \le 0$) via automatic differentiation ensures that high-flow acceleration events produce realistic conversion drop-offs rather than unphysical efficiency gains.
+
+---
+
+#### 8. Catalyst Brick Energy Balance & Cold-Start Initialization
+
+Because internal substrate temperature ($T_{s}$) drives light-off, its transient evolution is governed by convective heat transfer from the upstream exhaust gas ($T_{\mathrm{gas,in}}$), exothermic heat released by ($\mathrm{CO}$)/($\mathrm{HC}$) oxidation, and external heat loss to ambient air scaled by vehicle speed ($v_{\mathrm{veh}}$):
+
+$$
+C_{\mathrm{th}} \frac{dT_{s}}{dt} = \dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + \sum_{r} (-\Delta H_{r}) R_{r} - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})
+$$
+
+* **Mathematical Constraint:** Anchoring the ODE at cold-start soak conditions ($T_{s}(0) = T_{\mathrm{soak}}$) and penalizing the energy-balance residual across time steps allows the PINN to infer latent brick temperature accurately without direct internal thermocouple inputs.
 
 
