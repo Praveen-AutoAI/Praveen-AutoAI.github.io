@@ -3,7 +3,8 @@ layout: post
 title: "Lessons Learned(& Learning) While Building Physics-Informed Neural Networks (PINNs)"
 description: "Practical challenges and solutions when developing PINNs for engineering applications."
 date: 2026-08-06
-categories: [Machine Learning, Engineering, Physics]
+categories: ["Scientific Machine Learning / PINN"]
+tags: [Machine Learning, Engineering, Physics]
 tags: [PINN, Deep Learning, Scientific Computing, Engineering AI]
 math: true
 ---
