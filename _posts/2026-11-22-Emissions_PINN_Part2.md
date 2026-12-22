@@ -100,14 +100,16 @@ $$
 
 #### 3. Species Mass Balance & Conversion Bounds
 
-Mass conservation dictates that downstream tailpipe pollutant flow rates ($$\dot{m}_{i,\mathrm{out}}$$) for CO, HC, and NOx cannot be negative and cannot exceed the incoming engine-out feedgas flow rates ($$\dot{m}_{i,\mathrm{in}}$$) under normal catalytic operation:
-
+Mass conservation dictates that downstream tailpipe pollutant flow rates for CO, HC, and NOx cannot be negative and cannot exceed the incoming engine-out feedgas flow rates under normal catalytic operation:
 
 $$
 0 \le \dot{m}_{i,\mathrm{out}}(t) \le \dot{m}_{i,\mathrm{in}}(t) \quad \Longleftrightarrow \quad 0 \le \eta_{i}(t) \le 1
 $$
 
 * **Mathematical Constraint:** Bounding the predicted conversion efficiency ($\eta_{i} \in [0, 1]$) via a sigmoid output layer—and computing $\dot{m}_{i,\mathrm{out}} = \dot{m}_{i,\mathrm{in}}(1 - \eta_{i})$—guarantees physically valid, non-negative tailpipe emissions at every time step.
+
+* * **Mathematical Constraint:** Bounding the predicted conversion efficiency ($0 \le \eta\_{i} \le 1$) via a sigmoid output layer—and computing ($\dot{m}\_{i,\mathrm{out}} = \dot{m}\_{i,\mathrm{in}}(1 - \eta\_{i})$)—guarantees physically valid, non-negative tailpipe emissions at every time step.
+
 
 ---
 
