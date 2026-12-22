@@ -1,0 +1,35 @@
+---
+layout: default
+---
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  {%- if site.posts.size > 0 -%}
+    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+    <div class="post-grid">
+      {%- for post in site.posts -%}
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        <div class="post-card-icon">
+          {%- if post.image -%}
+            <img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}">
+          {%- else -%}
+            <span class="default-icon">🧠</span>
+          {%- endif -%}
+        </div>
+        <div class="post-card-body">
+          {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+          <span class="post-meta">{{ post.date | date: date_format }}</span>
+          <h3 class="post-card-title">{{ post.title | escape }}</h3>
+        </div>
+      </a>
+      {%- endfor -%}
+    </div>
+
+    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
+  {%- endif -%}
+</div>
