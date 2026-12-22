@@ -319,10 +319,5 @@ $$
 \mathcal{L}_{\mathrm{energy}} = \frac{1}{N}\sum_{k=1}^{N}\left(C_{\mathrm{th}}\frac{dT_{s}}{dt} - \left[\dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + (-\Delta H_{\mathrm{HC}} \, R_{\mathrm{HC}}) - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})\right]\right)^2
 $$
 
-* **5. Monotonicity Penalty:** Suppresses unphysical drops in conversion efficiency as substrate temperature rises:
-
-$$
-\mathcal{L}_{\mathrm{monotonic}} = \frac{1}{N}\sum_{k=1}^{N}\max\left(0, -\frac{\partial \eta_{\mathrm{HC}}}{\partial T_{s}}\right)^2
-$$
 
 
