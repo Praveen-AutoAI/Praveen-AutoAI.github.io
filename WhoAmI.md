@@ -6,7 +6,7 @@ permalink: /WhoAmI/
 <style>
   h1.post-title,
   h1.page-heading {
-    font-size: 8rem !important;
+    font-size: 3rem !important;
   }
 </style>
 
