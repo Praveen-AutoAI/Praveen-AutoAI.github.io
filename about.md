@@ -6,7 +6,7 @@ permalink: /about/
 <style>
   h1.post-title,
   h1.page-heading {
-    font-size: 2.5rem !important;
+    font-size: 8rem !important;
   }
 </style>
 
