@@ -17,10 +17,10 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
 * Scientific Machine Learning | PINNs & Inverse PINNs | Deep Reinforcement Learning | AI for Engineering | Data Science
 * Automotive System Engineering | Autonomous Systems | Modelling & Simulation
 
-### Certifications
+### Certifications & Awards
 * **AI Technical Leader Certification**
 
-<div oncontextmenu="return false;" style="margin-top: 12px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden;">
+<div oncontextmenu="return false;" style="margin-top: 12px; margin-bottom: 24px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden;">
   <iframe 
     src="{{ '/assets/certs/Certification_AI_Technical_Leader.pdf' | relative_url }}#toolbar=0&navpanes=0&scrollbar=0" 
     width="100%" 
@@ -29,8 +29,20 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
   </iframe>
 </div>
 
+* **VP Award for AI Leadership**
+
+<div oncontextmenu="return false;" style="margin-top: 12px; margin-bottom: 24px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden;">
+  <iframe 
+    src="{{ '/assets/certs/VP_Award_For_AI_Leadership.pdf' | relative_url }}#toolbar=0&navpanes=0&scrollbar=0" 
+    width="100%" 
+    height="560px" 
+    style="border: none; display: block;">
+  </iframe>
+</div>
+
 ### Connect with me
 Have a question about a post, spotted an interesting edge case, or want to collaborate on SciML / Automotive AI / Deep Reinforcement Learning / Applied Analytics?
-* **GitHub:** [github.com](https://github.com)
+* **GitHub:** [[github.com](https://github.com](https://praveen-autoai.github.io/))
 * **LinkedIn:** [Your LinkedIn URL]
 * **Email:** [kv.praveenprasath@gmail.com](mailto:kv.praveenprasath@gmail.com)
+
