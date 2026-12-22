@@ -3,7 +3,7 @@ layout: post
 title: "The New Norm is to Normalize - Episode_#3 : Activation Normalization"
 description: "Why we normalize data? How it affects the training process"
 date: 2026-09-07
-image: /assets/images/Normalization/Normalization_9.png
+image: /assets/images/Normalization/Normalization_8.png
 categories: ["Deep Learning"]
 tags: [Machine Learning, Engineering, Scientific Machine Learning,]
 tags: [Data Science, Deep Learning, AI]
