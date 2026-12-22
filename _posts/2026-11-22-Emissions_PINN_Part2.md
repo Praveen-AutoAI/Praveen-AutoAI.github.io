@@ -43,19 +43,6 @@ In automotive OEM workflows, TWC models are critical for ECU control strategy de
 </div>
 
 ### Input and Target Features
-The inputs available and relevant to the downstream pollutant prediction are listed:
-Input Features:
-a) Vehicle Speed
-b) Exhaust flow rate
-c) Upstream Exhaust composition flow rate (HC, CO, NOx, O2 , CO2)
-d) Gas Temperature 
-Target features:
-a) Pollutants downstream composition flow rate (HC, CO, NOx)
-Additional Inputs for Modelling
-a) Mid-Catalyst temperature
-b) Downstream gas temperature
-
-### Input and Target Features
 
 The signals available and relevant for downstream pollutant prediction are grouped by their modeling role below:
 
