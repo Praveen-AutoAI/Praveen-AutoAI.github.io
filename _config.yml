@@ -3,12 +3,12 @@ description: Data Science, SciML/PINN, Reinforcement Learning, Automotive AI
 theme: minima
 
 header_pages:
-  - about.md
+  - WhoAmI.md
 
 minima:
   skin: auto
   nav_pages:
-    - about.md
+    - WhoAmI.md
 
 plugins:
   - jekyll-feed
