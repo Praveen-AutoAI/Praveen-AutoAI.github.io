@@ -20,7 +20,7 @@ My Research Interests:
 • Scientific Machine Learning | PINNs & Inverse PINNs | Deep Reinforcement Learning | AI for Engineering | Data Science
 • Automotive System Engineering | Autonomous Systems | Modelling & Simulation | 
 
-Connect
+Connect with me:
 
 Have a question about a post, spotted an interesting edge case, or want to collaborate on SciML /Automotive AI/Deep Reinforcement Learning / Applied Analytics?
 • GitHub: github.com
