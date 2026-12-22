@@ -9,26 +9,33 @@ layout: default
 
   {{ content }}
 
-  {%- if site.posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <div class="post-grid">
-      {%- for post in site.posts -%}
-      <a class="post-card" href="{{ post.url | relative_url }}">
-        <div class="post-card-icon">
-          {%- if post.image -%}
-            <img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}">
-          {%- else -%}
-            <span class="default-icon">🧠</span>
-          {%- endif -%}
+  {%- if site.categories.size > 0 -%}
+    {%- for category in site.categories -%}
+      {%- assign category_name = category[0] -%}
+      {%- assign category_posts = category[1] -%}
+
+      <section class="topic-section">
+        <h2 class="topic-heading">{{ category_name }}</h2>
+        <div class="post-grid">
+          {%- for post in category_posts -%}
+          <a class="post-card" href="{{ post.url | relative_url }}">
+            <div class="post-card-icon">
+              {%- if post.image -%}
+                <img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}">
+              {%- else -%}
+                <span class="default-icon">🧠</span>
+              {%- endif -%}
+            </div>
+            <div class="post-card-body">
+              {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+              <span class="post-meta">{{ post.date | date: date_format }}</span>
+              <h3 class="post-card-title">{{ post.title | escape }}</h3>
+            </div>
+          </a>
+          {%- endfor -%}
         </div>
-        <div class="post-card-body">
-          {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-          <span class="post-meta">{{ post.date | date: date_format }}</span>
-          <h3 class="post-card-title">{{ post.title | escape }}</h3>
-        </div>
-      </a>
-      {%- endfor -%}
-    </div>
+      </section>
+    {%- endfor -%}
 
     <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
   {%- endif -%}
