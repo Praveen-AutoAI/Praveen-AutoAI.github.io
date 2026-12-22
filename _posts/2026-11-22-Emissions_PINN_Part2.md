@@ -108,8 +108,7 @@ $$
 
 * **Mathematical Constraint:** Bounding the predicted conversion efficiency ($\eta_{i} \in [0, 1]$) via a sigmoid output layer—and computing $\dot{m}_{i,\mathrm{out}} = \dot{m}_{i,\mathrm{in}}(1 - \eta_{i})$—guarantees physically valid, non-negative tailpipe emissions at every time step.
 
-* * **Mathematical Constraint:** Bounding the predicted conversion efficiency ($0 \le \eta\_{i} \le 1$) via a sigmoid output layer—and computing ($\dot{m}\_{i,\mathrm{out}} = \dot{m}\_{i,\mathrm{in}}(1 - \eta\_{i})$)—guarantees physically valid, non-negative tailpipe emissions at every time step.
-
+**Mathematical Constraint:** Bounding the predicted conversion efficiency ($0 \le \eta\_{i} \le 1$) via a sigmoid output layer—and computing ($\dot{m}\_{i,\mathrm{out}} = \dot{m}\_{i,\mathrm{in}}(1 - \eta\_{i})$)—guarantees physically valid, non-negative tailpipe emissions at every time step.
 
 ---
 
