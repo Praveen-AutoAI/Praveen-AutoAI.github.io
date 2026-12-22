@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Who am I
-permalink: /about/
+permalink: /WhoAmI/
 ---
 <style>
   h1.post-title,
