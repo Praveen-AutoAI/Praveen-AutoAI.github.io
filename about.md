@@ -3,6 +3,13 @@ layout: page
 title: Who am I
 permalink: /about/
 ---
+<style>
+  h1.post-title,
+  h1.page-heading {
+    font-size: 2.5rem !important;
+  }
+</style>
+
 
 
 Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
