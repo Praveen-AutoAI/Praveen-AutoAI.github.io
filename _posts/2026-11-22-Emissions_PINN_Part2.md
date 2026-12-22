@@ -181,7 +181,7 @@ T_{s}(0) = T_{\mathrm{soak}}
 $$
 
 
-### Practical Implementation: What I Actually Used in My PINN Model
+#### Practical Implementation: What I Actually Used in My PINN Model
 
 While the full list of physical constraints above is comprehensive, implementing every equation at once can be complex and difficult to tune in practice. I always recommend starting with the **core governing physics** and adding constraints incrementally.
 
@@ -192,11 +192,145 @@ For my implementation, I focused on four foundational elements:
 * **Catalyst Light-Off Behavior:** Incorporated the light-off temperature threshold to capture the sharp cold-start transition from inactive to active catalysis.
 * **Thermal Dynamics via Mid-Catalyst Temperature:** Leveraged measured mid-catalyst brick temperature data so the network directly learned the thermal response of the substrate.
 
-> **Results & Engineering Value:** With just these four core components, the PINN achieved **87% prediction accuracy**—a strong benchmark for transient automotive emission modeling. Beyond accuracy, the predictions remained physically consistent and directly **interpretable**, allowing me to validate the learned pre-exponential factors and activation energies against reference kinetic data.
-
 
 <p style="color:blue;">
 <strong>Key Takeaway:</strong> With just these four core components, the PINN achieved <strong>87% prediction accuracy</strong>—a strong benchmark for transient automotive emission modeling. Beyond accuracy, the predictions remained physically consistent and directly <strong>interpretable</strong>, allowing me to validate the learned pre-exponential factors and activation energies against reference kinetic data.
 </p>
+
+### Formulating PINN and Loss Function Design
+
+The catalytic converter reactions are complex, for simplicity i consider just one reaction to explain the core idea of the Chemical Kinetics PINN.
+
+### Worked Example: Implementing Physics & Constraints for Hydrocarbon Oxidation
+
+To see how these physical equations and constraints work in practice, let us walk through a single key reaction inside a three-way catalyst—**hydrocarbon (HC) oxidation**—and formulate its complete PINN loss function.
+
+---
+
+#### 1. Chemical Reaction & Stoichiometry
+
+Using propylene (**C₃H₆**) as the standard representative hydrocarbon species in gasoline exhaust, the complete oxidation reaction is:
+
+$$
+\mathrm{C_3H_6} + 4.5\,\mathrm{O_2} \longrightarrow 3\,\mathrm{CO_2} + 3\,\mathrm{H_2O}
+$$
+
+This balanced reaction sets fixed molar ratios across the catalyst:
+* **1 mole** of HC consumed requires **4.5 moles** of O₂.
+* **1 mole** of HC oxidized produces **3.0 moles** of CO₂ and **3.0 moles** of H₂O.
+
+---
+
+#### 2. Governing Equations for HC Oxidation
+
+##### A. Arrhenius Reaction Rate & Light-Off Gate
+How fast HC oxidizes depends exponentially on the mid-catalyst brick temperature and the available reactant concentrations. To enforce near-zero activity below the **550 K** light-off threshold, we combine the Arrhenius rate constant with a smooth sigmoid light-off gate:
+
+$$
+k_{\mathrm{HC}}(T_{s}) = A_{\mathrm{HC}} \exp\left(-\frac{E_{a,\mathrm{HC}}}{R \, T_{s}}\right)
+$$
+
+$$
+f_{\mathrm{lightoff}}(T_{s}) = \frac{1}{1 + \exp\left(-\alpha (T_{s} - 550)\right)}
+$$
+
+$$
+R_{\mathrm{HC}} = k_{\mathrm{HC}}(T_{s}) \, [\mathrm{HC}] \, [\mathrm{O_2}] \, f_{\mathrm{lightoff}}(T_{s})
+$$
+
+* **Trainable Physics Parameters:** The pre-exponential factor and activation energy are declared as learnable parameters inside the PINN, allowing the model to discover true reaction kinetics directly from test data.
+* **Cold-Start Behavior:** When brick temperature is well below 550 K, the light-off gate stays near zero, suppressing premature HC conversion.
+
+##### B. Species Molar & Mass Balance
+Tracking molar flow rates entering and leaving the catalyst control volume gives the downstream species balance:
+
+$$
+\dot{n}_{\mathrm{HC,out}} = \dot{n}_{\mathrm{HC,in}} - R_{\mathrm{HC}}
+$$
+
+$$
+\dot{n}_{\mathrm{O_2,out}} = \dot{n}_{\mathrm{O_2,in}} - 4.5\,R_{\mathrm{HC}}
+$$
+
+$$
+\dot{n}_{\mathrm{CO_2,out}} = \dot{n}_{\mathrm{CO_2,in}} + 3.0\,R_{\mathrm{HC}}
+$$
+
+Each molar flow rate is converted back to mass flow rate by multiplying by the species molecular weight.
+
+##### C. Exothermic Brick Energy Balance
+Because HC oxidation releases substantial heat, the catalyst brick temperature evolves according to incoming exhaust gas heating, exothermic reaction heat release, and external cooling scaled by vehicle speed:
+
+$$
+C_{\mathrm{th}} \frac{dT_{s}}{dt} = \dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + (-\Delta H_{\mathrm{HC}} \, R_{\mathrm{HC}}) - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})
+$$
+
+---
+
+#### 3. Implementing Physics Constraints in the Network
+
+Rather than relying purely on penalty terms, we enforce physical boundaries using a mix of **hard architectural constraints** and **soft gradient penalties**:
+
+* **Strictly Positive Kinetic Parameters (Hard Constraint):** Parameterize the learnable pre-exponential factor and activation energy through a `Softplus` function so neither parameter can ever turn negative during gradient updates:
+
+$$
+A_{\mathrm{HC}} > 0, \qquad E_{a,\mathrm{HC}} > 0
+$$
+
+* **Reactant-Limited Mass Conservation (Hard Constraint):** The reaction cannot consume more HC or O₂ than what enters the catalyst. By predicting a normalized conversion fraction between 0 and 1 via a `Sigmoid` layer, downstream flow rates are guaranteed to remain non-negative at every time step:
+
+$$
+R_{\mathrm{HC}} = \eta_{\mathrm{HC}} \cdot \min\left(\dot{n}_{\mathrm{HC,in}}, \, \frac{\dot{n}_{\mathrm{O_2,in}}}{4.5}\right), \qquad 0 \le \eta_{\mathrm{HC}} \le 1
+$$
+
+* **Monotonic Temperature Sensitivity (Soft Constraint):** Using automatic differentiation, we penalize any operating point where conversion efficiency decreases as the catalyst brick gets hotter:
+
+$$
+\frac{\partial \eta_{\mathrm{HC}}}{\partial T_{s}} \ge 0
+$$
+
+* **Cold-Start Initial Anchor:** At the start of a drive cycle, the predicted brick temperature is anchored to the initial measured soak temperature.
+
+---
+
+#### 4. Formulating the Composite PINN Loss Function
+
+The PINN is trained end to end by minimizing a weighted sum of experimental measurement errors and physics residuals over a sequence of time steps:
+
+$$
+\mathcal{L}_{\mathrm{total}} = w_{\mathrm{data}}\mathcal{L}_{\mathrm{data}} + w_{\mathrm{kin}}\mathcal{L}_{\mathrm{kinetics}} + w_{\mathrm{mass}}\mathcal{L}_{\mathrm{mass}} + w_{\mathrm{energy}}\mathcal{L}_{\mathrm{energy}} + w_{\mathrm{mono}}\mathcal{L}_{\mathrm{monotonic}}
+$$
+
+Each component plays a specific physical role:
+
+* **1. Experimental Data Loss:** Fits predicted downstream HC mass flow rate and mid-catalyst brick temperature against chassis-dyno test measurements:
+
+$$
+\mathcal{L}_{\mathrm{data}} = \frac{1}{N}\sum_{k=1}^{N}\left(\dot{m}_{\mathrm{HC,out}}^{\mathrm{pred}} - \dot{m}_{\mathrm{HC,out}}^{\mathrm{meas}}\right)^2 + \frac{1}{N}\sum_{k=1}^{N}\left(T_{s}^{\mathrm{pred}} - T_{s}^{\mathrm{meas}}\right)^2
+$$
+
+* **2. Kinetics Residual Loss:** Ensures the predicted reaction rate aligns with the learnable Arrhenius law and light-off threshold:
+
+$$
+\mathcal{L}_{\mathrm{kinetics}} = \frac{1}{N}\sum_{k=1}^{N}\left(R_{\mathrm{HC}}^{\mathrm{pred}} - k_{\mathrm{HC}}(T_{s}) \, [\mathrm{HC}] \, [\mathrm{O_2}] \, f_{\mathrm{lightoff}}(T_{s})\right)^2
+$$
+
+* **3. Stoichiometric Carbon Balance Loss:** Enforces conservation between consumed HC and downstream CO₂ generation:
+
+$$
+\mathcal{L}_{\mathrm{mass}} = \frac{1}{N}\sum_{k=1}^{N}\left(\dot{n}_{\mathrm{CO_2,out}}^{\mathrm{pred}} - \left(\dot{n}_{\mathrm{CO_2,in}} + 3.0\,R_{\mathrm{HC}}^{\mathrm{pred}}\right)\right)^2
+$$
+
+* **4. Brick Energy Balance Loss:** Penalizes deviations from thermal energy conservation using automatic differentiation for the temperature derivative:
+
+$$
+\mathcal{L}_{\mathrm{energy}} = \frac{1}{N}\sum_{k=1}^{N}\left(C_{\mathrm{th}}\frac{dT_{s}}{dt} - \left[\dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + (-\Delta H_{\mathrm{HC}} \, R_{\mathrm{HC}}) - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})\right]\right)^2
+$$
+
+* **5. Monotonicity Penalty:** Suppresses unphysical drops in conversion efficiency as substrate temperature rises:
+
+$$
+\mathcal{L}_{\mathrm{monotonic}} = \frac{1}{N}\sum_{k=1}^{N}\max\left(0, -\frac{\partial \eta_{\mathrm{HC}}}{\partial T_{s}}\right)^2
+$$
 
 
