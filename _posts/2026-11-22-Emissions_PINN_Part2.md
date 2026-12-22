@@ -59,3 +59,19 @@ The signals available and relevant for downstream pollutant prediction are group
 
   <strong>Why This Works Better Than Pure ML:</strong> Even if a test cycle lacks data in a specific cold-start or high-load region, the thermal ODE residual ($\mathcal{L}_{\mathrm{ODE},T}$) and conversion bounds ($0 \le \eta_i \le 1$) prevent the network from predicting negative tailpipe emissions or instantaneous light-off before the brick warms up.
 </div>
+
+### Governing Physics & Constraints for the TWC PINN Model
+
+To guide the neural network with domain physics and prevent unphysical predictions across cold starts and aggressive transients, the following governing equations and physical constraints are embedded into the PINN formulation:
+
+| Physics / Constraint | Governing Principle & Mathematical Role |
+| :--- | :--- |
+| **1. Reaction Kinetics (Arrhenius Law)** | Models temperature-dependent catalytic reaction rates via $k = A \exp\left(-\frac{E_a}{RT_s}\right)$, capturing the sharp nonlinear transition from inactive to active catalysis. |
+| **2. Light-Off Temperature Threshold** | Enforces negligible pollutant conversion below the catalyst light-off threshold ($T_s < 550\ \mathrm{K}$), with conversion efficiency rising monotonically as the brick warms up. |
+| **3. Species Mass Balance & Bounds** | Tracks conservation across upstream and downstream flow rates while enforcing non-negativity and conversion bounds ($0 \le \dot{m}_{i,\mathrm{out}} \le \dot{m}_{i,\mathrm{in}}$) for $\mathrm{CO}$, $\mathrm{HC}$, and $\mathrm{NO}_x$. |
+| **4. Carbon Balance ($\mathrm{CO}_2$ Conservation)** | Links upstream $\mathrm{HC}$, $\mathrm{CO}$, and $\mathrm{CO}_2$ flow rates so that oxidized $\mathrm{HC}$ and $\mathrm{CO}$ stoichiometrically account for downstream $\mathrm{CO}_2$ generation. |
+| **5. Oxygen Stoichiometry & Redox Selectivity** | Balances oxidants ($\mathrm{O}_2, \mathrm{NO}_x$) against reductants ($\mathrm{CO}, \mathrm{HC}$) to govern rich/lean selectivity—suppressing $\mathrm{NO}_x$ reduction under lean excess $\mathrm{O}_2$ and driving $\mathrm{CO}/\mathrm{HC}$ breakthrough under rich conditions. |
+| **6. Oxygen Storage Capacity (OSC) Dynamics** | Tracks the bounded fractional oxygen buffer ($\theta_{\mathrm{OSC}} \in [0, 1]$) in the ceria washcoat, capturing oxygen adsorption during lean phases and release during rich excursions. |
+| **7. Space Velocity & Residence-Time Effect** | Accounts for exhaust flow rate ($\dot{m}_{\mathrm{exh}}$) reducing gas residence time inside the monolith, enforcing lower conversion efficiency at higher space velocities ($\frac{\partial \eta_i}{\partial \dot{m}_{\mathrm{exh}}} \le 0$). |
+| **8. Catalyst Brick Energy Balance** | Estimates latent brick temperature ($T_s$) from upstream gas temperature, exothermic oxidation heat release, and vehicle-speed-dependent external convective cooling ($h_{\mathrm{amb}}(v_{\mathrm{veh}})$), anchored at cold-start initial soak conditions ($t = 0$). |
+
