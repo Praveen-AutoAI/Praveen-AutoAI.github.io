@@ -124,6 +124,13 @@ $$
 
 * **Mathematical Constraint:** Linking molar flow rates ($\dot{n}_{i}$) through the effective fuel carbon number ($\alpha$) ties ($\mathrm{CO}$) and ($\mathrm{HC}$) oxidation directly to stoichiometric ($\mathrm{O}_{2}$) consumption and downstream ($\mathrm{CO}_{2}$) generation.
 
+* **Mathematical Constraint:** Linking molar flow rates through the effective fuel carbon number ties CO and HC oxidation directly to stoichiometric O₂ consumption and downstream CO₂ generation:
+
+$$
+\dot{n}_{i}, \quad \alpha
+$$
+
+
 ---
 
 #### 5. Oxygen Stoichiometry & Redox Selectivity
