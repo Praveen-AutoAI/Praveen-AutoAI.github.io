@@ -2,8 +2,14 @@ title: Praveen's Automotive AI Blog
 description: Data Science, SciML/PINN, Reinforcement Learning, Automotive AI
 theme: minima
 
+header_pages:
+  - about.md
+
 minima:
   skin: auto
+  nav_pages:
+    - about.md
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
