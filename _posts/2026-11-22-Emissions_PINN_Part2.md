@@ -194,9 +194,9 @@ For my implementation, I focused on four foundational elements:
 
 > **Results & Engineering Value:** With just these four core components, the PINN achieved **87% prediction accuracy**—a strong benchmark for transient automotive emission modeling. Beyond accuracy, the predictions remained physically consistent and directly **interpretable**, allowing me to validate the learned pre-exponential factors and activation energies against reference kinetic data.
 
-<p style="color:blue;">
-<strong>Key Takeaway:</strong> With just these four core components, the PINN achieved **87% prediction accuracy**—a strong benchmark for transient automotive emission modeling. Beyond accuracy, the predictions remained physically consistent and directly **interpretable**, allowing me to validate the learned pre-exponential factors and activation energies against reference kinetic data.
-</p>
 
+<p style="color:blue;">
+<strong>Key Takeaway:</strong> With just these four core components, the PINN achieved <strong>87% prediction accuracy</strong>—a strong benchmark for transient automotive emission modeling. Beyond accuracy, the predictions remained physically consistent and directly <strong>interpretable</strong>, allowing me to validate the learned pre-exponential factors and activation energies against reference kinetic data.
+</p>
 
 
