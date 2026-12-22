@@ -26,8 +26,6 @@ math: true
   }
 </style>
 
-> **Note:** Check out Part-1 for the detailed background and context of the problem.
-
 > **Note:** Check out [Part-1: Engineering Application of PINN – Three-Way Catalyst (TWC) Modelling for Accelerated Product Development](https://praveen-autoai.github.io/pinn%20for%20catalyst%20characterization/2026/08/04/Emissions_PINN_Part1.html) for the detailed background and context of the problem.
 
 ---
