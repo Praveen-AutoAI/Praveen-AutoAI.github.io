@@ -179,12 +179,22 @@ $$
 
 #### 8. Catalyst Brick Energy Balance & Cold-Start Initialization
 
-Because internal substrate temperature ($T_{s}$) drives light-off, its transient evolution is governed by convective heat transfer from the upstream exhaust gas ($T_{\mathrm{gas,in}}$), exothermic heat released by ($\mathrm{CO}$)/($\mathrm{HC}$) oxidation, and external heat loss to ambient air scaled by vehicle speed ($v_{\mathrm{veh}}$):
+Because internal substrate temperature drives light-off, we track how the catalyst brick heats up and cools down over time using an energy balance equation. The brick temperature changes based on three competing thermal effects: heat transferred from hot incoming exhaust gas, exothermic heat generated when **CO** and **HC** oxidize, and external heat lost to surrounding air scaled by vehicle speed:
 
 $$
 C_{\mathrm{th}} \frac{dT_{s}}{dt} = \dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + \sum_{r} (-\Delta H_{r}) R_{r} - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})
 $$
 
-* **Mathematical Constraint:** Anchoring the ODE at cold-start soak conditions ($T_{s}(0) = T_{\mathrm{soak}}$) and penalizing the energy-balance residual across time steps allows the PINN to infer latent brick temperature accurately without direct internal thermocouple inputs.
+* **Exhaust gas heating:** Hot engine-out gas transfers thermal energy into the colder monolith during warm-up.
+* **Exothermic reaction heat:** Active oxidation of CO and HC releases additional heat inside the washcoat, accelerating light-off.
+* **Vehicle-speed ambient cooling:** Higher vehicle speeds increase underbody airflow, carrying more heat away from the catalyst shell.
+* **Mathematical Constraint:** Anchoring the thermal equation at the cold-start soak temperature and penalizing the energy-balance residual across time steps lets the PINN infer the internal brick temperature accurately without needing a direct mid-catalyst thermocouple input:
+
+$$
+T_{s}(0) = T_{\mathrm{soak}}
+$$
+
+
+
 
 
