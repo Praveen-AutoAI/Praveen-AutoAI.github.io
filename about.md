@@ -1,6 +1,9 @@
+---
 layout: page
 title: About
 permalink: /about/
+---
+
 
 Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
 Welcome to Praveen's Automotive AI Blog, a space where I write about some of the work that I did.
