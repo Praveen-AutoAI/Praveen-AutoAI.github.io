@@ -12,6 +12,20 @@
   margin-bottom: 30px;
 }
 
+/* Site Header Title Styling */
+.site-title,
+.site-title:visited {
+  color: #dc2626 !important; /* Clean red color */
+  font-weight: 500;          /* Control thickness: 300 (light), 400 (normal), 500 (medium), 600 (semi-bold), 700 (bold) */
+  font-size: 1.5rem;         /* Optional: adjust title size */
+}
+
+.site-title:hover {
+  color: #991b1b !important; /* Darker red on hover */
+  text-decoration: none;
+}
+
+
 /* Individual Article Card */
 .post-card {
   display: flex;
