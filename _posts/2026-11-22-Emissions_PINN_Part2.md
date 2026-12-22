@@ -358,3 +358,8 @@ Combining governing physics with deep learning gives this TWC model distinct eng
 | **OOD Extrapolation** | High | Poor / unpredictable | High (physics-bounded) |
 | **Interpretability** | High (white-box) | Low (black-box) | High (learnable kinetics) |
 | **Simulation Speed** | Slow (stiff ODE/PDEs) | Very fast | Very fast (real-time ready) |
+
+### References
+
+* J. Pateras, C. Zhang, S. Majumdar, A. Pal, and P. Ghosh, [Physics-informed machine learning for automatic model reduction in chemical reaction networks](https://www.nature.com/articles/s41598-025-92680-8), *Scientific Reports*, vol. 15, art. no. 7980, Mar. 2025. DOI: [10.1038/s41598-025-92680-8](https://doi.org)
+
