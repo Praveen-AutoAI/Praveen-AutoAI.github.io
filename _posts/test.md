@@ -3,7 +3,7 @@ layout: post
 title: "Engineering Application of PINN - Three-Way Catalyst (TWC) Modelling for Accelerated Product Development & Test: Part-2"
 description: "Automotive Emission Modelling Using PINN"
 date: 2026-08-04
-image: /assets/images/Emissions/Catalyst.jpg
+image: /assets/images/Emissions/Emis_PINN_01.png
 categories: ["PINN for Catalyst Characterization"]
 tags: [Machine Learning, Engineering, Scientific Machine Learning, PINN, SciML, Physics, Deep Learning, AI]
 math: true
