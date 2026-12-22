@@ -1,503 +1,188 @@
 ---
 layout: post
-title: "Physics-Informed Neural Networks: How Forward and Inverse PINNs Solve Small-Data Engineering Problems"
-description: "A beginner-friendly introduction to Forward and Inverse Physics-Informed Neural Networks (PINNs) with engineering applications."
-date: 2026-09-07
-categories: [Machine Learning, Engineering, Scientific Machine Learning]
-tags: [Data Science, Deep Learning, AI, PINN]
+title: "Engineering Application of PINN - Three-Way Catalyst (TWC) Modelling for Accelerated Product Development"
+description: "Automotive Emission Modelling Using Physics-Informed Neural Networks (PINNs)"
+date: 2026-08-04
+image: /assets/images/Emissions/Catalyst.jpg
+categories: ["PINN for Catalyst Characterization"]
+tags: [Machine Learning, Engineering, Scientific Machine Learning, PINN, SciML, Physics, Deep Learning, AI]
 math: true
 ---
 
-# Paths to PINNs: Forward and Inverse Approaches for Solving Engineering Problems with Small Datasets
+<style>
+  .post-title,
+  header h1,
+  article h1:first-of-type {
+    font-size: 1.75rem !important;
+    color: #1a56db !important;
+  }
+  .callout-blue {
+    background-color: #eff6ff;
+    border-left: 4px solid #1a56db;
+    padding: 12px 16px;
+    margin: 18px 0;
+    border-radius: 6px;
+    color: #1e3a8a;
+  }
+</style>
 
-# Example 2: Forward PINN for a Spring-Mass System with External Force
+## 1. Background
 
-## Physical Problem
+* **Three-Way Catalysts (TWCs)** are a critical component of gasoline engine exhaust aftertreatment systems, enabling the simultaneous conversion of harmful carbon monoxide (CO), unburned hydrocarbons (HC), and nitrogen oxides ($\mathrm{NO}_x$) into less harmful emissions.
+* **Coupled Multi-Physics Behavior:** The behavior of a TWC is governed by the coupled effects of exhaust gas transport, heat transfer, oxygen storage and release, and catalytic surface reactions occurring within the catalyst substrate.
+* **Transient Dynamic Requirements:** A dynamic catalyst model must capture the interaction between engine-out emissions, catalyst temperature, and oxygen storage state, enabling accurate conversion efficiency predictions under transient operating conditions such as cold starts, load changes, and rich-lean transitions.
+* **Automotive OEM Applications:** TWC models are used for ECU control strategy development, model-based calibration, on-board diagnostics (OBD), and virtual vehicle simulations—helping improve calibration efficiency, reduce physical testing effort, and support the design of emission-compliant powertrain systems.
 
-Let's move from a thermal system to a dynamic mechanical system.
+### Automotive Catalytic Converter
 
-Consider a mass attached to a spring that is subjected to an external force.
-
-This is one of the most fundamental systems in engineering and appears in many applications:
-
-- Vehicle suspensions, Vibration isolators, Machine foundations, Structural dynamics, Robotic actuators
-
-Suppose we know:
-
-- Mass \(m\)
-- Spring stiffness \(k\)
-- External force \(F(t)\)
-
-Our objective is:
-
-> Predict how the mass moves over time, i.e., determine the displacement \(x(t)\).
-
----
-
-## Understanding the Physics
-
-Whenever a force acts on a mass, Newton's Second Law governs the motion.
-
-The external force tries to move the mass.
-
-The spring resists that movement and attempts to pull the mass back toward its equilibrium position.
-
-The balance between these forces determines the displacement response.
-
-```text
-External Force
-      ↓
-Moves Mass
-      ↓
-Spring Generates Restoring Force
-      ↓
-Motion Over Time
-```
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Catalyst.jpg" alt="Automotive Catalytic Converter" width="800">
+</div>
 
 ---
 
-## Governing Equation
+## 2. Objective
 
-Newton's Second Law gives:
-
-$$
-m\ddot{x}+kx=F(t)
-$$
-
-where:
-
-- \(x\) = displacement
-- \(\dot{x}\) = velocity
-- \(\ddot{x}\) = acceleration
-- \(m\) = mass
-- \(k\) = spring stiffness
-- \(F(t)\) = applied external force
-
-Before proceeding, let's build some intuition.
-
-### Spring Force
-
-The spring force is
-
-$$
-kx
-$$
-
-which increases as the spring stretches.
-
-### Inertia Force
-
-The inertia force is represented by
-
-$$
-m\ddot{x}
-$$
-
-which describes the tendency of the mass to resist acceleration.
-
-Therefore, the equation
-
-$$
-m\ddot{x}+kx=F(t)
-$$
-
-simply means:
-
-> The external force must balance the inertia force and the spring restoring force.
+* **High Calibration Effort in Conventional Models:** Conventional TWC modeling relies on detailed reaction kinetics and distributed-parameter formulations, requiring significant calibration effort and domain expertise. Even with commercial simulation tools, calibration typically requires **6–8 weeks** of dedicated engineering work.
+* **Accelerating Upstream Development:** A faster, sufficiently accurate TWC modeling approach can accelerate early-stage powertrain and aftertreatment development by enabling rapid assessment of emission performance, reducing dependency on extensive test campaigns, and supporting key design decisions early in the program.
+* **Proposed PINN Approach:** The objective of this work is to develop a **Physics-Informed Neural Network (PINN)** TWC model that combines domain physics with experimental data to capture catalyst dynamics efficiently—supporting digital vehicle emission simulations while maintaining engineering-grade accuracy.
 
 ---
 
-## Initial Conditions
+## 3. Need for Some Chemistry
 
-To uniquely determine the motion, we must know the initial state of the system.
-
-Initial displacement:
+For a general chemical reaction:
 
 $$
-x(0)=x_0
+A + B \longrightarrow C
 $$
 
-Initial velocity:
+the reaction rate can be expressed as:
 
 $$
-\dot{x}(0)=v_0
+R = k \, [A]^m [B]^n
 $$
 
-These conditions tell us:
+where the rate constant ($k$) follows the Arrhenius equation:
 
-- Where the mass starts.
-- How fast it is moving at the beginning.
+$$
+k = A \exp\left(-\frac{E_a}{RT}\right)
+$$
 
-Without these conditions, many solutions could satisfy the governing equation.
+To model each reaction, three key kinetic parameters must be identified:
+
+* **Pre-exponential Factor ($A$):** Determines the overall magnitude of the reaction rate.
+* **Activation Energy ($E_a$):** Defines the temperature sensitivity of the reaction.
+* **Reaction Orders ($m, n$):** Describe the influence of reactant concentrations on the reaction rate.
+
+<div class="callout-blue">
+  <strong>Remember This:</strong> For catalyst reaction networks, each reaction introduces multiple kinetic parameters that must be calibrated from experimental data. As the number of reactions increases, the parameter space grows rapidly—turning calibration into a high-dimensional optimization problem requiring significant computational effort and domain expertise.
+</div>
+
+### Catalytic Converter Reactions
+
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Reactions.png" alt="Catalytic Converter Reactions" width="800">
+</div>
+
+This diagram shows a simplified reaction set. To achieve sufficient accuracy and degrees of freedom against test data, engineering practice uses a more comprehensive mechanism (**16 reactions** in this work).
+
+While reaction orders are known, the **pre-exponential factor and activation energy must be calibrated for each reaction**—summing to **25+ parameters** just to achieve a target error within **$\pm 20\%$**. Emission system modeling is inherently challenging, and maintaining $\pm 20\%$ accuracy across varying inlet conditions is a strong engineering benchmark.
 
 ---
 
-## PINN Representation
+## 4. Traditional TWC Modeling Approach
 
-Instead of solving the differential equation directly, we use a neural network.
+The conventional approach to TWC modeling uses a **physics-driven 1D distributed-parameter framework** coupled with **reaction kinetics**. The catalyst monolith is represented as a one-dimensional domain along the exhaust flow direction, assuming radial variations in temperature and species concentration across the cross-section are negligible.
 
-```text
-Time t
-   ↓
-Neural Network
-   ↓
-Displacement x(t)
-```
+The model predicts catalyst behavior by solving:
 
-Mathematically,
+* **Mass conservation** to track exhaust gas flow through the catalyst.
+* **Species conservation** to track the conversion of pollutants ($\mathrm{CO}$, $\mathrm{HC}$, and $\mathrm{NO}_x$).
+* **Energy conservation** to capture catalyst temperature dynamics and light-off behavior.
+* **Reaction kinetics** to model oxidation, reduction, and oxygen storage reactions using Arrhenius-rate expressions.
+* **Oxygen Storage Capacity (OSC) dynamics** to capture the storage and release of oxygen during rich-lean air-fuel ratio transitions.
 
-$$
-x(t)\approx x_\theta(t)
-$$
+To represent spatial variation along the catalyst length, the monolith is discretized into multiple axial cells, and reaction rates are solved within each cell to track species concentrations, substrate temperature, and oxygen storage state.
 
-where:
+### Complexity of Traditional 1D Multi-Physics Modelling
 
-- \(x_\theta(t)\) is the network prediction
-- \(\theta\) represents the trainable parameters of the neural network
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Catalyst_Modelling.jpg" alt="Traditional 1D Multi-Physics Catalyst Modelling" width="800">
+</div>
 
-Initially, the predictions are random.
+### Why Is It Challenging?
 
-Training gradually adjusts the network until the predicted motion satisfies both measurements and physics.
+While 1D multi-physics models provide a detailed and physically meaningful representation of catalyst behavior, they present several practical bottlenecks:
 
----
+* **High Parameter Dimensionality:** Large reaction mechanisms introduce **40+ kinetic parameters** that must be calibrated.
+* **Heavy Test & Calibration Effort:** Calibration requires extensive experimental datasets and weeks of engineering effort.
+* **Computational Cost:** Simulation runtime grows rapidly with axial discretization and kinetic stiffness.
+* **Aging & Operating Sensitivity:** Model accuracy is sensitive to catalyst aging and shifts in operating conditions.
+* **Specialist Expertise Required:** Achieving a robust, generalizable parameter set requires deep domain expertise.
 
-## Automatic Differentiation
+As a result, although traditional 1D reaction-kinetics models remain the industry standard for high-fidelity simulation, their calibration effort and runtime have motivated reduced-order, data-driven, and **Physics-Informed Neural Network (PINN)** alternatives.
 
-One of the superpowers of PINNs is automatic differentiation.
-
-Since the network predicts displacement,
-
-$$
-x(t)
-$$
-
-we can automatically obtain velocity:
-
-$$
-\dot{x}
-=
-\frac{dx}{dt}
-$$
-
-and acceleration:
-
-$$
-\ddot{x}
-=
-\frac{d^2x}{dt^2}
-$$
-
-without using numerical differentiation.
-
-```text
-Neural Network
-      ↓
-     x(t)
-      ↓
- Automatic Differentiation
-      ↓
-   Velocity
-      ↓
- Acceleration
-```
-
-This capability allows PINNs to directly enforce differential equations during training.
+<div class="callout-blue">
+  <strong>Remember This:</strong> A three-way catalyst model captures the coupled phenomena of exhaust gas flow, heat transfer, oxygen storage and release, and catalytic reaction kinetics within the substrate—making it a multi-dimensional calibration challenge across chemical kinetics, thermal dynamics, and gas exchange.
+</div>
 
 ---
 
-## PINN Residual
+## 5. Industrial Use Cases
 
-The governing equation should be satisfied everywhere.
+Once calibrated and characterized, a virtual TWC model unlocks a wide range of engineering applications:
 
-Recall:
+* **System-Level Aftertreatment Integration** across multiple engine platforms.
+* **Catalyst Sizing & PGM Loading Optimization** for cost reduction during upstream development.
+* **Virtual Calibration & Testing** to optimize ECU aftertreatment control strategies.
+* **Thermal Management Optimization** to achieve faster catalyst light-off.
+* **Hybrid Powertrain Emission Analysis** under frequent engine start-stop cycles.
+* **Virtual Sensor Development** to support On-Board Diagnostics (OBD).
 
-$$
-m\ddot{x}+kx=F(t)
-$$
+<div class="callout-blue">
+  <strong>Classic Use Case:</strong> During upstream studies, engineers frequently evaluate a serial-life catalyst (already developed and in production for an existing engine) for a cross-carline application on a new engine or vehicle. This creates a high-value opportunity for a Data Scientist to leverage existing dynamometer emissions data to predict emission performance on the new powertrain before hardware is built.
+</div>
 
-The PINN therefore computes a residual:
+### Meeting Project Development Needs
 
-$$
-R
-=
-m\ddot{x}
-+
-kx
--
-F(t)
-$$
-
-Think of this residual as a physics error.
-
-If the prediction perfectly satisfies Newton's law:
-
-$$
-R=0
-$$
-
-At every time instant.
-
-```text
-R = 0
-   ↓
-Physics Satisfied
-
-R ≠ 0
-   ↓
-Physics Violated
-```
-
-The objective of PINN training is to make this residual as close to zero as possible.
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Catalyst_Development.png" alt="Catalyst Development Workflow" width="800">
+</div>
 
 ---
 
-# Loss Function Design
+## 6. Data-Driven Method: A Solution with Limitations
 
-This is where PINNs become fundamentally different from conventional neural networks.
+Characterizing catalyst behavior requires upstream and downstream pollutant measurements across transient drive cycles. For developed vehicles, this data is readily available from dedicated emissions optimization runs, drive-cycle tests, and chassis dynamometer homologation tests.
 
-Instead of learning only from measurements, they learn from both measurements and governing physics.
+### Features Required for Catalyst Modelling
 
----
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Catalyst_Data_Required.png" alt="Features Required for Catalyst Modelling" width="800">
+</div>
 
-## Step 1: Data Loss
+### Key Challenges in Purely Data-Driven Catalyst Modeling
 
-Suppose a sensor measures displacement at a few time instances.
+* **Demands High-Quality Training Data:** The predictive quality of a pure ML model is strictly bounded by the coverage and quality of the dynamometer test data.
+* **Poor Extrapolation & Out-of-Distribution (OOD) Failures:** When operating outside the training distribution—such as extreme ambient temperatures or rare transient maneuvers—predictions degrade sharply.
+* **Time-Series Modeling Complexity:** Catalyst dynamics require sequence-aware architectures (such as RNNs or LSTMs) rather than static regressors (GPR, SVM, XGBoost). Capturing sharp transient dynamics without overfitting measurement noise requires careful tuning of sequence lengths, architectures, and regularization.
 
-```text
-Time
- ↓
-Measured Displacement
-```
+<div class="callout-blue">
+  <strong>My Experience with ML Modeling for Emissions:</strong> These three data and sequence-modeling hurdles are manageable in practice by combining:
+  <ul>
+    <li><strong>Dynamic Test Data:</strong> Using highly transient test cycles that expose the model to extreme and diverse operating behavior.</li>
+    <li><strong>Modern Time-Series Architectures:</strong> Applying sequence models (such as LSTMs or Transformers) alongside emerging time-series foundation models (see <a href="https://arxiv.org/abs/2504.04011">Kottapalli et al., 2025</a>).</li>
+  </ul>
+</div>
 
-The network prediction should match these measurements.
+* **Cold-Start Behavior Characterization:** The real challenge lies in modeling light-off, where TWC conversion efficiency evolves nonlinearly with substrate brick temperature.
+* **Lack of Physical Credibility & Interpretability:** Pure black-box neural networks lack intrinsic awareness of conservation laws and reaction kinetics—meaning they can output physically impossible concentrations out-of-bounds without offering physical interpretability.
 
-The data loss is:
-
-$$
-L_{data}
-=
-\frac{1}{N}
-\sum
-(x_{pred}-x_{true})^2
-$$
-
-### What is this teaching the network?
-
-It tells the network:
-
-> "Match the measured motion of the system."
-
-Without this term, the network may satisfy physics but fail to reproduce the actual measured behavior.
+*(This is where embedding domain physics via a **PINN** bridges the gap—covered in the next part of this series.)*
 
 ---
 
-## Step 2: Physics Loss
+## References
 
-The residual is:
-
-$$
-R
-=
-m\ddot{x}
-+
-kx
--
-F(t)
-$$
-
-Physics loss becomes:
-
-$$
-L_{physics}
-=
-\frac{1}{M}
-\sum R^2
-$$
-
-### What is this teaching the network?
-
-It tells the network:
-
-> "No matter what displacement you predict, it must obey Newton's Second Law."
-
-This is the term that injects engineering knowledge directly into the learning process.
-
----
-
-## Step 3: Initial Condition Loss
-
-The system must start from the correct initial state.
-
-Therefore:
-
-$$
-L_{IC}
-=
-(x(0)-x_0)^2
-+
-(\dot{x}(0)-v_0)^2
-$$
-
-### What is this teaching the network?
-
-It tells the network:
-
-> "Begin the simulation from the correct displacement and velocity."
-
-Without this term, the network might predict the correct shape of the response while starting from the wrong physical state.
-
----
-
-## Step 4: Total Loss
-
-All objectives are combined together.
-
-$$
-L_{total}
-=
-L_{data}
-+
-L_{physics}
-+
-L_{IC}
-$$
-
-The optimizer continuously updates the network weights until this total loss becomes as small as possible.
-
----
-
-## Understanding the Training Process
-
-A useful picture of PINN training is:
-
-```text
-                    Time t
-                       ↓
-                Neural Network
-                       ↓
-                     x(t)
-                       ↓
-        Automatic Differentiation
-                 ↓           ↓
-              ẋ(t)       ẍ(t)
-                   \      /
-                    \    /
-               Physics Residual
-                       ↓
-                Physics Loss
-
-Measured Data ───────→ Data Loss
-
-Initial Conditions ─→ IC Loss
-
-        Data Loss
-             +
-        Physics Loss
-             +
-          IC Loss
-             ↓
-        Total Loss
-             ↓
-      Weight Update
-             ↓
-       Better x(t)
-```
-
----
-
-## PyTorch Skeleton
-
-```python
-class SpringPINN(nn.Module):
-
-    def __init__(self):
-        super().__init__()
-
-        self.net = nn.Sequential(
-            nn.Linear(1,64),
-            nn.Tanh(),
-            nn.Linear(64,64),
-            nn.Tanh(),
-            nn.Linear(64,1)
-        )
-
-    def forward(self,t):
-        return self.net(t)
-```
-
----
-
-## Expected Solution
-
-After training, the network learns the displacement response.
-
-A typical response may look like:
-
-```text
-Displacement
-
- ^
- |\
- | \
- |  \
- |   \__
- |      \__
- |          \__
- +-----------------> Time
-```
-
-The displacement changes continuously while respecting the governing dynamics.
-
----
-
-## What the Neural Network Learns
-
-The neural network learns:
-
-$$
-x(t)
-$$
-
-which represents the displacement at every instant of time.
-
-Rather than learning only a few measured points, it learns the entire motion history.
-
----
-
-## What Physics Contributes
-
-Physics contributes Newton's Second Law:
-
-$$
-m\ddot{x}+kx=F(t)
-$$
-
-This equation acts as an engineering constraint that continuously checks whether the predicted motion is physically realistic.
-
-Even if only a handful of measurements are available, the governing equation helps fill in the gaps.
-
----
-
-## Key Takeaway
-
-> A traditional neural network learns motion from data alone. A PINN learns motion from both data and Newton's laws.
-
-For this spring-mass system:
-
-```text
-Measured Displacement
-           +
-External Force
-           +
-Newton's Law
-           +
-Initial Conditions
-           ↓
-          PINN
-           ↓
-Physically Consistent Motion
-```
-
-The most important lesson from this example is that the neural network is not simply fitting displacement measurements. It is learning a motion trajectory that simultaneously satisfies experimental observations and the underlying laws of mechanics.
-
-As a result, PINNs can often learn accurate and physically meaningful solutions from far fewer measurements than a conventional neural network, making them particularly attractive for engineering applications where data is scarce but physical laws are well understood.
+* S. R. K. Kottapalli, K. Hubli, S. Chandrashekhara, G. Jain, S. Hubli, G. Botla, and R. Doddaiah, [Foundation Models for Time Series: A Survey](https://arxiv.org/abs/2504.04011), *arXiv:2504.04011 [cs.LG]*, Apr. 2025.
