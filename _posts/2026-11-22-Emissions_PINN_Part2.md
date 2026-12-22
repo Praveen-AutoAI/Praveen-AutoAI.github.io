@@ -267,7 +267,7 @@ $$
 
 ---
 
-#### 3. Implementing Physics Constraints in the Network
+### 3. Implementing Physics Constraints in the Network
 
 Rather than relying purely on penalty terms, we enforce physical boundaries using a mix of **hard architectural constraints** and **soft gradient penalties**:
 
@@ -283,17 +283,9 @@ $$
 R_{\mathrm{HC}} = \eta_{\mathrm{HC}} \cdot \min\left(\dot{n}_{\mathrm{HC,in}}, \, \frac{\dot{n}_{\mathrm{O_2,in}}}{4.5}\right), \qquad 0 \le \eta_{\mathrm{HC}} \le 1
 $$
 
-* **Monotonic Temperature Sensitivity (Soft Constraint):** Using automatic differentiation, we penalize any operating point where conversion efficiency decreases as the catalyst brick gets hotter:
-
-$$
-\frac{\partial \eta_{\mathrm{HC}}}{\partial T_{s}} \ge 0
-$$
-
-* **Cold-Start Initial Anchor:** At the start of a drive cycle, the predicted brick temperature is anchored to the initial measured soak temperature.
-
 ---
 
-#### 4. Formulating the Composite PINN Loss Function
+### 4. Formulating the Composite PINN Loss Function
 
 The PINN is trained end to end by minimizing a weighted sum of experimental measurement errors and physics residuals over a sequence of time steps:
 
