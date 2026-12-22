@@ -30,7 +30,7 @@ math: true
 
 ---
 
-## 1. Background & Objective
+### 1. Background & Objective
 
 **Three-way catalysts (TWCs)** are essential in gasoline aftertreatment systems for simultaneously converting carbon monoxide (**CO**), unburned hydrocarbons (**HC**), and nitrogen oxides (**NOx**) into less harmful emissions. Because TWC performance is governed by the coupled effects of exhaust gas transport, heat transfer, oxygen storage/release, and surface reaction kinetics, dynamic models must accurately capture conversion efficiency across transient events like cold starts, load steps, and rich-lean transitions.
 
@@ -46,7 +46,7 @@ In automotive OEM workflows, TWC models are critical for ECU control strategy de
 
 ---
 
-## 2. Input and Target Features
+### 2. Input and Target Features
 
 The signals available and relevant for downstream pollutant prediction are grouped by their modeling role below:
 
@@ -63,11 +63,11 @@ The signals available and relevant for downstream pollutant prediction are group
 
 ---
 
-## 3. Governing Physics & Mathematical Constraints in the Catalyst System
+### 3. Governing Physics & Mathematical Constraints in the Catalyst System
 
 To ensure the neural network respects physical laws across cold starts and aggressive drive-cycle transients, each governing mechanism is formulated as an explicit mathematical constraint in the PINN architecture and loss function.
 
-### 1. Reaction Kinetics (Arrhenius Law)
+#### 1. Reaction Kinetics (Arrhenius Law)
 
 How fast pollutants react inside a catalytic converter depends exponentially on the catalyst substrate temperature. Rather than letting the neural network fit arbitrary temperature curves, reaction rate constants are governed by the Arrhenius equation—capturing the sharp nonlinear shift from a cold, inactive catalyst to a hot, fully active one:
 
@@ -83,7 +83,7 @@ $$
 A > 0, \qquad E_{a} > 0
 $$
 
-### 2. Light-Off Temperature Threshold
+#### 2. Light-Off Temperature Threshold
 
 A three-way catalyst shows virtually no chemical activity below its light-off temperature (typically around **550 K**, where conversion efficiency reaches **50%**). Once the catalyst brick warms past this threshold, pollutant conversion efficiency rises sharply and steadily until reaching mass-transfer limits:
 
@@ -95,7 +95,7 @@ $$
 * **Above light-off (> 550 K):** Conversion efficiency climbs monotonically as substrate temperature rises.
 * **Mathematical Constraint:** Penalizing conversion below 550 K and enforcing a non-negative temperature slope via automatic differentiation prevents the PINN from predicting premature pollutant conversion during cold starts.
 
-### 3. Species Mass Balance & Conversion Bounds
+#### 3. Species Mass Balance & Conversion Bounds
 
 Mass conservation dictates that downstream tailpipe pollutant flow rates for **CO**, **HC**, and **NOx** cannot be negative and cannot exceed the incoming engine-out feedgas flow rates under normal catalytic operation:
 
@@ -109,7 +109,7 @@ $$
 0 \le \eta_{i} \le 1, \qquad \dot{m}_{i,\mathrm{out}} = \dot{m}_{i,\mathrm{in}}(1 - \eta_{i})
 $$
 
-### 4. Carbon Balance (CO₂ Conservation)
+#### 4. Carbon Balance (CO₂ Conservation)
 
 Because upstream hydrocarbons (**HC**) and carbon monoxide (**CO**) are oxidized directly into carbon dioxide (**CO₂**), total molar carbon flow across the catalyst monolith must remain conserved between inlet and outlet:
 
@@ -119,7 +119,7 @@ $$
 
 * **Mathematical Constraint:** Linking molar flow rates through the effective fuel carbon number ties **CO** and **HC** oxidation directly to stoichiometric **O₂** consumption and downstream **CO₂** generation.
 
-### 5. Oxygen Stoichiometry & Redox Selectivity
+#### 5. Oxygen Stoichiometry & Redox Selectivity
 
 How a catalyst converts pollutants depends on whether the incoming exhaust gas is **oxygen-rich (lean)** or **fuel-rich (rich)**. We track this by comparing the total oxidizing species (**O₂** and **NOx**) against the total reducing species (**CO** and **HC**) entering the catalyst:
 
@@ -131,7 +131,7 @@ $$
 * **Rich conditions (O₂ deficit):** **NOx** is reduced using **CO** and **HC**, while any remaining unoxidized **CO** and **HC** break through to the tailpipe.
 * **Mathematical Constraint:** Conditioning the predicted conversion efficiencies on this net oxygen balance ensures the PINN captures realistic rich-to-lean pollutant breakthroughs during air-fuel ratio transitions.
 
-### 6. Oxygen Storage Capacity (OSC) Dynamics
+#### 6. Oxygen Storage Capacity (OSC) Dynamics
 
 Ceria (**CeO₂**) inside the catalyst washcoat acts like an internal oxygen sponge—soaking up excess oxygen during lean driving and releasing it to oxidize **CO** and **HC** during rich acceleration spikes. We track this hidden buffer using a fractional oxygen storage level bounded between empty (**0**) and completely full (**1**):
 
@@ -143,7 +143,7 @@ $$
 * **Rich phases (oxygen release):** When oxygen drops, stored oxygen is released to continue oxidizing **CO** and **HC** until the buffer empties toward 0.
 * **Mathematical Constraint:** Keeping the storage state strictly between 0 and 1 and tying its rate of change to lean/rich stoichiometry gives the PINN physical memory—allowing it to predict delayed **CO** or **NOx** breakthroughs once the oxygen buffer saturates or depletes.
 
-### 7. Space Velocity & Residence-Time Effect
+#### 7. Space Velocity & Residence-Time Effect
 
 When the engine runs at higher loads or speeds, the total exhaust flow rate increases and gas rushes through the catalyst channels much faster. Because the exhaust spends less time inside the monolith (shorter residence time), pollutants have less opportunity to diffuse onto the washcoat surface and react:
 
@@ -155,7 +155,7 @@ $$
 * **High exhaust flow (hard acceleration / highway load):** Shorter residence time limits mass transfer to active sites, causing conversion efficiency to dip.
 * **Mathematical Constraint:** Penalizing positive gradients with respect to exhaust flow rate via automatic differentiation ensures that high-flow transients produce realistic conversion drop-offs rather than unphysical efficiency gains.
 
-### 8. Catalyst Brick Energy Balance & Cold-Start Initialization
+#### 8. Catalyst Brick Energy Balance & Cold-Start Initialization
 
 Because internal substrate temperature drives light-off, we track how the catalyst brick heats up and cools down over time using an energy balance equation. The brick temperature changes based on three competing thermal effects: heat transferred from hot incoming exhaust gas, exothermic heat generated when **CO** and **HC** oxidize, and external heat lost to surrounding air scaled by vehicle speed:
 
@@ -172,7 +172,7 @@ $$
 T_{s}(0) = T_{\mathrm{soak}}
 $$
 
-### Practical Implementation: What I Actually Used in My PINN Model
+#### Practical Implementation: What I Actually Used in My PINN Model
 
 While the full list of physical constraints above is comprehensive, implementing every equation at once can be complex and difficult to tune in practice. I always recommend starting with the **core governing physics** and adding constraints incrementally.
 
@@ -189,11 +189,11 @@ For my implementation, I focused on four foundational elements:
 
 ---
 
-## 4. Formulating the PINN and Loss Function Design
+### 4. Formulating the PINN and Loss Function Design
 
 Catalytic converter reaction networks are complex; for simplicity, let us consider a single key reaction—**hydrocarbon (HC) oxidation**—to illustrate the core idea of the chemical-kinetics PINN and formulate its loss function.
 
-### 1. Chemical Reaction & Stoichiometry
+#### 1. Chemical Reaction & Stoichiometry
 
 Using propylene (**C₃H₆**) as the standard representative hydrocarbon species in gasoline exhaust, the complete oxidation reaction is:
 
@@ -205,7 +205,7 @@ This balanced reaction sets fixed molar ratios across the catalyst:
 * **1 mole** of HC consumed requires **4.5 moles** of O₂.
 * **1 mole** of HC oxidized produces **3.0 moles** of CO₂ and **3.0 moles** of H₂O.
 
-### 2. Governing Equations for HC Oxidation
+#### 2. Governing Equations for HC Oxidation
 
 #### A. Arrhenius Reaction Rate & Light-Off Gate
 How fast HC oxidizes depends exponentially on the mid-catalyst brick temperature and the available reactant concentrations. In catalyst engineering, the **light-off temperature** is defined as the temperature at which conversion efficiency reaches **50%** (typically around **550 K**). To capture this transition smoothly, we combine the Arrhenius rate constant with a sigmoid light-off gate centered at 550 K:
@@ -225,7 +225,7 @@ $$
 * **Trainable Physics Parameters:** The pre-exponential factor and activation energy are declared as learnable parameters inside the PINN, allowing the model to discover true reaction kinetics directly from test data.
 * **Cold-Start & Light-Off Behavior:** When brick temperature is well below the 550 K light-off point during cold start, the gate stays near zero—suppressing premature HC conversion. At 550 K, the gate reaches **0.5 (50% conversion)**, and above 550 K it approaches **1.0** for full catalytic activity.
 
-#### B. Species Molar & Mass Balance
+##### B. Species Molar & Mass Balance
 Tracking molar flow rates entering and leaving the catalyst control volume gives the downstream species balance:
 
 $$
@@ -242,14 +242,14 @@ $$
 
 Each molar flow rate is converted back to mass flow rate by multiplying by the species molecular weight.
 
-#### C. Exothermic Brick Energy Balance
+##### C. Exothermic Brick Energy Balance
 Because HC oxidation releases substantial heat, the catalyst brick temperature evolves according to incoming exhaust gas heating, exothermic reaction heat release, and external cooling scaled by vehicle speed:
 
 $$
 C_{\mathrm{th}} \frac{dT_{s}}{dt} = \dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + (-\Delta H_{\mathrm{HC}} \, R_{\mathrm{HC}}) - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})
 $$
 
-### 3. Implementing Physics Constraints in the Network
+#### 3. Implementing Physics Constraints in the Network
 
 Rather than relying purely on penalty terms, we enforce physical boundaries using **hard architectural constraints**:
 
@@ -265,7 +265,7 @@ $$
 R_{\mathrm{HC}} = \eta_{\mathrm{HC}} \cdot \min\left(\dot{n}_{\mathrm{HC,in}}, \, \frac{\dot{n}_{\mathrm{O_2,in}}}{4.5}\right), \qquad 0 \le \eta_{\mathrm{HC}} \le 1
 $$
 
-### 4. Formulating the Composite PINN Loss Function
+#### 4. Formulating the Composite PINN Loss Function
 
 The PINN is trained end to end by minimizing a weighted sum of experimental measurement errors and physics residuals over a sequence of time steps:
 
@@ -305,27 +305,27 @@ $$
 
 ---
 
-## 5. Why Is This PINN Approach So Powerful?
+### 5. Why Is This PINN Approach So Powerful?
 
 Combining governing physics with deep learning gives this TWC model distinct engineering advantages over both traditional 1D multi-physics solvers and purely data-driven black-box models:
 
-### 1. True Physical Interpretability (No Longer a Black Box)
+#### 1. True Physical Interpretability (No Longer a Black Box)
 * **Auditable Kinetic Parameters:** Instead of burying behavior inside opaque weights, the network explicitly learns physical parameters—such as the pre-exponential factor and activation energy—that engineers can directly inspect and validate against chemical kinetics reference data.
 * **Transparent Failure Diagnosis:** Because internal states like brick thermal dynamics and light-off progression are explicitly represented, engineers can trace *why* a tailpipe emission spike happened (e.g., incomplete warm-up vs. high space velocity).
 
-### 2. Safe Extrapolation & Out-of-Distribution (OOD) Guardrails
+#### 2. Safe Extrapolation & Out-of-Distribution (OOD) Guardrails
 * **Bounded Predictions:** Hard mass-balance and non-negativity constraints prevent unphysical outputs—such as negative tailpipe emissions or conversion efficiencies exceeding 100%—even during aggressive, unseen driving maneuvers.
 * **Physics-Guided Generalization:** When operating outside the exact training drive cycle (e.g., extreme cold starts or high-load highway tip-ins), the Arrhenius rate law and energy balance act as physical guardrails that keep predictions realistic.
 
-### 3. Small-Data Efficiency & Cold-Start Accuracy
+#### 3. Small-Data Efficiency & Cold-Start Accuracy
 * **Learning from Sparse Light-Off Windows:** In standard chassis-dyno cycles, the cold-start transition below **550 K** lasts only a brief window. Embedding the light-off threshold and thermal energy balance allows the model to capture sharp warm-up dynamics without needing massive test datasets across every ambient soak temperature.
 * **Noise Regularization:** Governing differential equations prevent the network from overfitting gas-analyzer measurement noise and transport delays.
 
-### 4. Massive Reduction in Calibration Effort
+#### 4. Massive Reduction in Calibration Effort
 * **Automated Parameter Discovery:** Traditional 1D distributed catalyst models require **6–8 weeks** of manual tuning across 25–40+ kinetic parameters. The PINN discovers these parameters automatically through end-to-end gradient descent.
 * **Fast Cross-Carline & Aging Adaptation:** When evaluating a serial-life catalyst on a new engine platform or adapting to an aged catalyst, the physical structure allows rapid fine-tuning with minimal new dynamometer data.
 
-### 5. Real-Time Speed for Virtual Vehicle & HiL Simulation
+#### 5. Real-Time Speed for Virtual Vehicle & HiL Simulation
 * **Orders of Magnitude Faster than 1D CFD/Kinetics:** Stiff 1D multi-physics models require small solver time steps that slow down full-vehicle simulations. Once trained, the PINN executes in milliseconds—making it ideal for **ECU control calibration**, **OBD virtual sensing**, and **Hardware-in-the-Loop (HiL)** testing.
 
 | Dimension | Traditional 1D Model | Pure Black-Box ML | TWC PINN Approach |
@@ -338,7 +338,7 @@ Combining governing physics with deep learning gives this TWC model distinct eng
 
 ---
 
-## 6. Conclusion: From Calibration Bottlenecks to Physics-Guided Accuracy
+### 6. Conclusion: From Calibration Bottlenecks to Physics-Guided Accuracy
 
 Building a Physics-Informed Neural Network for a Three-Way Catalyst was far from straightforward. In the early stages, the biggest challenge was **deciding how much physics to embed**—trying to enforce every coupled reaction, oxygen storage state, and thermal equation at once quickly turned loss balancing and gradient stability into a major hurdle. Capturing the sharp **cold-start light-off transition around 550 K** while handling transient drive-cycle delays and measurement noise required careful iteration on both the network structure and loss weights.
 
@@ -350,6 +350,6 @@ However, stepping back and focusing on the core physical drivers—**Arrhenius k
 
 ---
 
-## References
+### References
 
 * J. Pateras, C. Zhang, S. Majumdar, A. Pal, and P. Ghosh, [Physics-informed machine learning for automatic model reduction in chemical reaction networks](https://www.nature.com/articles/s41598-025-92680-8), *Scientific Reports*, vol. 15, art. no. 7980, Mar. 2025. DOI: [10.1038/s41598-025-92680-8](https://doi.org)
