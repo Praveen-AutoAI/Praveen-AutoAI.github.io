@@ -66,7 +66,10 @@ To model the reaction, the key parameters that typically need to be identified a
 <strong>Remember This:</strong> For catalyst reaction networks, each reaction introduces multiple kinetic parameters that must be calibrated from experimental data. As the number of reactions increases, the parameter space grows rapidly, making calibration a high-dimensional optimization problem that requires significant computational effort and domain expertise.
 </p>
 
-![Catalytic Converter_Reactions](/assets/images/Emissions/Reactions.png)
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Reactions.png" alt="Catalytic Converter_Reactions" width="500">
+</div>
+
 
 By the way, this is a simplified reaction set. For sufficient accuracy in modelling and to have enough degree of freedom to calibrate against the test data, It is a **practice to use a more comprehensive set of reactions(I have used 16 reactions)**. 
 
