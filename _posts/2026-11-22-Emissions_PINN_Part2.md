@@ -78,6 +78,5 @@ To guide the neural network with domain physics and prevent unphysical predictio
 | **6. Oxygen Storage Capacity (OSC) Dynamics** | Tracks the bounded fractional oxygen buffer ($0 \le \theta_{\mathrm{OSC}} \le 1$) in the ceria washcoat, capturing oxygen adsorption during lean phases and release during rich excursions. |
 | **7. Space Velocity & Residence-Time Effect** | Accounts for exhaust flow rate ($\dot{m}_{\mathrm{exh}}$) reducing gas residence time inside the monolith, enforcing lower conversion efficiency at higher space velocities ($\partial \eta_{i} / \partial \dot{m}_{\mathrm{exh}} \le 0$). |
 | **8. Catalyst Brick Energy Balance** | Estimates latent brick temperature ($T_{s}$) from upstream gas temperature, exothermic oxidation heat release, and vehicle-speed-dependent external convective cooling ($h_{\mathrm{amb}}(v_{\mathrm{veh}})$), anchored at cold-start initial soak conditions ($t = 0$). |
-{: .wide-first-col }
 
 
