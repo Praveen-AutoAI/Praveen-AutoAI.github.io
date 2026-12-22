@@ -359,6 +359,18 @@ Combining governing physics with deep learning gives this TWC model distinct eng
 | **Interpretability** | High (white-box) | Low (black-box) | High (learnable kinetics) |
 | **Simulation Speed** | Slow (stiff ODE/PDEs) | Very fast | Very fast (real-time ready) |
 
+
+## Conclusion: From Calibration Bottlenecks to Physics-Guided Accuracy
+
+Building a Physics-Informed Neural Network for a Three-Way Catalyst was far from straightforward. In the early stages, the biggest challenge was **deciding how much physics to embed**—trying to enforce every coupled reaction, oxygen storage state, and thermal equation at once quickly turned loss balancing and gradient stability into a major hurdle. Capturing the sharp **cold-start light-off transition around 550 K** while handling transient drive-cycle delays and measurement noise required careful iteration on both the network structure and loss weights.
+
+However, stepping back and focusing on the core physical drivers—**Arrhenius kinetics with learnable parameters, species mass balance, light-off behavior, and brick thermal dynamics**—changed everything. Watching the model converge to **87% prediction accuracy** across transient emission cycles, while recovering **pre-exponential factors and activation energies that matched physical reference values**, was one of the most rewarding moments of the project.
+
+<div class="callout-blue">
+  <strong>Final Thought:</strong> What makes this journey exciting is not just replacing a 6–8 week manual calibration workflow with a fast surrogate model—it is seeing a neural network respect conservation laws, generalize across transients, and reveal the underlying chemistry in an interpretable way.
+</div>
+
+
 ### References
 
 * J. Pateras, C. Zhang, S. Majumdar, A. Pal, and P. Ghosh, [Physics-informed machine learning for automatic model reduction in chemical reaction networks](https://www.nature.com/articles/s41598-025-92680-8), *Scientific Reports*, vol. 15, art. no. 7980, Mar. 2025. DOI: [10.1038/s41598-025-92680-8](https://doi.org)
