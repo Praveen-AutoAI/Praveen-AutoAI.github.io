@@ -122,26 +122,22 @@ $$
 \dot{n}_{\mathrm{CO,in}} + \alpha \dot{n}_{\mathrm{HC,in}} + \dot{n}_{\mathrm{CO_2,in}} = \dot{n}_{\mathrm{CO,out}} + \alpha \dot{n}_{\mathrm{HC,out}} + \dot{n}_{\mathrm{CO_2,out}}
 $$
 
-* **Mathematical Constraint:** Linking molar flow rates ($\dot{n}_{i}$) through the effective fuel carbon number ($\alpha$) ties ($\mathrm{CO}$) and ($\mathrm{HC}$) oxidation directly to stoichiometric ($\mathrm{O}_{2}$) consumption and downstream ($\mathrm{CO}_{2}$) generation.
-
 * **Mathematical Constraint:** Linking molar flow rates through the effective fuel carbon number ties CO and HC oxidation directly to stoichiometric O₂ consumption and downstream CO₂ generation:
-
-$$
-\dot{n}_{i}, \quad \alpha
-$$
-
 
 ---
 
 #### 5. Oxygen Stoichiometry & Redox Selectivity
 
-Catalytic selectivity depends on the instantaneous balance between oxidizing species ($\mathrm{O}_{2}$ and $\mathrm{NO}_{x}$) and reducing species ($\mathrm{CO}$ and $\mathrm{HC}$). Under lean conditions (excess $\mathrm{O}_{2}$), oxidation dominates while ($\mathrm{NO}_{x}$) reduction is suppressed; under rich conditions ($\mathrm{O}_{2}$ deficit), ($\mathrm{NO}_{x}$) is reduced while unoxidized ($\mathrm{CO}$) and ($\mathrm{HC}$) break through downstream:
+How a catalyst converts pollutants depends on whether the incoming exhaust gas is **oxygen-rich (lean)** or **fuel-rich (rich)**. We track this by comparing the total oxidizing species (O₂ and NOx) against the total reducing species (CO and HC) entering the catalyst:
 
 $$
 \Delta \dot{n}_{\mathrm{O_2,net}} = \dot{n}_{\mathrm{O_2,in}} + \frac{1}{2}\dot{n}_{\mathrm{NO_x,in}} - \left(\frac{1}{2}\dot{n}_{\mathrm{CO,in}} + \beta \dot{n}_{\mathrm{HC,in}}\right)
 $$
 
-* **Mathematical Constraint:** Conditioning species conversion efficiencies on the net oxidant-to-reductant balance ($\Delta \dot{n}_{\mathrm{O_2,net}}$) enforces physically consistent rich/lean breakthrough behavior across air-fuel ratio transitions.
+* **Lean conditions (excess O₂):** Oxidation dominates—CO and HC are converted efficiently, while NOx reduction drops because excess oxygen blocks active sites.
+* **Rich conditions (O₂ deficit):** NOx is reduced using CO and HC, while any remaining unoxidized CO and HC break through to the tailpipe.
+* **Mathematical Constraint:** Conditioning the predicted conversion efficiencies on this net oxygen balance ensures the PINN captures realistic rich-to-lean pollutant breakthroughs during air-fuel ratio transitions.
+
 
 ---
 
