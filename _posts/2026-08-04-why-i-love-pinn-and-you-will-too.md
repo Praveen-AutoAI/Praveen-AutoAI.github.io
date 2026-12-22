@@ -3,7 +3,8 @@ layout: post
 title: "Why I Love PINNs & You Will T2o0 :)"
 description: "Why PINN is far better than Deep Learning for Engineers"
 date: 2026-08-04
-categories: [Machine Learning, Engineering, Scientific Machine Learning, PINN]
+categories: ["Scientific Machine Learning / PINN"]
+tags: [Machine Learning, Engineering, Scientific Machine Learning, PINN]
 tags: [PINN, Physics, Deep Learning, AI]
 ---
 
