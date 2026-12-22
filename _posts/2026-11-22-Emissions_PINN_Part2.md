@@ -53,6 +53,10 @@ The signals available and relevant for downstream pollutant prediction are group
 | **Target Features** | Downstream Pollutant Composition Flow Rate | • Hydrocarbons ($\mathrm{HC}$)<br>• Carbon monoxide ($\mathrm{CO}$)<br>• Nitrogen oxides ($\mathrm{NO}_x$) |
 | **Additional Modelling Inputs** | Internal & Outlet Thermal States | • Mid-catalyst temperature<br>• Downstream gas temperature |
 
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Emis_PINN_01.png" alt="Data-driven Neural Network Method" width="600">
+</div>
+
 
 ### Governing Physics & Mathematical Constraints In Catalyst System
 
