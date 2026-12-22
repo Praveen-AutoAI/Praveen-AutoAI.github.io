@@ -319,5 +319,8 @@ $$
 \mathcal{L}_{\mathrm{energy}} = \frac{1}{N}\sum_{k=1}^{N}\left(C_{\mathrm{th}}\frac{dT_{s}}{dt} - \left[\dot{m}_{\mathrm{exh}} c_{p,\mathrm{exh}} (T_{\mathrm{gas,in}} - T_{s}) + (-\Delta H_{\mathrm{HC}} \, R_{\mathrm{HC}}) - h_{\mathrm{amb}}(v_{\mathrm{veh}}) A_{\mathrm{ext}} (T_{s} - T_{\mathrm{amb}})\right]\right)^2
 $$
 
+<div style="text-align: center;">
+  <img src="/assets/images/Emissions/Emis_PINN_02.png" alt="Catalytic Reaction based PINN Formulation" width="800">
+</div>
 
 
