@@ -3,7 +3,7 @@ title: About
 permalink: /about/
 
 Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
-Welcome to Praveen's Automotive AI Blog, a space where I break down complex concepts in Scientific Machine Learning (SciML), thermal modeling, and data-driven engineering into practical, intuitive guides.
+Welcome to Praveen's Automotive AI Blog, a space where I write about some of the work that I did.
 
 What I Write About
 
@@ -16,15 +16,11 @@ Background & Focus
 
 • Current Focus: [Your current role, e.g., Automotive AI / Simulation Engineer working on EV powertrains and thermal management]
 • Core Interests: Physics-Informed Neural Networks, State-Space Modeling, Reinforcement Learning, and 1D/3D CAE integration.
-• Tools & Stack: Python, PyTorch, MATLAB / Simulink, ONNX, and reduced-order modeling tools.
 
-Why This Blog?
-
-Engineering problems rarely come with infinite, noise-free datasets—and pure black-box models often ignore fundamental conservation laws. My goal is to document clear derivations, visual intuitions, and lessons learned while building physics-guided AI models that work reliably in real-world engineering workflows.
 
 Connect
 
-Have a question about a post, spotted an interesting edge case, or want to collaborate on SciML and automotive AI?
+Have a question about a post, spotted an interesting edge case, or want to collaborate on SciML /automotive AI/Deep Reinforcement Learning / Applied Analytics?
 • GitHub: github.com
 • LinkedIn: [Your LinkedIn URL]
-• Email: [Your Email Address]
+• Email: [kv.praveenprasath@gmail.com]
