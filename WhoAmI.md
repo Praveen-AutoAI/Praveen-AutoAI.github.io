@@ -15,19 +15,20 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
 
 ### My Research Interests
 * Scientific Machine Learning | PINNs & Inverse PINNs | Deep Reinforcement Learning | AI for Engineering | Data Science
-* Automotive System Engineering | Autonomous Systems | Modelling & Simulation
+* Time Series Forecasting | Automotive System Engineering | Autonomous Systems | Modelling & Simulation
 
 <h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
+
 * **AI Technical Leader Certification**
 
-<div oncontextmenu="return false;" style="margin-top: 12px; margin-bottom: 24px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden;">
-  <iframe 
-    src="{{ '/assets/certs/Certification_AI_Technical_Leader.pdf' | relative_url }}#toolbar=0&navpanes=0&scrollbar=0" 
-    width="100%" 
-    height="560px" 
-    style="border: none; display: block;">
-  </iframe>
+<div oncontextmenu="return false;" style="margin-top: 12px; margin-bottom: 24px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden; user-select: none;">
+  <img 
+    src="{{ '/assets/certs/Certification_AI_Technical_Leader.png' | relative_url }}" 
+    alt="AI Technical Leader Certification" 
+    draggable="false"
+    style="width: 100%; height: auto; display: block; pointer-events: none;">
 </div>
+
 
 * **VP Award for AI Leadership**
 
