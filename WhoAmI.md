@@ -45,7 +45,8 @@ permalink: /WhoAmI/
   }
 </style>
 
-Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
+
+Hi, I'm Praveen—an Automotive and AI engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
 Welcome to Praveen's Automotive AI Blog, a space where I write about some of the work that I did.
 
 #### Expertise & Area of Interests
