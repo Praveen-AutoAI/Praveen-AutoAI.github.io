@@ -13,7 +13,7 @@ permalink: /WhoAmI/
 Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
 Welcome to Praveen's Automotive AI Blog, a space where I write about some of the work that I did.
 
-### Expertise & Area of Interests
+#### Expertise & Area of Interests
 
 | Scientific ML & AI | ML/DL & Analytics | Automotive & Mobility Systems |
 | :--- | :--- | :--- |
@@ -48,7 +48,7 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
   </iframe>
 </div>
 
-### Connect with me
+#### Connect with me
 Have a question about a post, spotted an interesting edge case, or want to collaborate on SciML / Automotive AI / Deep Reinforcement Learning / Applied Analytics?
 * **GitHub:** [[github.com](https://github.com](https://praveen-autoai.github.io/))
 * **LinkedIn:** [Your LinkedIn URL]
