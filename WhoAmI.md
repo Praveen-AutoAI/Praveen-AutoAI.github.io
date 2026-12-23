@@ -10,6 +10,26 @@ permalink: /WhoAmI/
   }
 </style>
 
+<style>
+  table.custom-cols {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.92rem;
+  }
+  table.custom-cols th:nth-child(1),
+  table.custom-cols td:nth-child(1) {
+    width: 28%;
+  }
+  table.custom-cols th:nth-child(2),
+  table.custom-cols td:nth-child(2) {
+    width: 28%;
+  }
+  table.custom-cols th:nth-child(3),
+  table.custom-cols td:nth-child(3) {
+    width: 44%;
+  }
+</style>
+
 Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
 Welcome to Praveen's Automotive AI Blog, a space where I write about some of the work that I did.
 
@@ -21,7 +41,7 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
 | Deep Reinforcement Learning | ML & DL | Automotive System Engineering |
 | Explainable AI | Data Science | Systems Modelling & Simulation, Digital Twin|
 | AI for Engineering | Analytics & Data Engineering | Vehicle Dynamics, ADAS & Autonomous Driving |
-
+{: .custom-cols }
 
 <h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
 
