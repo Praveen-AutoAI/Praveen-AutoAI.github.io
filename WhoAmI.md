@@ -19,7 +19,7 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
 | :--- | :--- | :--- |
 | PINNs & Inverse PINNs | Time Series Forecasting | Powertrain Systems (ICE / EV / HEV) Engineering |
 | Deep Reinforcement Learning | ML & DL | Automotive System Engineering |
-| Explainable AI | Data Science | Systems Modelling & Simulation|
+| Explainable AI | Data Science | Systems Modelling & Simulation, Digital Twin|
 | AI for Engineering | Analytics & Data Engineering | Vehicle Dynamics, ADAS & Autonomous Driving |
 
 
