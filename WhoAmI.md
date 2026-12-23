@@ -18,6 +18,16 @@ Welcome to Praveen's Automotive AI Blog, a space where I write about some of the
 * Time Series Forecasting | Automotive System Engineering | Autonomous Systems | Modelling & Simulation | 
 * Powertrain System- ICE/EV/HEV| Vehicle Dynamics | ADAS & Autonomous Driving |
 
+### My Area of Interests
+
+| Scientific ML & AI | Modeling & Analytics | Automotive & Mobility Systems |
+| :--- | :--- | :--- |
+| Scientific Machine Learning | Time Series Forecasting | Automotive System Engineering |
+| PINNs & Inverse PINNs | Modelling & Simulation | Powertrain Systems (ICE / EV / HEV) |
+| Deep Reinforcement Learning | Data Science | Vehicle Dynamics |
+| AI for Engineering | Autonomous Systems | ADAS & Autonomous Driving |
+
+
 <h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
 
 * **AI Technical Leader Certification**
