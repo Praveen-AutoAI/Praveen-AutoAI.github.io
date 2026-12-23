@@ -55,9 +55,9 @@ This is a space where I write about some of the work that I do.
 | :--- | :--- | :--- |
 | PINNs & Inverse PINNs | Time Series Forecasting | Powertrain Systems (ICE / EV / HEV) Engineering |
 | Deep Reinforcement Learning | Data Science/ML & DL | Automotive System Engineering |
-| Predictitve Maintenance | Analytics & Data Engineering | Systems Modelling & Simulation, Digital Twin|
-| AI for Industrial Engineering | Predictitve Maintenance | Vehicle Dynamics, ADAS & Autonomous Driving |
-| Explainable AI | Analytics & Data Engineering | Vehicle Dynamics, ADAS & Autonomous Driving |
+|AI for Industrial Engineering | Analytics & Data Engineering | Systems Modelling & Simulation, Digital Twin|
+| Explainable AI | Predictitve Maintenance | Vehicle Dynamics, ADAS & Autonomous Driving |
+| ---- | ----- | ----- |
 {: .compact-grid }
 
 <h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
