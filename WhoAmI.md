@@ -54,13 +54,13 @@ This is a space where I write about some of the work that I do.
 | Scientific ML & AI | ML/DL & Analytics | Automotive & Mobility Systems |
 | :--- | :--- | :--- |
 | PINNs & Inverse PINNs | Time Series Forecasting | Powertrain Systems (ICE / EV / HEV) Engineering |
-| Deep Reinforcement Learning | ML & DL | Automotive System Engineering |
-| Explainable AI | Data Science | Systems Modelling & Simulation, Digital Twin|
-| AI for Engineering | Analytics & Data Engineering | Vehicle Dynamics, ADAS & Autonomous Driving |
+| Deep Reinforcement Learning | Data Science/ML & DL | Automotive System Engineering |
+| Predictitve Maintenance | Analytics & Data Engineering | Systems Modelling & Simulation, Digital Twin|
+| AI for Industrial Engineering | Predictitve Maintenance | Vehicle Dynamics, ADAS & Autonomous Driving |
+| Explainable AI | Analytics & Data Engineering | Vehicle Dynamics, ADAS & Autonomous Driving |
 {: .compact-grid }
 
 <h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
-
 * **AI Technical Leader Certification**
 
 <div oncontextmenu="return false;" style="margin-top: 12px; margin-bottom: 24px; border: 1px solid #e1e4e8; border-radius: 6px; overflow: hidden;">
