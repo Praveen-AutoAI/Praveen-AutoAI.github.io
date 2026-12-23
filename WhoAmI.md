@@ -13,13 +13,13 @@ permalink: /WhoAmI/
 Hi, I'm Praveen—an engineer and researcher focused on bridging physics-based modeling and machine learning for automotive and energy systems.
 Welcome to Praveen's Automotive AI Blog, a space where I write about some of the work that I did.
 
-### My Area of Interests
+### Expertise & Area of Interests
 
-| Scientific ML & AI | Modeling & Analytics | Automotive & Mobility Systems |
+| Scientific ML & AI | ML/DL & Analytics | Automotive & Mobility Systems |
 | :--- | :--- | :--- |
-| Scientific Machine Learning | Time Series Forecasting | Powertrain Systems (ICE / EV / HEV) Engineering |
-| PINNs & Inverse PINNs | Modelling & Simulation | Automotive System Engineering |
-| Deep Reinforcement Learning | Data Science | Systems Modelling & Simulation|
+| PINNs & Inverse PINNs | Time Series Forecasting | Powertrain Systems (ICE / EV / HEV) Engineering |
+| Deep Reinforcement Learning | ML & DL | Automotive System Engineering |
+| Explainable AI | Data Science | Systems Modelling & Simulation|
 | AI for Engineering | Analytics & Data Engineering | Vehicle Dynamics, ADAS & Autonomous Driving |
 
 
