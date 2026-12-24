@@ -57,7 +57,7 @@ This is a space where I write about some of the work that I do.
 | Deep Reinforcement Learning | Data Science/ML & DL | Automotive System Engineering |
 |AI for Industrial Engineering | Analytics & Data Engineering | Systems Modelling & Simulation, Digital Twin|
 | Explainable AI | Predictitve Maintenance | Vehicle Dynamics, ADAS & Autonomous Driving |
-| ---- | ----- | Hardware development & Industrialization |
+| ---- | ----- | Design, Development & Industrialization |
 {: .compact-grid }
 
 <h3 style="color: #0366d6;">Certifications &amp; Awards</h3>
